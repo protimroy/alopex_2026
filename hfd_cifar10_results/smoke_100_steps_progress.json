@@ -1,0 +1,18 @@
+{
+  "method": "hfd",
+  "seed": 1523,
+  "curve": [
+    {
+      "epoch": 1,
+      "train_loss": 2.1263225841522218,
+      "train_accuracy": 0.26609375,
+      "test_loss": 1.9339372375488282,
+      "test_smoothed_loss": 1.9920999450683594,
+      "test_accuracy": 0.3289,
+      "seconds": 2.2787984950000464,
+      "evaluation_seconds": 0.7338344780000625,
+      "examples": 12800,
+      "last_lr": 0.0
+    }
+  ]
+}

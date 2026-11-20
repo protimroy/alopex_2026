@@ -1,0 +1,104 @@
+{
+  "title": "v3 estimator sensitivity calibration",
+  "config": {
+    "delay_steps": 8,
+    "observation_dim": 3,
+    "hidden_size": 32,
+    "action_count": 2,
+    "observation_noise": 0.02,
+    "head_init_std": 0.001,
+    "sigma_ratios": [
+      0.002,
+      0.003,
+      0.004,
+      0.006,
+      0.008,
+      0.01,
+      0.013,
+      0.017,
+      0.022,
+      0.03
+    ],
+    "episode_counts": [
+      64,
+      128,
+      256
+    ],
+    "direction_banks": 128,
+    "calibration_seeds": [
+      101,
+      103,
+      107,
+      109
+    ],
+    "nonzero_target": 0.25,
+    "q_snr_target": 0.5,
+    "action_flip_min": 0.1,
+    "action_flip_max": 0.5,
+    "initial_success_min": 0.45,
+    "initial_success_max": 0.55,
+    "q_epsilon": 1e-06,
+    "base_seed": 3109
+  },
+  "targets": [
+    {
+      "name": "T0_head_only",
+      "adapter_rank": 0,
+      "mode": "head"
+    },
+    {
+      "name": "T1_head_rank1",
+      "adapter_rank": 1,
+      "mode": "head_adapter"
+    },
+    {
+      "name": "T2_head_rank2",
+      "adapter_rank": 2,
+      "mode": "head_adapter"
+    },
+    {
+      "name": "T3_full_policy",
+      "adapter_rank": 0,
+      "mode": "full"
+    }
+  ],
+  "gate_report": {
+    "environment_pass": true,
+    "head_only_pass": false,
+    "optimizer_arms_run": false,
+    "faststart_in_scope": false,
+    "target_status": [
+      {
+        "target_name": "T0_head_only",
+        "passed": false
+      },
+      {
+        "target_name": "T1_head_rank1",
+        "passed": false,
+        "not_run_due_to_head_gate": true
+      },
+      {
+        "target_name": "T2_head_rank2",
+        "passed": false,
+        "not_run_due_to_head_gate": true
+      },
+      {
+        "target_name": "T3_full_policy",
+        "passed": false,
+        "not_run_due_to_head_gate": true
+      }
+    ],
+    "next_optimizer_target": null
+  },
+  "sigma_scale": "ratio times full-policy RMS for every perturbation target",
+  "dense_surrogate": "correct-action probability; diagnostic only",
+  "disabled": [
+    "all optimizer arms",
+    "split outcome",
+    "actual memory",
+    "adaptive radius",
+    "uphill acceptance",
+    "prioritized sparsity",
+    "FastStart"
+  ]
+}

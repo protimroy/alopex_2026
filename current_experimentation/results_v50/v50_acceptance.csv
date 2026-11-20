@@ -1,0 +1,6 @@
+criterion,value,threshold,passed
+screen drawdown <= 0.50 pp,1.479999999999998,0.5,False
+screen final retention >= -0.25 pp,-0.6399999999999989,-0.25,False
+paired deep test gain >= 0.25 pp,0.33833333333333354,0.25,True
+minimum deep layer eligibility >= 0.50,0.6767968690395355,0.5,True
+mean depth slope >= -0.50 pp/doubling,-0.22452380952380666,-0.5,True

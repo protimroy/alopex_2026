@@ -1,0 +1,6 @@
+method,best_val_acc,test_at_best_val,best_test_acc,final_test_acc,elapsed_sec,epoch1_test_acc
+bia_adam_reference,0.894,0.9068,0.9068,0.9068,8.477340554003604,0.881
+adamw,0.887,0.9001,0.9001,0.9001,8.535671190998983,0.87
+alopex_bia_faststart,0.7438,0.7659,0.7659,0.7659,8.789798397978302,0.6034
+alopex_bia_faststart_geometric,0.6848,0.7179,0.7179,0.7179,9.050072323996574,0.5091
+historical_raw_alopex_b,0.1198,0.1447,0.1447,0.1447,8.438584960007574,0.1327

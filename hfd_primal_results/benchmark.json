@@ -1,0 +1,277 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72",
+      "hfd_custom.py": "15abcfc740e7f0a4040008e966aecf4574fbc3141dd3c63c597506e82587e342",
+      "hfd_triton_core.py": "aa51f0575d2eaa453ead0061b280b4e9806fb23df36f2b8b2b0801aa22be4f82",
+      "hfd_fused.py": "940174b68c7db94e1a5382e8b9e50cd7a2fdacb2f875c0e6d0355c95dffbeadf",
+      "hfd_fused_core.py": "a8fe1920f0a22dae577e8bd5becea0fcb7faf6f50dbff663464ff33d1765b875",
+      "hfd_graph.py": "08ea32d9e450692ccacc6d4054f6431bb6eca8b6ea6200dae8f3c067c7da1324",
+      "hfd_graph_core.py": "6a0ff8dc4b97d415444aa0636253a6efcfb91c017f6a53723b0cf3970a19951f",
+      "hfd_fair.py": "6eef2e2dd39c37d58199a1ccfe8c52f14b7b7a4949871c545f1f835080bd2c99",
+      "hfd_adamw_systems.py": "c3afbe325447d106aad986b363459a5ec4d65d7a7cf553e1e2dc22a00720ef88",
+      "hfd_half.py": "16452baa573b3cf4dcb881424a30f05e35bba7d1dd72c16eb6449356d7a89e39",
+      "hfd_half_core.py": "adfa70a24682b3a53d3ec3572dec2e197fa654d71a2108167d810adef2d3b65d",
+      "hfd_sample.py": "1eb224df6c55c0a84965e5c7fdcc9bc89c22f5530e3515f6b893fd05927c48df",
+      "hfd_sample_core.py": "65201433ea33c60965303e538951308157392641a1ff83384c13be48fd37626a",
+      "hfd_directions.py": "2de62420b684464dcc9a1caefd0c03a5cd4c4d6d4c28eb7eba8bea0606f9a2a8",
+      "hfd_directions_core.py": "7cc0ea64191513ce8f203f30917d86c42cfb03de9d34c72f62b6177896ed0509",
+      "hfd_lookahead.py": "f41411b81b08937d4f615ffdcce79eee665d68d3750576cdcac5981159d55af3",
+      "hfd_lookahead_core.py": "19fd22baa0c5af079b345d31b351d53f2b060faa7931b67d1b26bf8513e0fcfe",
+      "hfd_actuator.py": "3b613bb212436e9dda642ed07073c1d87793baafc6e42217523e32d368cebad5",
+      "hfd_actuator_core.py": "4ca6b3e3452d51968de97e2a6872187e0eaf70a2b6754446792ac3130290ad37",
+      "hfd_indexed.py": "6669d188ad73420d826437a607147c57c1a1530ab8059860856e547c72cf67bc",
+      "hfd_indexed_core.py": "231669f4a57c80dd4ea41294e855d2cea7e20df5e1abcb7053abf419a8bbb844",
+      "hfd_credit.py": "c2cbad5f637d12b1c17fa1845402051c4bf69e34c0f8fa588bf612763e248d33",
+      "hfd_credit_core.py": "ac37bbdc9046a185fdc5120ed18890ba54afa03fbf76b047224e32bc35d13977",
+      "hfd_tiles.py": "365512d9915bf88ea40ef72db1b47f8fe65b159c1e2b9d7f3d1a178770c9837d",
+      "hfd_tiles_core.py": "4f372265c5dd862f84e5b4a1ac43f28d1c98b6e0a01a6d2b3c925592cdc3747c",
+      "hfd_batched.py": "9c497e97a35959999cfbd4445628e4be49a80c4af3693a6879a9c9bc51620fa6",
+      "hfd_batched_core.py": "acac254e83aaef78fe0bbf97e5320e8a1eb61e04b548b878b144960d121716fe",
+      "hfd_primal.py": "cc77e40c95cc9cbd7c5f48ce667ae796312776688343f95f9d776e793d9bfc0b",
+      "hfd_primal_core.py": "c1e4aee0f81b2acd01d0a421a48f7109a6b84aa189c81b2e76c1191760791b8b",
+      "hfd_primal_adamw.py": "eaa9afe1c8c2d3b277308efd056df350817aaeca6f7acc2f08dd953fd8fe7f4d"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "width": 512,
+    "depth": 32,
+    "batch": 128,
+    "rank": 16,
+    "tf32": false,
+    "policy": "FP32 primals, normalization, tangent bank, accumulation, priors and Adam state; FP16 residual GEMM operands only; FP32 head; TF32 off",
+    "adamw_fusion": true,
+    "graph_replay_available_to_both": true,
+    "backend": "fused_activation_native_normalization",
+    "experimental": true,
+    "measurement_examples": 16,
+    "training_examples": 128,
+    "sampling": "uniform without replacement, independent RNG, fresh each step",
+    "calibration": {
+      "seeds": [
+        1519,
+        1520
+      ],
+      "epochs": 20,
+      "maximum_degradation_vs_full_hfd_pp": 1.0
+    },
+    "estimator": "biased learned credit predictor; unbiased subsample mean of current minibatch prior measurement only",
+    "lookahead": 8,
+    "rng_policy": "canonical producer sequence; producer advances eight frames per refill; queued frames consumed once in order",
+    "actuator": "one Triton kernel per parameter tensor, FP32 state and correctly rounded div/sqrt, contraction disabled",
+    "sampled_cache": "direct indexed residual LN and GELU derivative reads; head normalization retains two small gathers",
+    "local_credit": "inplace FP32 scale, GELU derivative and residual product; unchanged prediction and reconstruction GEMMs",
+    "configs": [
+      [
+        32,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        32,
+        128,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        128,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        64,
+        4,
+        3
+      ],
+      [
+        64,
+        128,
+        64,
+        4,
+        3
+      ],
+      [
+        32,
+        64,
+        32,
+        4,
+        2
+      ],
+      [
+        64,
+        128,
+        32,
+        8,
+        3
+      ]
+    ],
+    "success_criterion": "At least 10% HFD step reduction; report ratio against fastest matched AdamW",
+    "tuning_sha256": "703c21b2dd11d4cbcbb058beeef9b77ce938d24e64c83d7a1df21987b377d3ec",
+    "batching": "FP32 bmm for prediction, prior projection and prior update; persistent contiguous prior bank",
+    "change": "Native GELU and derivative special-function terms; fused derivative epilogue and residual; native normalization; exact activation audit required"
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.00619567647072472,
+      "examples_per_second": 20659.56810443777,
+      "warmup_capture_seconds": 2.0799342679965775,
+      "peak_allocated_mib": 207.47998046875
+    },
+    {
+      "repeat": 0,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.0057907027363626185,
+      "examples_per_second": 22104.39834810138,
+      "warmup_capture_seconds": 0.36812085600104183,
+      "peak_allocated_mib": 215.60498046875
+    },
+    {
+      "repeat": 0,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.0022336303339898222,
+      "examples_per_second": 57305.812001290295,
+      "warmup_capture_seconds": 0.28138416400179267,
+      "peak_allocated_mib": 204.6240234375
+    },
+    {
+      "repeat": 0,
+      "method": "adamw_primal_graph",
+      "seconds_per_step": 0.0024515384746450763,
+      "examples_per_second": 52212.111424656025,
+      "warmup_capture_seconds": 0.19693175199790858,
+      "peak_allocated_mib": 220.8740234375
+    },
+    {
+      "repeat": 1,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.005655729765635442,
+      "examples_per_second": 22631.915827686073,
+      "warmup_capture_seconds": 0.3924175539868884,
+      "peak_allocated_mib": 256.22998046875
+    },
+    {
+      "repeat": 1,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.002244355406219256,
+      "examples_per_second": 57031.96545667571,
+      "warmup_capture_seconds": 0.24442889902275056,
+      "peak_allocated_mib": 245.2490234375
+    },
+    {
+      "repeat": 1,
+      "method": "adamw_primal_graph",
+      "seconds_per_step": 0.0024611824882754263,
+      "examples_per_second": 52007.52102282785,
+      "warmup_capture_seconds": 0.3008257730107289,
+      "peak_allocated_mib": 261.4990234375
+    },
+    {
+      "repeat": 1,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.0061636256562564995,
+      "examples_per_second": 20766.997728045226,
+      "warmup_capture_seconds": 0.35422330201254226,
+      "peak_allocated_mib": 296.85498046875
+    },
+    {
+      "repeat": 2,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.00230704373637991,
+      "examples_per_second": 55482.259820895626,
+      "warmup_capture_seconds": 0.15304606698919088,
+      "peak_allocated_mib": 285.8740234375
+    },
+    {
+      "repeat": 2,
+      "method": "adamw_primal_graph",
+      "seconds_per_step": 0.002530108792939245,
+      "examples_per_second": 50590.70991619356,
+      "warmup_capture_seconds": 0.2634102879965212,
+      "peak_allocated_mib": 302.1240234375
+    },
+    {
+      "repeat": 2,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.005791465886716196,
+      "examples_per_second": 22101.485617586353,
+      "warmup_capture_seconds": 0.3776181319844909,
+      "peak_allocated_mib": 337.47998046875
+    },
+    {
+      "repeat": 2,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.005727554287147996,
+      "examples_per_second": 22348.10768834055,
+      "warmup_capture_seconds": 0.5297086990030948,
+      "peak_allocated_mib": 345.60498046875
+    },
+    {
+      "repeat": 3,
+      "method": "adamw_primal_graph",
+      "seconds_per_step": 0.002372118543007673,
+      "examples_per_second": 53960.20379222083,
+      "warmup_capture_seconds": 0.25559836500906385,
+      "peak_allocated_mib": 334.6240234375
+    },
+    {
+      "repeat": 3,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.005858545693342876,
+      "examples_per_second": 21848.425650319274,
+      "warmup_capture_seconds": 0.3895901209907606,
+      "peak_allocated_mib": 369.97998046875
+    },
+    {
+      "repeat": 3,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.005514394535111933,
+      "examples_per_second": 23211.977159955208,
+      "warmup_capture_seconds": 0.3842441559827421,
+      "peak_allocated_mib": 378.10498046875
+    },
+    {
+      "repeat": 3,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.002244125234369676,
+      "examples_per_second": 57037.81502013737,
+      "warmup_capture_seconds": 0.17252450599335134,
+      "peak_allocated_mib": 367.1240234375
+    }
+  ],
+  "median_seconds_per_step": {
+    "hfd_previous": 0.006011085674799688,
+    "hfd_graph": 0.005691642026391719,
+    "adamw_graph": 0.002244240320294466,
+    "adamw_primal_graph": 0.0024563604814602513
+  },
+  "time_reduction_fraction": 0.05314242146758519,
+  "ten_percent_target_passed": false,
+  "candidate_to_best_adamw_ratio": 2.536110760921059,
+  "initial_sha256": "462291ff39c0c4820a9bde61208e19b4872e7571d19583de1e28e78b750c2cbd",
+  "scope": "Resident-input complete steps, warmup excluded; both original and fused-primal graph AdamW controls"
+}

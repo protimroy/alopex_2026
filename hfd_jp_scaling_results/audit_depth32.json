@@ -1,0 +1,233 @@
+{
+  "role": "one-batch reverse-mode diagnostic only; no parameter updates",
+  "width": 512,
+  "hidden_stages": 32,
+  "batch_size": 8,
+  "seed": 1519,
+  "tangent_dtype": "torch.bfloat16",
+  "layers": [
+    {
+      "layer": 0,
+      "cosine": 0.9999270439147949,
+      "relative_error": 0.012207924388349056,
+      "norm_ratio": 1.0016989707946777
+    },
+    {
+      "layer": 1,
+      "cosine": 0.9999526739120483,
+      "relative_error": 0.009726474061608315,
+      "norm_ratio": 0.9999718070030212
+    },
+    {
+      "layer": 2,
+      "cosine": 0.9999611377716064,
+      "relative_error": 0.008820031769573689,
+      "norm_ratio": 1.0003471374511719
+    },
+    {
+      "layer": 3,
+      "cosine": 0.9999595880508423,
+      "relative_error": 0.008990584872663021,
+      "norm_ratio": 1.000074863433838
+    },
+    {
+      "layer": 4,
+      "cosine": 0.9999570846557617,
+      "relative_error": 0.00927781593054533,
+      "norm_ratio": 0.999363124370575
+    },
+    {
+      "layer": 5,
+      "cosine": 0.9999455213546753,
+      "relative_error": 0.010446605272591114,
+      "norm_ratio": 0.9994534254074097
+    },
+    {
+      "layer": 6,
+      "cosine": 0.9999710321426392,
+      "relative_error": 0.007631669286638498,
+      "norm_ratio": 1.0004498958587646
+    },
+    {
+      "layer": 7,
+      "cosine": 0.9999618530273438,
+      "relative_error": 0.008741677738726139,
+      "norm_ratio": 0.9997557401657104
+    },
+    {
+      "layer": 8,
+      "cosine": 0.9999638795852661,
+      "relative_error": 0.008496269583702087,
+      "norm_ratio": 0.9996569752693176
+    },
+    {
+      "layer": 9,
+      "cosine": 0.9999430179595947,
+      "relative_error": 0.010703573003411293,
+      "norm_ratio": 0.9991782903671265
+    },
+    {
+      "layer": 10,
+      "cosine": 0.9999578595161438,
+      "relative_error": 0.009181035682559013,
+      "norm_ratio": 0.9998088479042053
+    },
+    {
+      "layer": 11,
+      "cosine": 0.9999562501907349,
+      "relative_error": 0.009370289742946625,
+      "norm_ratio": 1.0002506971359253
+    },
+    {
+      "layer": 12,
+      "cosine": 0.9999651312828064,
+      "relative_error": 0.008371470496058464,
+      "norm_ratio": 0.9994820952415466
+    },
+    {
+      "layer": 13,
+      "cosine": 0.9999682903289795,
+      "relative_error": 0.008007127791643143,
+      "norm_ratio": 1.0008262395858765
+    },
+    {
+      "layer": 14,
+      "cosine": 0.9999658465385437,
+      "relative_error": 0.008274818770587444,
+      "norm_ratio": 0.9994836449623108
+    },
+    {
+      "layer": 15,
+      "cosine": 0.9999639987945557,
+      "relative_error": 0.008494905196130276,
+      "norm_ratio": 0.9999258518218994
+    },
+    {
+      "layer": 16,
+      "cosine": 0.9999645352363586,
+      "relative_error": 0.008409661240875721,
+      "norm_ratio": 0.9999029040336609
+    },
+    {
+      "layer": 17,
+      "cosine": 0.9999745488166809,
+      "relative_error": 0.007169272750616074,
+      "norm_ratio": 1.0007483959197998
+    },
+    {
+      "layer": 18,
+      "cosine": 0.9999774098396301,
+      "relative_error": 0.006759826093912125,
+      "norm_ratio": 1.0007188320159912
+    },
+    {
+      "layer": 19,
+      "cosine": 0.9999802112579346,
+      "relative_error": 0.006324014626443386,
+      "norm_ratio": 1.0007426738739014
+    },
+    {
+      "layer": 20,
+      "cosine": 0.9999789595603943,
+      "relative_error": 0.00651848129928112,
+      "norm_ratio": 1.0004215240478516
+    },
+    {
+      "layer": 21,
+      "cosine": 0.999988317489624,
+      "relative_error": 0.004840487614274025,
+      "norm_ratio": 1.0001500844955444
+    },
+    {
+      "layer": 22,
+      "cosine": 0.9999712705612183,
+      "relative_error": 0.007607271894812584,
+      "norm_ratio": 0.9994288086891174
+    },
+    {
+      "layer": 23,
+      "cosine": 0.999984622001648,
+      "relative_error": 0.005596359260380268,
+      "norm_ratio": 0.9992698431015015
+    },
+    {
+      "layer": 24,
+      "cosine": 0.9999867081642151,
+      "relative_error": 0.005163930356502533,
+      "norm_ratio": 1.0001872777938843
+    },
+    {
+      "layer": 25,
+      "cosine": 0.9999889135360718,
+      "relative_error": 0.004718984942883253,
+      "norm_ratio": 1.0004435777664185
+    },
+    {
+      "layer": 26,
+      "cosine": 0.9999880194664001,
+      "relative_error": 0.004914097022265196,
+      "norm_ratio": 1.0004340410232544
+    },
+    {
+      "layer": 27,
+      "cosine": 0.9999908804893494,
+      "relative_error": 0.00428756745532155,
+      "norm_ratio": 0.9997773170471191
+    },
+    {
+      "layer": 28,
+      "cosine": 0.9999939799308777,
+      "relative_error": 0.0034651414025574923,
+      "norm_ratio": 0.9997623562812805
+    },
+    {
+      "layer": 29,
+      "cosine": 0.9999948143959045,
+      "relative_error": 0.0032336930744349957,
+      "norm_ratio": 0.9998178482055664
+    },
+    {
+      "layer": 30,
+      "cosine": 0.9999947547912598,
+      "relative_error": 0.0032572357449680567,
+      "norm_ratio": 1.0003843307495117
+    },
+    {
+      "layer": 31,
+      "cosine": 0.9999951720237732,
+      "relative_error": 0.003116701962426305,
+      "norm_ratio": 1.0000306367874146
+    }
+  ],
+  "minimum_cosine": 0.9999270439147949,
+  "maximum_relative_error": 0.012207924388349056,
+  "passed": false,
+  "thresholds": {
+    "minimum_cosine_exclusive": 0.999,
+    "maximum_relative_error_exclusive": 0.01
+  },
+  "identity": {
+    "case": "depth32",
+    "shape": [
+      512,
+      32
+    ],
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "scaling_sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801"
+    },
+    "config": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    }
+  }
+}

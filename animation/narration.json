@@ -1,0 +1,167 @@
+[
+  {
+    "id": "opening_title",
+    "section": "Opening and motivation",
+    "text": "In 1994, K. P. Unnikrishnan and K. P. Venugopal published Alopex: A Correlation-Based Learning Algorithm for Feed-Forward and Recurrent Neural Networks. Their question was unusually direct. Could every weight in a network learn from changes in one global error, without explicitly differentiating through the network?"
+  },
+  {
+    "id": "opening_context",
+    "section": "Opening and motivation",
+    "text": "The paper treats learning as optimization. A set of weights produces network outputs; those outputs define an error E; and learning searches weight space for a low value of E. The authors wanted the same search rule to work for feed-forward networks, recurrent networks, arbitrary transfer functions, and different error measures."
+  },
+  {
+    "id": "backprop_contrast",
+    "section": "Opening and motivation",
+    "text": "Backpropagation assigns credit by applying the chain rule through a known differentiable computation graph. Alopex takes a different route. It remembers how each weight moved, observes how the global error changed, and correlates those two changes. Only the scalar error change must be broadcast to every connection."
+  },
+  {
+    "id": "information_flow",
+    "section": "Opening and motivation",
+    "text": "That creates two information streams. The first is local: this connection knows its own recent change, delta w i j. The second is global: the network supplies delta E. Their product becomes a noisy local credit signal. The procedure is stochastic, derivative-free, and parallel across weights."
+  },
+  {
+    "id": "weight_update",
+    "section": "The correlation mechanism",
+    "text": "Start with the basic update in equation one. At iteration n, weight w i j equals its previous value plus a small signed step, delta i j. Every step has the same magnitude, delta, but it may be positive or negative. All weights receive their signed steps simultaneously."
+  },
+  {
+    "id": "negative_probability",
+    "section": "The correlation mechanism",
+    "text": "Equation two makes the sign probabilistic. A negative step occurs with probability p i j, and a positive step with probability one minus p i j. The algorithm therefore does not compute a real-valued gradient update. It chooses one of two fixed directions for every coordinate."
+  },
+  {
+    "id": "boltzmann_rule",
+    "section": "The correlation mechanism",
+    "text": "Equation three maps a correlation into that probability with a Boltzmann logistic rule. Positive correlation makes a negative step more likely; negative correlation makes it less likely. The temperature T controls how strongly the correlation changes the decision."
+  },
+  {
+    "id": "correlation_definition",
+    "section": "The correlation mechanism",
+    "text": "The key quantity appears in equation four. C i j is delta w i j times delta E. The weight change is local to one connection. The error change is global. Multiplying them records whether that connection's previous motion accompanied improvement or deterioration of the entire network objective."
+  },
+  {
+    "id": "two_step_memory",
+    "section": "The correlation mechanism",
+    "text": "Both differences look backward over the previous two states. Delta w compares the last two values of one weight. Delta E compares the last two error measurements. Alopex therefore uses delayed evidence: first perturb the system, then observe the consequence, then bias the next perturbation."
+  },
+  {
+    "id": "direction_form",
+    "section": "The correlation mechanism",
+    "text": "The paper rewrites the same logic with a binary direction x i j. Each update is delta times either plus one or minus one. The direction is randomly initialized, then independently kept or flipped at the next iteration. This form exposes the algorithm's central behavior more clearly."
+  },
+  {
+    "id": "keep_when_better",
+    "section": "The correlation mechanism",
+    "text": "If delta E is negative, the error improved. Equation nine then gives a keep probability above one half, so each weight is biased toward continuing its previous direction. If delta E is positive, the probability falls below one half, and each weight is biased toward reversing direction."
+  },
+  {
+    "id": "independent_flips",
+    "section": "The correlation mechanism",
+    "text": "This is a bias, not a command. Every coordinate samples its own Bernoulli decision. Some directions continue and others reverse, even though they share the same delta E. The network performs a correlated but noisy walk through a high-dimensional weight space, accepting every resulting change."
+  },
+  {
+    "id": "temperature_sigmoid",
+    "section": "Temperature and annealing",
+    "text": "Temperature sets the balance between exploration and exploitation. With a large T, the logistic curve is nearly flat and keep probabilities remain close to one half. With a smaller T, the same error change produces a much more decisive keep or flip bias."
+  },
+  {
+    "id": "temperature_tradeoff",
+    "section": "Temperature and annealing",
+    "text": "Too much temperature leaves the motion almost random, so the search may never settle. Too little temperature makes the response nearly deterministic, which can trap the trajectory in a local minimum. The paper therefore does not use a simple monotonic cooling schedule."
+  },
+  {
+    "id": "annealing_equation",
+    "section": "Temperature and annealing",
+    "text": "Every N iterations, equation six c resets T to delta times the recent mean absolute error change. Small recent changes cool the search near a minimum. Large changes reheat it in active regions. The authors report typical averaging windows between ten and one hundred iterations."
+  },
+  {
+    "id": "illustrative_walk",
+    "section": "Temperature and annealing",
+    "text": "This trajectory is a seeded illustrative reconstruction, not data copied from the paper. It runs the published binary-direction rule on a two-dimensional multimodal surface. The initial temperature is high; later correlation windows sharpen the choices; and occasional reversals let the path cross ridges before settling into a low basin."
+  },
+  {
+    "id": "paper_path_note",
+    "section": "Temperature and annealing",
+    "text": "The paper presents a related path for its XOR network, projected onto two weights. The authors carefully note that the displayed surface fixes the other weights at their final values, even though those weights changed during learning. The projection is explanatory, not the full training geometry."
+  },
+  {
+    "id": "architecture_swap",
+    "section": "Why the algorithm was unusual",
+    "text": "Because Alopex only asks for parameter changes and an objective value, the learning module need not change when the architecture changes. The paper attaches the same rule to ordinary feed-forward multilayer perceptrons and to recurrent networks with a fully interconnected hidden layer, including self-loops."
+  },
+  {
+    "id": "annealing_comparison",
+    "section": "Why the algorithm was unusual",
+    "text": "The paper distinguishes Alopex from simulated annealing in three ways. It uses the correlation delta E times delta w, rather than delta E alone. It accepts all proposed weight changes. And it updates every weight simultaneously during an iteration."
+  },
+  {
+    "id": "universality_claim",
+    "section": "Why the algorithm was unusual",
+    "text": "In the paper's sense, this makes the rule universal across network structures, transfer functions, and error measures. That is an architectural claim, not a claim that every optimization problem becomes easy. The algorithm exchanges derivative requirements for stochastic search and careful choices of step size and temperature."
+  },
+  {
+    "id": "results_boundary",
+    "section": "Evidence reported in the paper",
+    "text": "We now switch from the illustrative reconstruction to values reported in the 1994 paper. These experiments use the authors' stopping criteria and historical baselines. They should be read as evidence for the original algorithm in its contemporary setting, not as a modern benchmark comparison."
+  },
+  {
+    "id": "xor_curve",
+    "section": "Evidence reported in the paper",
+    "text": "For XOR, figure one compares backpropagation, single-weight perturbation, and Alopex at two step sizes. A small Alopex step produces a relatively smooth decrease. A larger step descends faster but with visible stochastic jumps. The plot makes the speed versus smoothness tradeoff concrete."
+  },
+  {
+    "id": "table_one",
+    "section": "Evidence reported in the paper",
+    "text": "Across one hundred trials in table one, the reported average iterations were one thousand one hundred seventy-five for backpropagation and four hundred seventy-eight for Alopex on XOR; five hundred ninety-five and three hundred fifty-three on four-bit parity; and two thousand six hundred seventy-six and three thousand ninety-two on the four-two-four encoder."
+  },
+  {
+    "id": "error_landscapes",
+    "section": "Evidence reported in the paper",
+    "text": "The authors also vary the objective itself. Their squared-error slices around an XOR solution contain plateaus and additional structure, while the log-error slices are smoother. Alopex permits this change because its update never differentiates the selected error measure."
+  },
+  {
+    "id": "stuck_rates",
+    "section": "Evidence reported in the paper",
+    "text": "On XOR, table six reports that log-error Alopex remained stuck after twenty thousand iterations in four percent of trials. Squared-error Alopex was stuck in nineteen percent, and squared-error backpropagation in fifteen percent. The log objective improved reliability here, although its reported average iteration count was not the smallest."
+  },
+  {
+    "id": "encoder_scaling",
+    "section": "Evidence reported in the paper",
+    "text": "The encoder experiments sharpen that point. With square error, the reported runs converged for four- and eight-bit encoders but not for sixteen or thirty-two bits. With log error, Alopex reached all four sizes, requiring about twenty thousand iterations at sixteen bits and seventy-five thousand five hundred eighty-six at thirty-two bits."
+  },
+  {
+    "id": "monks_results",
+    "section": "Evidence reported in the paper",
+    "text": "On the three MONK's classification problems, the paper reports one hundred percent test accuracy for Alopex on every problem. The listed backpropagation and cascade-correlation baselines reached one hundred percent on the first two, but less than one hundred percent on the noisy third problem."
+  },
+  {
+    "id": "symmetry_results",
+    "section": "Evidence reported in the paper",
+    "text": "For four-by-four mirror symmetry, log-error Alopex reported generalization accuracies of seventy-four, seventy-nine point three, and seventy-nine point eight percent across the three input probabilities. The corresponding square-error values were lower, reinforcing the paper's emphasis on the choice of objective."
+  },
+  {
+    "id": "temporal_xor",
+    "section": "Evidence reported in the paper",
+    "text": "Finally, the same algorithm trains recurrent networks on temporal XOR. The output at time t must equal the XOR of two earlier input bits. Delays zero, one, and two used hidden layers of two, four, and six units, with reported training times of six thousand, four thousand six hundred sixty-eight, and twenty-seven thousand iterations."
+  },
+  {
+    "id": "temporal_output",
+    "section": "Evidence reported in the paper",
+    "text": "For the delay-two network, the paper overlays the target and actual output sequences. Their close agreement demonstrates the intended result: the recurrent state has retained the required input history, and the same scalar-error correlation rule has adjusted both feed-forward and recurrent connections."
+  },
+  {
+    "id": "paper_caveat",
+    "section": "Caveat and conclusion",
+    "text": "The discussion also contains an important caveat. A single scalar error updates every weight. The authors warn that this may become a problem with hundreds of output units or many hidden layers, and suggest that learning may need to be subdivided. The paper does not claim effortless scaling to arbitrary networks."
+  },
+  {
+    "id": "historical_contribution",
+    "section": "Caveat and conclusion",
+    "text": "ALOPEX's historical contribution is a compact credit-assignment idea: perturb locally, measure a global consequence, retain the directions correlated with improvement, and control uncertainty with temperature. It combines a global objective, local memory, stochastic exploration, and parallel parameter updates in one reusable rule."
+  },
+  {
+    "id": "closing_credits",
+    "section": "Caveat and conclusion",
+    "text": "This animation was based on the 1994 Neural Computation paper by K. P. Unnikrishnan and K. P. Venugopal. The figures were redrawn as native Manim graphics; illustrative data were generated separately and labelled as such; and the narration uses a synthetic voice."
+  }
+]

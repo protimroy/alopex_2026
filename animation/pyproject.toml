@@ -1,0 +1,20 @@
+[project]
+name = "alopex-1994-animation"
+version = "0.1.0"
+description = "A narrated Manim tour of Unnikrishnan and Venugopal's 1994 ALOPEX paper"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "edge-tts==7.2.8",
+    "manim==0.20.1",
+    "numpy>=2.0,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3,<10",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]

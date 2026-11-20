@@ -1,0 +1,425 @@
+{
+  "role": "one-batch reverse-mode diagnostic only; no parameter updates",
+  "width": 512,
+  "hidden_stages": 64,
+  "batch_size": 8,
+  "seed": 1519,
+  "tangent_dtype": "torch.bfloat16",
+  "layers": [
+    {
+      "layer": 0,
+      "cosine": 0.9998925924301147,
+      "relative_error": 0.014674386940896511,
+      "norm_ratio": 1.0006861686706543
+    },
+    {
+      "layer": 1,
+      "cosine": 0.9998643398284912,
+      "relative_error": 0.01646583341062069,
+      "norm_ratio": 0.9996130466461182
+    },
+    {
+      "layer": 2,
+      "cosine": 0.9998487234115601,
+      "relative_error": 0.017400268465280533,
+      "norm_ratio": 0.9993683099746704
+    },
+    {
+      "layer": 3,
+      "cosine": 0.9998646974563599,
+      "relative_error": 0.016541972756385803,
+      "norm_ratio": 0.9980877041816711
+    },
+    {
+      "layer": 4,
+      "cosine": 0.9999014139175415,
+      "relative_error": 0.014047123491764069,
+      "norm_ratio": 1.0002192258834839
+    },
+    {
+      "layer": 5,
+      "cosine": 0.9999264478683472,
+      "relative_error": 0.012160048820078373,
+      "norm_ratio": 0.999007523059845
+    },
+    {
+      "layer": 6,
+      "cosine": 0.9998781681060791,
+      "relative_error": 0.015630166977643967,
+      "norm_ratio": 0.9991492033004761
+    },
+    {
+      "layer": 7,
+      "cosine": 0.9998761415481567,
+      "relative_error": 0.015737880021333694,
+      "norm_ratio": 0.9997681379318237
+    },
+    {
+      "layer": 8,
+      "cosine": 0.9999212622642517,
+      "relative_error": 0.012619256041944027,
+      "norm_ratio": 1.001276969909668
+    },
+    {
+      "layer": 9,
+      "cosine": 0.9999157786369324,
+      "relative_error": 0.012982172891497612,
+      "norm_ratio": 0.9997051358222961
+    },
+    {
+      "layer": 10,
+      "cosine": 0.9999138116836548,
+      "relative_error": 0.013130447827279568,
+      "norm_ratio": 1.0000436305999756
+    },
+    {
+      "layer": 11,
+      "cosine": 0.9999073147773743,
+      "relative_error": 0.013676165603101254,
+      "norm_ratio": 0.998663604259491
+    },
+    {
+      "layer": 12,
+      "cosine": 0.9999078512191772,
+      "relative_error": 0.013797629624605179,
+      "norm_ratio": 0.9974779486656189
+    },
+    {
+      "layer": 13,
+      "cosine": 0.9999043941497803,
+      "relative_error": 0.01390141248703003,
+      "norm_ratio": 0.9985158443450928
+    },
+    {
+      "layer": 14,
+      "cosine": 0.9999289512634277,
+      "relative_error": 0.011922569014132023,
+      "norm_ratio": 1.0001338720321655
+    },
+    {
+      "layer": 15,
+      "cosine": 0.9998884201049805,
+      "relative_error": 0.015073830261826515,
+      "norm_ratio": 0.9978845715522766
+    },
+    {
+      "layer": 16,
+      "cosine": 0.9999131560325623,
+      "relative_error": 0.013256905600428581,
+      "norm_ratio": 0.9985005855560303
+    },
+    {
+      "layer": 17,
+      "cosine": 0.9999417066574097,
+      "relative_error": 0.010794379748404026,
+      "norm_ratio": 1.0000892877578735
+    },
+    {
+      "layer": 18,
+      "cosine": 0.999920666217804,
+      "relative_error": 0.012636985629796982,
+      "norm_ratio": 1.0007855892181396
+    },
+    {
+      "layer": 19,
+      "cosine": 0.9999231100082397,
+      "relative_error": 0.012441705912351608,
+      "norm_ratio": 0.9988771677017212
+    },
+    {
+      "layer": 20,
+      "cosine": 0.9999222755432129,
+      "relative_error": 0.012525932863354683,
+      "norm_ratio": 1.0011391639709473
+    },
+    {
+      "layer": 21,
+      "cosine": 0.9999337196350098,
+      "relative_error": 0.011602508835494518,
+      "norm_ratio": 0.9985341429710388
+    },
+    {
+      "layer": 22,
+      "cosine": 0.9999121427536011,
+      "relative_error": 0.01337746437638998,
+      "norm_ratio": 0.9981218576431274
+    },
+    {
+      "layer": 23,
+      "cosine": 0.9999248385429382,
+      "relative_error": 0.012316685169935226,
+      "norm_ratio": 0.9987542629241943
+    },
+    {
+      "layer": 24,
+      "cosine": 0.9999353885650635,
+      "relative_error": 0.011360499076545238,
+      "norm_ratio": 0.9998700618743896
+    },
+    {
+      "layer": 25,
+      "cosine": 0.9999473094940186,
+      "relative_error": 0.010666248388588428,
+      "norm_ratio": 1.0028290748596191
+    },
+    {
+      "layer": 26,
+      "cosine": 0.9999431371688843,
+      "relative_error": 0.010693086311221123,
+      "norm_ratio": 0.9992569088935852
+    },
+    {
+      "layer": 27,
+      "cosine": 0.9999529123306274,
+      "relative_error": 0.00972437858581543,
+      "norm_ratio": 0.9993095993995667
+    },
+    {
+      "layer": 28,
+      "cosine": 0.9999433159828186,
+      "relative_error": 0.010661887004971504,
+      "norm_ratio": 1.0004962682724
+    },
+    {
+      "layer": 29,
+      "cosine": 0.9999518394470215,
+      "relative_error": 0.009831518866121769,
+      "norm_ratio": 1.0002583265304565
+    },
+    {
+      "layer": 30,
+      "cosine": 0.9999420642852783,
+      "relative_error": 0.010856639593839645,
+      "norm_ratio": 1.0013316869735718
+    },
+    {
+      "layer": 31,
+      "cosine": 0.9999344348907471,
+      "relative_error": 0.011447831057012081,
+      "norm_ratio": 0.9997576475143433
+    },
+    {
+      "layer": 32,
+      "cosine": 0.9999426007270813,
+      "relative_error": 0.010864523239433765,
+      "norm_ratio": 0.9981474876403809
+    },
+    {
+      "layer": 33,
+      "cosine": 0.9999476671218872,
+      "relative_error": 0.01029284205287695,
+      "norm_ratio": 1.0010986328125
+    },
+    {
+      "layer": 34,
+      "cosine": 0.9999467134475708,
+      "relative_error": 0.010332453064620495,
+      "norm_ratio": 1.0003875494003296
+    },
+    {
+      "layer": 35,
+      "cosine": 0.9999384880065918,
+      "relative_error": 0.011093448847532272,
+      "norm_ratio": 1.0000712871551514
+    },
+    {
+      "layer": 36,
+      "cosine": 0.9999481439590454,
+      "relative_error": 0.010223960503935814,
+      "norm_ratio": 0.9990670680999756
+    },
+    {
+      "layer": 37,
+      "cosine": 0.9999464154243469,
+      "relative_error": 0.010397606529295444,
+      "norm_ratio": 0.9990702867507935
+    },
+    {
+      "layer": 38,
+      "cosine": 0.9999618530273438,
+      "relative_error": 0.00875505618751049,
+      "norm_ratio": 1.0004973411560059
+    },
+    {
+      "layer": 39,
+      "cosine": 0.9999464750289917,
+      "relative_error": 0.01035626046359539,
+      "norm_ratio": 1.0004487037658691
+    },
+    {
+      "layer": 40,
+      "cosine": 0.9999545216560364,
+      "relative_error": 0.009579927660524845,
+      "norm_ratio": 1.0008810758590698
+    },
+    {
+      "layer": 41,
+      "cosine": 0.9999779462814331,
+      "relative_error": 0.006768255494534969,
+      "norm_ratio": 0.9986650943756104
+    },
+    {
+      "layer": 42,
+      "cosine": 0.9999631643295288,
+      "relative_error": 0.008581042289733887,
+      "norm_ratio": 0.999915361404419
+    },
+    {
+      "layer": 43,
+      "cosine": 0.9999570846557617,
+      "relative_error": 0.009267034940421581,
+      "norm_ratio": 1.0001438856124878
+    },
+    {
+      "layer": 44,
+      "cosine": 0.999966561794281,
+      "relative_error": 0.008282339200377464,
+      "norm_ratio": 1.0012871026992798
+    },
+    {
+      "layer": 45,
+      "cosine": 0.9999682307243347,
+      "relative_error": 0.007977526634931564,
+      "norm_ratio": 0.9997276663780212
+    },
+    {
+      "layer": 46,
+      "cosine": 0.9999605417251587,
+      "relative_error": 0.00889913085848093,
+      "norm_ratio": 1.0005372762680054
+    },
+    {
+      "layer": 47,
+      "cosine": 0.9999725818634033,
+      "relative_error": 0.007398873567581177,
+      "norm_ratio": 1.000304937362671
+    },
+    {
+      "layer": 48,
+      "cosine": 0.9999716877937317,
+      "relative_error": 0.007524445652961731,
+      "norm_ratio": 0.9999896883964539
+    },
+    {
+      "layer": 49,
+      "cosine": 0.9999785423278809,
+      "relative_error": 0.006551283411681652,
+      "norm_ratio": 1.000191330909729
+    },
+    {
+      "layer": 50,
+      "cosine": 0.9999722838401794,
+      "relative_error": 0.007459559012204409,
+      "norm_ratio": 0.9995819926261902
+    },
+    {
+      "layer": 51,
+      "cosine": 0.9999796152114868,
+      "relative_error": 0.006442357320338488,
+      "norm_ratio": 1.0008842945098877
+    },
+    {
+      "layer": 52,
+      "cosine": 0.9999800324440002,
+      "relative_error": 0.006330106873065233,
+      "norm_ratio": 1.0005501508712769
+    },
+    {
+      "layer": 53,
+      "cosine": 0.9999890327453613,
+      "relative_error": 0.0046861665323376656,
+      "norm_ratio": 0.9999634027481079
+    },
+    {
+      "layer": 54,
+      "cosine": 0.999985933303833,
+      "relative_error": 0.005317987408488989,
+      "norm_ratio": 0.9998345375061035
+    },
+    {
+      "layer": 55,
+      "cosine": 0.9999734163284302,
+      "relative_error": 0.007290409877896309,
+      "norm_ratio": 1.0003079175949097
+    },
+    {
+      "layer": 56,
+      "cosine": 0.9999852180480957,
+      "relative_error": 0.005423758644610643,
+      "norm_ratio": 0.9998858571052551
+    },
+    {
+      "layer": 57,
+      "cosine": 0.9999909996986389,
+      "relative_error": 0.004382567945867777,
+      "norm_ratio": 0.9988977313041687
+    },
+    {
+      "layer": 58,
+      "cosine": 0.9999879598617554,
+      "relative_error": 0.0049024103209376335,
+      "norm_ratio": 0.9997041821479797
+    },
+    {
+      "layer": 59,
+      "cosine": 0.9999923706054688,
+      "relative_error": 0.003952224273234606,
+      "norm_ratio": 1.0005967617034912
+    },
+    {
+      "layer": 60,
+      "cosine": 0.9999903440475464,
+      "relative_error": 0.0044053420424461365,
+      "norm_ratio": 0.9996355772018433
+    },
+    {
+      "layer": 61,
+      "cosine": 0.9999915361404419,
+      "relative_error": 0.004158771596848965,
+      "norm_ratio": 1.0003756284713745
+    },
+    {
+      "layer": 62,
+      "cosine": 0.9999948740005493,
+      "relative_error": 0.0032122216653078794,
+      "norm_ratio": 1.0003148317337036
+    },
+    {
+      "layer": 63,
+      "cosine": 0.9999969005584717,
+      "relative_error": 0.0024821122642606497,
+      "norm_ratio": 0.9997677803039551
+    }
+  ],
+  "minimum_cosine": 0.9998487234115601,
+  "maximum_relative_error": 0.017400268465280533,
+  "passed": false,
+  "thresholds": {
+    "minimum_cosine_exclusive": 0.999,
+    "maximum_relative_error_exclusive": 0.01
+  },
+  "identity": {
+    "case": "depth64",
+    "shape": [
+      512,
+      64
+    ],
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "scaling_sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801"
+    },
+    "config": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    }
+  }
+}

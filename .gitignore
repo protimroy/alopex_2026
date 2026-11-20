@@ -1,0 +1,36 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv
+**/.venv/
+
+# Environment & secrets (NEVER track)
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Windows Zone.Identifier metadata
+*:Zone.Identifier
+
+# Datasets & model checkpoints
+data/
+current_experimentation/data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Heavy GPU profiler traces & rendered video/audio caches
+*_trace.json
+animation/media/
+animation/dist/
+animation/generated/

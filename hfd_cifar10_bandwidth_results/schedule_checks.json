@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "steps": 96,
+  "middle_layers": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "unique_coordinates_per_step": true,
+  "complete_coverage_per_cycle": true,
+  "first_cycle_matches_fixed": true,
+  "other_layers_unchanged": true,
+  "reproducible": true,
+  "global_rng_unchanged": true
+}

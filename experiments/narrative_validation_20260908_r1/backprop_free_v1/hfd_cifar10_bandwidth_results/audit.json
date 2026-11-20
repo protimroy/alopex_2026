@@ -1,0 +1,384 @@
+{
+  "passed": true,
+  "reverse_mode_batches": 1,
+  "tangent_dtype": "torch.bfloat16",
+  "configuration": {
+    "k4": {
+      "K": [
+        64,
+        4,
+        4,
+        4,
+        4,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k8": {
+      "K": [
+        64,
+        8,
+        8,
+        8,
+        8,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k16": {
+      "K": [
+        64,
+        16,
+        16,
+        16,
+        16,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k32": {
+      "K": [
+        64,
+        32,
+        32,
+        32,
+        32,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k16_reshuffle": {
+      "K": [
+        64,
+        16,
+        16,
+        16,
+        16,
+        16,
+        40
+      ],
+      "schedule": "middle_reshuffle"
+    },
+    "adamw": {
+      "K": null,
+      "schedule": null
+    },
+    "high264": {
+      "K": [
+        64,
+        32,
+        32,
+        32,
+        32,
+        32,
+        40
+      ],
+      "schedule": "fixed"
+    }
+  },
+  "arms": {
+    "k4": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 4,
+          "cosine": 0.9999832510948181,
+          "relative_error": 0.00591319752857089
+        },
+        {
+          "layer": 2,
+          "K": 4,
+          "cosine": 0.9999847412109375,
+          "relative_error": 0.005534464493393898
+        },
+        {
+          "layer": 3,
+          "K": 4,
+          "cosine": 0.9999851584434509,
+          "relative_error": 0.0054677510634064674
+        },
+        {
+          "layer": 4,
+          "K": 4,
+          "cosine": 0.9999868273735046,
+          "relative_error": 0.005194848868995905
+        },
+        {
+          "layer": 5,
+          "K": 16,
+          "cosine": 0.9999881982803345,
+          "relative_error": 0.004857518244534731
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    },
+    "k8": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 8,
+          "cosine": 0.9999787211418152,
+          "relative_error": 0.006729060783982277
+        },
+        {
+          "layer": 2,
+          "K": 8,
+          "cosine": 0.999980092048645,
+          "relative_error": 0.006329928524792194
+        },
+        {
+          "layer": 3,
+          "K": 8,
+          "cosine": 0.999985933303833,
+          "relative_error": 0.005344840232282877
+        },
+        {
+          "layer": 4,
+          "K": 8,
+          "cosine": 0.9999879002571106,
+          "relative_error": 0.004980298224836588
+        },
+        {
+          "layer": 5,
+          "K": 16,
+          "cosine": 0.9999881982803345,
+          "relative_error": 0.004857518244534731
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    },
+    "k16": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 16,
+          "cosine": 0.999981701374054,
+          "relative_error": 0.006162100005894899
+        },
+        {
+          "layer": 2,
+          "K": 16,
+          "cosine": 0.9999849200248718,
+          "relative_error": 0.005480453372001648
+        },
+        {
+          "layer": 3,
+          "K": 16,
+          "cosine": 0.9999854564666748,
+          "relative_error": 0.005418536253273487
+        },
+        {
+          "layer": 4,
+          "K": 16,
+          "cosine": 0.9999845623970032,
+          "relative_error": 0.005738859064877033
+        },
+        {
+          "layer": 5,
+          "K": 16,
+          "cosine": 0.9999881982803345,
+          "relative_error": 0.004857518244534731
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    },
+    "k32": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 32,
+          "cosine": 0.9999814033508301,
+          "relative_error": 0.0061269779689610004
+        },
+        {
+          "layer": 2,
+          "K": 32,
+          "cosine": 0.9999845027923584,
+          "relative_error": 0.005583193618804216
+        },
+        {
+          "layer": 3,
+          "K": 32,
+          "cosine": 0.9999849796295166,
+          "relative_error": 0.005465010181069374
+        },
+        {
+          "layer": 4,
+          "K": 32,
+          "cosine": 0.9999854564666748,
+          "relative_error": 0.0054117063991725445
+        },
+        {
+          "layer": 5,
+          "K": 16,
+          "cosine": 0.9999881982803345,
+          "relative_error": 0.004857518244534731
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    },
+    "k16_reshuffle": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 16,
+          "cosine": 0.999981701374054,
+          "relative_error": 0.006162100005894899
+        },
+        {
+          "layer": 2,
+          "K": 16,
+          "cosine": 0.9999849200248718,
+          "relative_error": 0.005480453372001648
+        },
+        {
+          "layer": 3,
+          "K": 16,
+          "cosine": 0.9999854564666748,
+          "relative_error": 0.005418536253273487
+        },
+        {
+          "layer": 4,
+          "K": 16,
+          "cosine": 0.9999845623970032,
+          "relative_error": 0.005738859064877033
+        },
+        {
+          "layer": 5,
+          "K": 16,
+          "cosine": 0.9999881982803345,
+          "relative_error": 0.004857518244534731
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    },
+    "high264": {
+      "layers": [
+        {
+          "layer": 0,
+          "K": 64,
+          "cosine": 0.9999767541885376,
+          "relative_error": 0.006847986951470375
+        },
+        {
+          "layer": 1,
+          "K": 32,
+          "cosine": 0.9999814033508301,
+          "relative_error": 0.0061269779689610004
+        },
+        {
+          "layer": 2,
+          "K": 32,
+          "cosine": 0.9999845027923584,
+          "relative_error": 0.005583193618804216
+        },
+        {
+          "layer": 3,
+          "K": 32,
+          "cosine": 0.9999849796295166,
+          "relative_error": 0.005465010181069374
+        },
+        {
+          "layer": 4,
+          "K": 32,
+          "cosine": 0.9999854564666748,
+          "relative_error": 0.0054117063991725445
+        },
+        {
+          "layer": 5,
+          "K": 32,
+          "cosine": 0.9999877214431763,
+          "relative_error": 0.004951050505042076
+        },
+        {
+          "layer": 6,
+          "K": 40,
+          "cosine": 0.9999907612800598,
+          "relative_error": 0.004314613528549671
+        }
+      ],
+      "min_cosine": 0.9999767541885376,
+      "max_relative_error": 0.006847986951470375,
+      "passed": true
+    }
+  },
+  "provenance": {
+    "hfd_bandwidth_sweep.py": "e350f41f36ef58e66de12b4dc28b5def2e5694ebb3ac1f4952c8acb78f5b7426",
+    "validate_coordinate_hfd.py": "e0d68208539310c274875d89c4a255fe23f3e9283d1186c08f5b3937eaf97bf2",
+    "coordinate_hfd_v1_core.py": "eae7a946c509b9abdb5e636b907f5e24caeeb8d1f19597d2f012cc74635daa7a"
+  }
+}

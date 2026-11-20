@@ -1,0 +1,5 @@
+policy,success_rate
+random,0.4970703125
+oracle,1.0
+constant_left,0.5
+constant_right,0.5

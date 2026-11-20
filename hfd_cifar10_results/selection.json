@@ -1,0 +1,5 @@
+{
+  "selected_lr": 0.001,
+  "criterion": "final_epoch_validation_accuracy_then_lower_loss",
+  "test_set_used_for_selection": false
+}

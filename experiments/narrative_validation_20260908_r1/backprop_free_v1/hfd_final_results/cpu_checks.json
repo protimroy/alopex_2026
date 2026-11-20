@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "scope": "Small synthetic CPU implementation tests; not real-CIFAR evidence",
+  "anchors": {
+    "role": "oracle diagnostics, not genuine HFD",
+    "passed": true,
+    "tiny_test": true,
+    "width": 8,
+    "stages": 3,
+    "batch_size": 4,
+    "full_rank": 8,
+    "full_rank_used_only_for_sanity_check": true,
+    "trajectory": [
+      {
+        "step": 1,
+        "oracle_actuator_update": {
+          "cosine": 0.9999996423721313,
+          "relative_error": 3.1925790722198144e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        "oracle_actuator_parameters": {
+          "cosine": 0.9999998211860657,
+          "relative_error": 8.899732506506552e-09,
+          "norm_ratio": 1.0
+        },
+        "full_forward_update": {
+          "cosine": 0.9999996423721313,
+          "relative_error": 3.168421471855254e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        "full_forward_parameters": {
+          "cosine": 0.9999998211860657,
+          "relative_error": 8.832401476865925e-09,
+          "norm_ratio": 1.0
+        }
+      },
+      {
+        "step": 2,
+        "oracle_actuator_update": {
+          "cosine": 0.9999997615814209,
+          "relative_error": 9.665366178523982e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        "oracle_actuator_parameters": {
+          "cosine": 1.0000001192092896,
+          "relative_error": 1.925981152339773e-08,
+          "norm_ratio": 1.0
+        },
+        "full_forward_update": {
+          "cosine": 0.9999997019767761,
+          "relative_error": 1.0740428706412786e-06,
+          "norm_ratio": 1.0000001192092896
+        },
+        "full_forward_parameters": {
+          "cosine": 1.0000001192092896,
+          "relative_error": 2.1137870120924163e-08,
+          "norm_ratio": 1.0
+        }
+      },
+      {
+        "step": 3,
+        "oracle_actuator_update": {
+          "cosine": 1.0,
+          "relative_error": 1.094081994779117e-06,
+          "norm_ratio": 1.0
+        },
+        "oracle_actuator_parameters": {
+          "cosine": 1.0,
+          "relative_error": 2.2625421536304202e-08,
+          "norm_ratio": 1.0
+        },
+        "full_forward_update": {
+          "cosine": 1.0,
+          "relative_error": 1.2154551995990914e-06,
+          "norm_ratio": 0.9999999403953552
+        },
+        "full_forward_parameters": {
+          "cosine": 1.0000001192092896,
+          "relative_error": 2.5376621692885237e-08,
+          "norm_ratio": 1.0
+        }
+      },
+      {
+        "step": 4,
+        "oracle_actuator_update": {
+          "cosine": 1.000000238418579,
+          "relative_error": 1.4420162415262894e-06,
+          "norm_ratio": 1.0
+        },
+        "oracle_actuator_parameters": {
+          "cosine": 1.0,
+          "relative_error": 2.382594566086027e-08,
+          "norm_ratio": 1.0
+        },
+        "full_forward_update": {
+          "cosine": 1.000000238418579,
+          "relative_error": 1.617595899006119e-06,
+          "norm_ratio": 1.0
+        },
+        "full_forward_parameters": {
+          "cosine": 1.0,
+          "relative_error": 2.6875582648244745e-08,
+          "norm_ratio": 1.0
+        }
+      },
+      {
+        "step": 5,
+        "oracle_actuator_update": {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.7635709304595366e-06,
+          "norm_ratio": 0.9999998807907104
+        },
+        "oracle_actuator_parameters": {
+          "cosine": 0.9999999403953552,
+          "relative_error": 2.4323675518189702e-08,
+          "norm_ratio": 1.0
+        },
+        "full_forward_update": {
+          "cosine": 1.0,
+          "relative_error": 4.2415299503772985e-06,
+          "norm_ratio": 0.9999998807907104
+        },
+        "full_forward_parameters": {
+          "cosine": 0.9999999403953552,
+          "relative_error": 2.7489754472753702e-08,
+          "norm_ratio": 1.0
+        }
+      }
+    ],
+    "new_jvp_audits": {
+      "orthogonal_torch.float32": [
+        {
+          "cosine": 1.0,
+          "relative_error": 2.0305594716774067e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 1.6033521887948154e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 1.3389397679475223e-07,
+          "norm_ratio": 1.0
+        }
+      ],
+      "independent_torch.float32": [
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 1.9912853588266444e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 1.6466438523821125e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 1.356090137960564e-07,
+          "norm_ratio": 1.0
+        }
+      ],
+      "control_variate_torch.float32": [
+        {
+          "cosine": 1.0,
+          "relative_error": 2.0305594716774067e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 1.6033521887948154e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 1.3389397679475223e-07,
+          "norm_ratio": 1.0
+        }
+      ]
+    },
+    "thresholds": {
+      "actuator_parameter_relative_error": 1e-05,
+      "actuator_update_relative_error": 0.005,
+      "full_forward_parameter_relative_error": 0.0001,
+      "full_forward_update_relative_error": 0.01,
+      "minimum_jvp_cosine": 0.999
+    }
+  },
+  "sources": {
+    "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+    "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+    "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+    "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+  }
+}

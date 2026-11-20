@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "purpose": "Empirically test a bounded family; no claim to search all sparse-forward algorithms",
+  "calibration": {
+    "seed": 1519,
+    "train_examples": 45000,
+    "validation_examples": 5000,
+    "epochs": 20,
+    "selection": "final validation accuracy, then lower validation CE; official test excluded"
+  },
+  "final": {
+    "seeds": [
+      1523,
+      1524,
+      1525
+    ],
+    "epochs": 50,
+    "train_examples": 50000,
+    "test_examples": 10000,
+    "minimum_acceptable_gap_pp": 5.0,
+    "strong_gap_pp": 2.0,
+    "std_ddof": 1
+  },
+  "fixed": {
+    "width": 512,
+    "hidden_stages": 7,
+    "parameters": 3154442,
+    "res_scale": 0.5,
+    "batch_size": 128,
+    "label_smoothing": 0.05,
+    "weight_decay": 0.01,
+    "bias_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "parameter_and_moment_dtype": "FP32",
+    "tangent_dtype": "BF16",
+    "schedule": "cosine over full run horizon",
+    "tf32": false
+  },
+  "primary_candidates": [
+    "adamw",
+    "coordinate_original",
+    "coordinate_matched_lr",
+    "coordinate_moment_corrected",
+    "coordinate_uniform16",
+    "orthogonal16",
+    "independent16",
+    "jacobian_cv16"
+  ],
+  "configurations": {
+    "adamw": {
+      "estimator": "adamw",
+      "lr": 0.001
+    },
+    "coordinate_original": {
+      "estimator": "coordinate",
+      "K": [
+        64,
+        4,
+        4,
+        4,
+        4,
+        16,
+        40
+      ],
+      "lr": 0.006
+    },
+    "coordinate_matched_lr": {
+      "estimator": "coordinate",
+      "K": [
+        64,
+        4,
+        4,
+        4,
+        4,
+        16,
+        40
+      ],
+      "lr": 0.001
+    },
+    "coordinate_uniform16": {
+      "estimator": "coordinate",
+      "K": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "lr": 0.001
+    },
+    "coordinate_moment_corrected": {
+      "estimator": "coordinate",
+      "K": [
+        64,
+        4,
+        4,
+        4,
+        4,
+        16,
+        40
+      ],
+      "lr": 0.001,
+      "second_moment": "sampling_corrected"
+    },
+    "orthogonal16": {
+      "estimator": "orthogonal",
+      "rank": 16,
+      "lr": 0.001
+    },
+    "independent16": {
+      "estimator": "independent",
+      "rank": 16,
+      "lr": 0.001
+    },
+    "jacobian_cv16": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": true
+    },
+    "jacobian_prior16": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    },
+    "jacobian_cv32": {
+      "estimator": "control_variate",
+      "rank": 32,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": true
+    }
+  },
+  "mechanistic_questions": {
+    "coordinate_matched_lr": "Is the sixfold LR difference masking estimator quality?",
+    "coordinate_uniform16": "Rank/allocation-matched coordinate control for the rotated-basis experiments; not a claim that increasing middle K alone helps.",
+    "coordinate_moment_corrected": "Does sampling-induced squared-gradient inflation impair Adam scaling?",
+    "orthogonal16": "Does spatially dense orthogonal credit improve over axis-aligned masks?",
+    "independent16": "Does sharing the same sketch across a minibatch prevent noise averaging?",
+    "jacobian_cv16": "Can a JVP-trained Jacobian predictor lower residual-estimation variance?",
+    "jacobian_prior16": "Is the measured residual correction necessary beyond the learned prior?",
+    "jacobian_cv32": "If CV16 remains below strong calibration quality, does additional residual rank help the new representation?"
+  },
+  "refinement_rule": "Always test prior-only ablation after primary candidates. Test CV32 if CV16 trails AdamW by more than 2 validation pp. No additional LR sweep.",
+  "holdout_policy": "Freeze once; never use official-test performance to select or alter the method. A failed finalist closes only this tested family/budget.",
+  "sources": {
+    "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+    "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+    "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+    "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+  }
+}

@@ -1,0 +1,6 @@
+acceptance_fraction_mean,arm,category,final_train_accuracy_mean,final_train_accuracy_min,final_train_accuracy_std,logical_loss_evaluations_per_seed,n_seeds,pass,pass_level,peak_to_final_drawdown_max,steps
+nan,p1_f2_sparse_locked,p1,0.99375,0.98828125,0.004453810254293508,26000,5,True,locked,0.0,500
+0.25294525294525294,s0_split_50_50,split,0.859375,0.80859375,0.04605400829121717,25974,3,False,fail,0.01953125,481
+0.3208593208593209,s3_preview_75_25,split,0.9140625,0.90234375,0.010334966058846057,25974,3,False,fail,0.0,481
+0.14632034632034632,s5_delay100_preview_75_25,split,0.9205729166666666,0.91015625,0.009830513587592123,25990,3,False,fail,0.00390625,485
+0.21731601731601732,s6_delay100_rotating_holdout32,split,0.9375,0.9296875,0.0078125,25990,3,False,fail,0.00390625,485

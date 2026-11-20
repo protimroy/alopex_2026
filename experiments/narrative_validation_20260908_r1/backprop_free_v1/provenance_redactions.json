@@ -1,0 +1,113 @@
+{
+  "scope": "Public evidence replaces local account paths with <REPO>. Dependent audit byte-hash references are relinked; algorithm source hashes and numerical results are unchanged. Original repo evidence is untouched.",
+  "directly_redacted": [
+    "hfd_fair_results/audit.json",
+    "hfd_custom_results/audit.json",
+    "hfd_sram_results/audit.json",
+    "hfd_twoacc_results/audit.json",
+    "hfd_tuned_results/audit.json",
+    "hfd_fused_results/audit.json"
+  ],
+  "changed_files": [
+    {
+      "path": "hfd_fair_results/audit.json",
+      "original_sha256": "0b71a23792e8f6a52abf61676c5f355fec4fe85afa1d11b129f4d2a9b9a929a6",
+      "public_sha256": "b6dc225c66ffc7e3c085556e4a6e251d2849b21c3bce5df15b58a7e28f920cf2"
+    },
+    {
+      "path": "hfd_batched_results/audit.json",
+      "original_sha256": "510b9409d6b8cf724760f98fede706d8d10871ed3c5006ffcfe372fa9e63fc08",
+      "public_sha256": "c7b8b4aaccf84a7cfeb8cb718abde5d4f1292a3efc190f11d1d7e960a4ec10ae"
+    },
+    {
+      "path": "hfd_custom_results/audit.json",
+      "original_sha256": "e24beab7b8e0e5e7a755769f0923905c2fedcccac6fd0cb91a9e1529be348186",
+      "public_sha256": "5c70f58f79bce3d056b8623ab461fcc3a368c01856e32b0a3370152b66d7ac58"
+    },
+    {
+      "path": "hfd_sram_results/audit.json",
+      "original_sha256": "8c676e74f0a0a463c99eefc792497acb24a09ba0b4b5abfe527ad45fe1945331",
+      "public_sha256": "a7d3392c8c7dd897cb605fe41efe8ef3d10c423bfc00bed52c4d4f06c6d83506"
+    },
+    {
+      "path": "hfd_lookahead_results/audit.json",
+      "original_sha256": "02b846b1142e59991b5b3aa085f46541b35a1ba7298a789853ed024ef8ed223f",
+      "public_sha256": "bb998b8dc02e9c8119538847b66618c4b20e21c867ed9f306e8dccceb651cae9"
+    },
+    {
+      "path": "hfd_indexed_results/audit.json",
+      "original_sha256": "6973477a57a6b3e6af7a58b071e7cb98ec5d01a90de2b6b1c4444e5f5d436f07",
+      "public_sha256": "e3c99ee6ed383273021cc3e0d1be40a5046259458307e6afe501f791c0ae94a9"
+    },
+    {
+      "path": "hfd_primal_results/audit.json",
+      "original_sha256": "bf6aa42a060b010380b87cab1c3e12762f31c380a6cf28c7c8c5ca0e8ba32c9f",
+      "public_sha256": "1eb4b37ce1a79d7296a522356f584cecc7240ea9bb8a529790f657bd9fbee41a"
+    },
+    {
+      "path": "hfd_twoacc_results/audit.json",
+      "original_sha256": "97ae4b2a2f3807f0bdacc5ed76d10f215a17bd6b63ce5dbeeffbbb8b0774b9cc",
+      "public_sha256": "feaaf0f43e4bb612e1330ee38332c5614a39ccba99ed372d5d9b81c7c03ed579"
+    },
+    {
+      "path": "hfd_normgroup_results/audit.json",
+      "original_sha256": "bb213c3db253434651f8851923a0f41b5b798e18a526c0e7588bfac4b57b58d1",
+      "public_sha256": "78cbe536c983fe4f949b38e59aa8ed7c9724e50cd694c0d280e9d982a8db9b96"
+    },
+    {
+      "path": "hfd_credit_results/audit.json",
+      "original_sha256": "85d0eb1949587fa30018048a979bc30e54f9021a16ed605d91b37d60585319c5",
+      "public_sha256": "e6b397720e8f643a35603d9daa005fc444116e7d743f006ad53f61f96ea508bb"
+    },
+    {
+      "path": "hfd_gemmcache_results/audit.json",
+      "original_sha256": "48090cb7e00f61caae3d18fbcb53e5fcf79a8604b6196cee40facf25d465c76b",
+      "public_sha256": "d8bae96aea19747bb3bfe0ecacfbdcc8917446c73297d10a7c7cec7ff74bae06"
+    },
+    {
+      "path": "hfd_half_results/audit.json",
+      "original_sha256": "4bf9ee98ab220438261fbf18640034e16bdf0b996d7884fefc7494abdee632b8",
+      "public_sha256": "467f89ed1e3000b4f1d880233039abbbd25efc53bd1147af38dd06287bc1c85a"
+    },
+    {
+      "path": "hfd_smoothing_results/audit.json",
+      "original_sha256": "79c1b76e5a06ceac4386c6003f0edfe8c6d7b38cfbdd27f6cb26cd89cf6106fd",
+      "public_sha256": "d2b525fbeeb237d1b84b62e95701f85e78bee3884a2e8ad0480c4094c84fe569"
+    },
+    {
+      "path": "hfd_actuator_results/audit.json",
+      "original_sha256": "52bd0d96cc7892bfbf925b3f851901673aa0e0b178e5f985258eefe5986ce98a",
+      "public_sha256": "b5e682a38436fc1a53724d00e3aa8c506bd8d2d810f5a7782c328257388480fd"
+    },
+    {
+      "path": "hfd_directions_results/audit.json",
+      "original_sha256": "d305fe5848944a3f60d13cc4026105f7f89ce0d1305ba8849259e620a329f41d",
+      "public_sha256": "201b822d83c93a5e17fbc1907b336e37e4ecbef77e95385c1e32ce0083de210d"
+    },
+    {
+      "path": "hfd_tuned_results/audit.json",
+      "original_sha256": "44195d21b8d913047be248a5af8c9b945ceee4b63bcf165aaa9487d53b72792c",
+      "public_sha256": "5f9c8394aaf68deb23e82b4cfb8a73cb9ff6919bdf67d5f92faaf1be7004c55f"
+    },
+    {
+      "path": "hfd_batched_training_results/training_manifest.json",
+      "original_sha256": "4e649293daf817718a63398f6d83a2c0e50249624d772f9175fc47fc6b26b391",
+      "public_sha256": "86d908e58756c5129dfb8bb36c9ec08e93eebcf2d9a7fa29cb008b5c7627adb1"
+    },
+    {
+      "path": "hfd_fused_results/audit.json",
+      "original_sha256": "d0f041e16bc9b30dfdf5272fb48e6b412d8e46ed42a37df81593c2d2575bbd3a",
+      "public_sha256": "0dc434c419d55ebfe20aa4d6571b8995a234f3a356b30b7e89615637435a9798"
+    },
+    {
+      "path": "hfd_sample_results/audit.json",
+      "original_sha256": "ab9c453afc12c66fb719d312f148958542d2494ac07ca57e09d0a385d68a50fc",
+      "public_sha256": "bb732ab23a7b07544e5d3c6b25ae7adc21537fce088184e34246ac806c539d1b"
+    },
+    {
+      "path": "hfd_tiles_results/audit.json",
+      "original_sha256": "94ad71f54b0fc34c7d7e56ed24bcd8aaf9b7dafb507e92ce6a3724776c7c4a5f",
+      "public_sha256": "2a3c4c26b8b7a7f7160271d36b556da3289ac9967fc9f35af2b4094fce3fd790"
+    }
+  ]
+}

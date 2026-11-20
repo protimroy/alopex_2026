@@ -1,0 +1,6 @@
+arm,final_train_accuracy_mean,final_train_accuracy_min,final_train_accuracy_std,kind,logical_loss_evaluations_per_seed,n_seeds,pass,peak_to_final_drawdown_max,radius_scale_max,radius_scale_min,radius_valid
+p1_f2_sparse_locked,0.99609375,0.98828125,0.0067658234670659265,p1,26000,3,True,0.00390625,1.0,1.0,True
+a1_actual_0005,0.9908854166666666,0.98046875,0.009021097956087904,actual,25974,3,True,0.01171875,1.0,1.0,True
+a2_actual_001,0.9921875,0.984375,0.0067658234670659265,actual,25974,3,True,0.00390625,1.0,1.0,True
+a3_actual_002,0.9947916666666666,0.98828125,0.005966895436140416,actual,25974,3,True,0.0,1.0,1.0,True
+r1_radius_target70,0.9973958333333334,0.9921875,0.004510548978043951,radius,25974,3,True,0.0,2.0,0.5,True

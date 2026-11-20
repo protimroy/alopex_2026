@@ -1,0 +1,64 @@
+{
+  "title": "v4 stochastic binary smoothing calibration",
+  "config": {
+    "delay_steps": 8,
+    "observation_dim": 3,
+    "hidden_size": 32,
+    "observation_noise": 0.02,
+    "head_init_std": 0.001,
+    "sigma_ratios": [
+      0.001,
+      0.0015,
+      0.002,
+      0.003,
+      0.004,
+      0.006,
+      0.008,
+      0.012
+    ],
+    "episode_counts": [
+      32,
+      64,
+      128
+    ],
+    "direction_banks": 128,
+    "calibration_seeds": [
+      101,
+      103,
+      107,
+      109
+    ],
+    "nonzero_target": 0.25,
+    "q_snr_target": 0.5,
+    "threshold_crossing_min": 0.05,
+    "threshold_crossing_max": 0.5,
+    "delta_probability_low": 0.01,
+    "delta_probability_high": 0.15,
+    "initial_success_min": 0.45,
+    "initial_success_max": 0.55,
+    "q_epsilon": 1e-06,
+    "base_seed": 4111
+  },
+  "target": "scalar contrast head only",
+  "sigma_scale": "ratio times full-policy RMS",
+  "reward": "paired stochastic binary success",
+  "gate_report": {
+    "environment_pass": true,
+    "stochastic_binary_head_pass": false,
+    "selected_cell": null,
+    "optimizer_arms_run": false,
+    "faststart_in_scope": false,
+    "next_authorized_experiment": null
+  },
+  "disabled": [
+    "all optimizer arms",
+    "adapters",
+    "full-policy perturbation",
+    "split outcome",
+    "actual memory",
+    "adaptive radius",
+    "uphill acceptance",
+    "prioritized sparsity",
+    "FastStart"
+  ]
+}

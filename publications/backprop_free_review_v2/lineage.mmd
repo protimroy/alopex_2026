@@ -1,0 +1,16 @@
+flowchart TD
+    T["MSc / Mini-Batch ALOPEX-BIA<br/>author-provided historical lineage"]
+    V["v43 function-space correlative ALOPEX"]
+    H0["Early HFD / HFD v0.1<br/>JVP evidence + modern C/S + ALOPEX actuator"]
+    FS["v43-FS-2T repair r1<br/>probes + low-rank C/S + transient"]
+    E["Later forward-credit experiments"]
+    C["Recorded Coordinate-HFD CIFAR control<br/>sparse coordinates + Adam-style actuator"]
+    JP["HFD-JP v1.0<br/>learned A + AdamW actuator"]
+    GPU["HFD-JP GPU systems snapshot<br/>sampled measurements + optimized execution"]
+    T --> V
+    V --> FS
+    V --> H0
+    H0 -. "reported lineage; not a controlled actuator ablation" .-> E
+    E --> C
+    E --> JP
+    JP --> GPU

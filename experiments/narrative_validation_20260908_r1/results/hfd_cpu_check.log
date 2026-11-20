@@ -1,0 +1,6 @@
+Command: hfd_final_cifar10.py check 
+PASS CPU exact-actuator/full-rank trajectory and new JVP channel audits
+PASS residual-unbiasedness identity and update-after-decode predictor timing
+PASS all forward estimators execute under the guard; reverse entrypoints are rejected
+PASS full-rank moment correction and final-core static reverse-call scan
+PASS calibration-only freeze and incomplete/complete/failed report fixtures; temporary data deleted

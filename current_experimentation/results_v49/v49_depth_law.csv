@@ -1,0 +1,4 @@
+depth,log2_depth,n_seeds,best_acc_mean,best_acc_std,final_acc_mean,final_acc_std,replay_units_mean,elapsed_sec_mean
+1,0.0,1,0.2495,,0.2495,,83000.0,37.101338624954224
+4,2.0,1,0.2472,,0.2443,,134000.0,51.75147485733032
+8,3.0,1,0.244,,0.2403,,214128.0,74.43948769569397

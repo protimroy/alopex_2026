@@ -1,0 +1,12 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "gpu_total_memory_bytes": 10736762880,
+  "cuda": "13.0",
+  "pytorch": "2.12.0+cu130",
+  "python": "3.10.12",
+  "cpu_threads": 6,
+  "tf32": false,
+  "notebook_sha256": "50842b135a928f1a7c9b08a741211c6f9c17f9c74f221d48e786b5b0a3c672ff",
+  "core_sha256": "eae7a946c509b9abdb5e636b907f5e24caeeb8d1f19597d2f012cc74635daa7a",
+  "runner_sha256": "de607b736d294a1679e07f179512762cf2e3b5a7bb1f8904d0bf84f9f34f9c11"
+}

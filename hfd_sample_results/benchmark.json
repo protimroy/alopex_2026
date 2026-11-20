@@ -1,0 +1,248 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72",
+      "hfd_custom.py": "15abcfc740e7f0a4040008e966aecf4574fbc3141dd3c63c597506e82587e342",
+      "hfd_triton_core.py": "aa51f0575d2eaa453ead0061b280b4e9806fb23df36f2b8b2b0801aa22be4f82",
+      "hfd_fused.py": "940174b68c7db94e1a5382e8b9e50cd7a2fdacb2f875c0e6d0355c95dffbeadf",
+      "hfd_fused_core.py": "a8fe1920f0a22dae577e8bd5becea0fcb7faf6f50dbff663464ff33d1765b875",
+      "hfd_graph.py": "08ea32d9e450692ccacc6d4054f6431bb6eca8b6ea6200dae8f3c067c7da1324",
+      "hfd_graph_core.py": "6a0ff8dc4b97d415444aa0636253a6efcfb91c017f6a53723b0cf3970a19951f",
+      "hfd_fair.py": "6eef2e2dd39c37d58199a1ccfe8c52f14b7b7a4949871c545f1f835080bd2c99",
+      "hfd_adamw_systems.py": "c3afbe325447d106aad986b363459a5ec4d65d7a7cf553e1e2dc22a00720ef88",
+      "hfd_half.py": "16452baa573b3cf4dcb881424a30f05e35bba7d1dd72c16eb6449356d7a89e39",
+      "hfd_half_core.py": "adfa70a24682b3a53d3ec3572dec2e197fa654d71a2108167d810adef2d3b65d",
+      "hfd_sample.py": "1eb224df6c55c0a84965e5c7fdcc9bc89c22f5530e3515f6b893fd05927c48df",
+      "hfd_sample_core.py": "65201433ea33c60965303e538951308157392641a1ff83384c13be48fd37626a"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "width": 512,
+    "depth": 32,
+    "batch": 128,
+    "rank": 16,
+    "tf32": false,
+    "policy": "FP32 primals, normalization, tangent bank, accumulation, priors and Adam state; FP16 residual GEMM operands only; FP32 head; TF32 off",
+    "adamw_fusion": true,
+    "graph_replay_available_to_both": true,
+    "backend": "hfd_jp_sample16_experimental",
+    "experimental": true,
+    "measurement_examples": 16,
+    "training_examples": 128,
+    "sampling": "uniform without replacement, independent RNG, fresh each step",
+    "calibration": {
+      "seeds": [
+        1519,
+        1520
+      ],
+      "epochs": 20,
+      "maximum_degradation_vs_full_hfd_pp": 1.0
+    },
+    "estimator": "biased learned credit predictor; unbiased subsample mean of current minibatch prior measurement only"
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.0376118157999008,
+      "examples_per_second": 3403.1858679988964,
+      "warmup_capture_seconds": 2.1146647529967595,
+      "allocated_before_model_mib": 6.00390625,
+      "peak_allocated_mib": 366.75341796875,
+      "peak_reserved_mib": 842.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 0,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.030928111179964617,
+      "examples_per_second": 4138.629716350704,
+      "warmup_capture_seconds": 0.816790412995033,
+      "allocated_before_model_mib": 14.12890625,
+      "peak_allocated_mib": 208.6298828125,
+      "peak_reserved_mib": 494.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 0,
+      "method": "adamw_fused",
+      "seconds_per_step": 0.03366567374003353,
+      "examples_per_second": 3802.092332635804,
+      "warmup_capture_seconds": 0.2140429159917403,
+      "allocated_before_model_mib": 22.25390625,
+      "peak_allocated_mib": 187.1220703125,
+      "peak_reserved_mib": 234.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 0,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.004760414899792522,
+      "examples_per_second": 26888.4126057119,
+      "warmup_capture_seconds": 0.22428613899683114,
+      "allocated_before_model_mib": 38.50390625,
+      "peak_allocated_mib": 220.8740234375,
+      "peak_reserved_mib": 332.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 1,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.016277150539972352,
+      "examples_per_second": 7863.7842468597955,
+      "warmup_capture_seconds": 0.4030442369985394,
+      "allocated_before_model_mib": 54.75390625,
+      "peak_allocated_mib": 249.2548828125,
+      "peak_reserved_mib": 554.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 1,
+      "method": "adamw_fused",
+      "seconds_per_step": 0.024262278779933696,
+      "examples_per_second": 5275.679220447479,
+      "warmup_capture_seconds": 0.1283774540061131,
+      "allocated_before_model_mib": 62.87890625,
+      "peak_allocated_mib": 211.4970703125,
+      "peak_reserved_mib": 274.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 1,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.0043922405998455365,
+      "examples_per_second": 29142.301540699165,
+      "warmup_capture_seconds": 0.23195397800009232,
+      "allocated_before_model_mib": 62.87890625,
+      "peak_allocated_mib": 245.2490234375,
+      "peak_reserved_mib": 372.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 1,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.03920492772012949,
+      "examples_per_second": 3264.895701727804,
+      "warmup_capture_seconds": 0.5719387159915641,
+      "allocated_before_model_mib": 79.12890625,
+      "peak_allocated_mib": 439.87841796875,
+      "peak_reserved_mib": 962.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 2,
+      "method": "adamw_fused",
+      "seconds_per_step": 0.030789391059952324,
+      "examples_per_second": 4157.276113410676,
+      "warmup_capture_seconds": 0.10857753800519276,
+      "allocated_before_model_mib": 87.25390625,
+      "peak_allocated_mib": 235.8720703125,
+      "peak_reserved_mib": 314.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 2,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.004783699919935316,
+      "examples_per_second": 26757.531229452783,
+      "warmup_capture_seconds": 0.1767057449906133,
+      "allocated_before_model_mib": 87.25390625,
+      "peak_allocated_mib": 269.6240234375,
+      "peak_reserved_mib": 412.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 2,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.04009373025997775,
+      "examples_per_second": 3192.519108848592,
+      "warmup_capture_seconds": 0.47744273899297696,
+      "allocated_before_model_mib": 103.50390625,
+      "peak_allocated_mib": 464.25341796875,
+      "peak_reserved_mib": 1002.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 2,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.017587551460019314,
+      "examples_per_second": 7277.874938474206,
+      "warmup_capture_seconds": 0.34299509999982547,
+      "allocated_before_model_mib": 111.62890625,
+      "peak_allocated_mib": 306.1298828125,
+      "peak_reserved_mib": 654.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 3,
+      "method": "adamw_graph",
+      "seconds_per_step": 0.002309372439922299,
+      "examples_per_second": 55426.31313479547,
+      "warmup_capture_seconds": 0.16982218099292368,
+      "allocated_before_model_mib": 119.75390625,
+      "peak_allocated_mib": 302.1240234375,
+      "peak_reserved_mib": 472.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 3,
+      "method": "hfd_previous",
+      "seconds_per_step": 0.03767413951980416,
+      "examples_per_second": 3397.5560326391596,
+      "warmup_capture_seconds": 0.4355449909926392,
+      "allocated_before_model_mib": 136.00390625,
+      "peak_allocated_mib": 496.75341796875,
+      "peak_reserved_mib": 1062.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 3,
+      "method": "hfd_graph",
+      "seconds_per_step": 0.019650417160009967,
+      "examples_per_second": 6513.856624911217,
+      "warmup_capture_seconds": 0.518066792996251,
+      "allocated_before_model_mib": 144.12890625,
+      "peak_allocated_mib": 338.6298828125,
+      "peak_reserved_mib": 714.0,
+      "timed_steps": 50
+    },
+    {
+      "repeat": 3,
+      "method": "adamw_fused",
+      "seconds_per_step": 0.024934584659931716,
+      "examples_per_second": 5133.43220854558,
+      "warmup_capture_seconds": 0.0852607759879902,
+      "allocated_before_model_mib": 152.25390625,
+      "peak_allocated_mib": 300.8720703125,
+      "peak_reserved_mib": 434.0,
+      "timed_steps": 50
+    }
+  ],
+  "median_seconds_per_step": {
+    "hfd_previous": 0.038439533619966826,
+    "hfd_graph": 0.01861898431001464,
+    "adamw_fused": 0.027861987859942018,
+    "adamw_graph": 0.00457632774981903
+  },
+  "speedup_vs_previous": 2.0645344010140905,
+  "candidate_to_adamw_ratio": 4.06854257996511,
+  "best_hfd": "hfd_graph",
+  "best_adamw": "adamw_graph",
+  "initial_parameters_sha256": "462291ff39c0c4820a9bde61208e19b4872e7571d19583de1e28e78b750c2cbd",
+  "batch_hashes": [
+    "c3c48c724bdd76a913ebd8b7d9f6c3200d932e80b901ed6c05218a7e798dcf38",
+    "131dc40eade63265297861ce9a6b2b6fc9ea4558f6e29bbee7cf87763da624ef",
+    "11eea7c436de40943032fe65232e91316c9f7c4fcd01f5ae8dc8cc531cd8f48f",
+    "8c2cd85822a1b5f7e138f968834d241fb6249afb315033d339fa6af4cee350e6"
+  ],
+  "scope": "Resident batches, complete optimizer steps and fresh directions; warmup/capture excluded and separately reported. FP32 primal policy for both algorithms."
+}

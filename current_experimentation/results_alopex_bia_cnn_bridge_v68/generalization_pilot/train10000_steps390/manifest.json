@@ -1,0 +1,16 @@
+{
+  "objective": "viability only; not AdamW competitiveness",
+  "train_examples": 10000,
+  "validation_examples": 5000,
+  "batch_size": 256,
+  "steps": 390,
+  "epochs_approx": 10,
+  "seed": 1523,
+  "p1_locked": {
+    "split": false,
+    "actual_mix": 0.0,
+    "adaptive_radius": false,
+    "uphill_acceptance": 0.0,
+    "hard_cap": 0.001
+  }
+}

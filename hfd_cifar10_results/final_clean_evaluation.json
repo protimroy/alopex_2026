@@ -1,0 +1,80 @@
+{
+  "hfd_seed_1523": {
+    "train": {
+      "loss": 1.4067586041259765,
+      "smoothed_loss": 1.5445136730957032,
+      "accuracy": 0.51542
+    },
+    "test": {
+      "loss": 1.4463426086425781,
+      "smoothed_loss": 1.5823716217041015,
+      "accuracy": 0.5082
+    },
+    "accuracy_generalization_gap_pp": 0.7220000000000004
+  },
+  "adamw_seed_1523": {
+    "train": {
+      "loss": 0.9569234350585938,
+      "smoothed_loss": 1.1063677685546875,
+      "accuracy": 0.67436
+    },
+    "test": {
+      "loss": 1.1404802856445313,
+      "smoothed_loss": 1.279949301147461,
+      "accuracy": 0.6055
+    },
+    "accuracy_generalization_gap_pp": 6.885999999999992
+  },
+  "hfd_seed_1524": {
+    "train": {
+      "loss": 1.4037422009277343,
+      "smoothed_loss": 1.5395281256103515,
+      "accuracy": 0.51596
+    },
+    "test": {
+      "loss": 1.4342721435546875,
+      "smoothed_loss": 1.5686131530761718,
+      "accuracy": 0.511
+    },
+    "accuracy_generalization_gap_pp": 0.49599999999999644
+  },
+  "adamw_seed_1524": {
+    "train": {
+      "loss": 0.9542532159423828,
+      "smoothed_loss": 1.104387515258789,
+      "accuracy": 0.67414
+    },
+    "test": {
+      "loss": 1.1298712280273437,
+      "smoothed_loss": 1.270311376953125,
+      "accuracy": 0.612
+    },
+    "accuracy_generalization_gap_pp": 6.213999999999997
+  },
+  "hfd_seed_1525": {
+    "train": {
+      "loss": 1.3998398980712892,
+      "smoothed_loss": 1.538436005859375,
+      "accuracy": 0.5166
+    },
+    "test": {
+      "loss": 1.444794171142578,
+      "smoothed_loss": 1.5814770263671876,
+      "accuracy": 0.5072
+    },
+    "accuracy_generalization_gap_pp": 0.9399999999999964
+  },
+  "adamw_seed_1525": {
+    "train": {
+      "loss": 0.9584981390380859,
+      "smoothed_loss": 1.1092922546386719,
+      "accuracy": 0.67234
+    },
+    "test": {
+      "loss": 1.1242136962890625,
+      "smoothed_loss": 1.2659542236328125,
+      "accuracy": 0.6103
+    },
+    "accuracy_generalization_gap_pp": 6.2040000000000095
+  }
+}

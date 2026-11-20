@@ -1,0 +1,137 @@
+{
+  "role": "one-batch reverse-mode diagnostic only; no parameter updates",
+  "width": 512,
+  "hidden_stages": 16,
+  "batch_size": 8,
+  "seed": 1519,
+  "tangent_dtype": "torch.bfloat16",
+  "layers": [
+    {
+      "layer": 0,
+      "cosine": 0.9999562501907349,
+      "relative_error": 0.00939237605780363,
+      "norm_ratio": 1.000929594039917
+    },
+    {
+      "layer": 1,
+      "cosine": 0.9999644160270691,
+      "relative_error": 0.008448748849332333,
+      "norm_ratio": 0.9995454549789429
+    },
+    {
+      "layer": 2,
+      "cosine": 0.9999680519104004,
+      "relative_error": 0.00816280022263527,
+      "norm_ratio": 0.9983391165733337
+    },
+    {
+      "layer": 3,
+      "cosine": 0.9999752044677734,
+      "relative_error": 0.007044438738375902,
+      "norm_ratio": 0.9996343851089478
+    },
+    {
+      "layer": 4,
+      "cosine": 0.9999748468399048,
+      "relative_error": 0.007159580010920763,
+      "norm_ratio": 0.9989549517631531
+    },
+    {
+      "layer": 5,
+      "cosine": 0.9999774694442749,
+      "relative_error": 0.006739846896380186,
+      "norm_ratio": 0.9997490048408508
+    },
+    {
+      "layer": 6,
+      "cosine": 0.999983549118042,
+      "relative_error": 0.005751328077167273,
+      "norm_ratio": 1.0000479221343994
+    },
+    {
+      "layer": 7,
+      "cosine": 0.9999817609786987,
+      "relative_error": 0.0060637956485152245,
+      "norm_ratio": 1.000472068786621
+    },
+    {
+      "layer": 8,
+      "cosine": 0.9999852180480957,
+      "relative_error": 0.005519661121070385,
+      "norm_ratio": 0.9990983605384827
+    },
+    {
+      "layer": 9,
+      "cosine": 0.9999889135360718,
+      "relative_error": 0.004714642185717821,
+      "norm_ratio": 0.9998815059661865
+    },
+    {
+      "layer": 10,
+      "cosine": 0.9999842643737793,
+      "relative_error": 0.0056818462908267975,
+      "norm_ratio": 0.9990835189819336
+    },
+    {
+      "layer": 11,
+      "cosine": 0.9999855756759644,
+      "relative_error": 0.005384281277656555,
+      "norm_ratio": 0.999485433101654
+    },
+    {
+      "layer": 12,
+      "cosine": 0.9999921321868896,
+      "relative_error": 0.003969740122556686,
+      "norm_ratio": 0.9997261166572571
+    },
+    {
+      "layer": 13,
+      "cosine": 0.9999929666519165,
+      "relative_error": 0.0038126767612993717,
+      "norm_ratio": 0.9993219375610352
+    },
+    {
+      "layer": 14,
+      "cosine": 0.9999939799308777,
+      "relative_error": 0.0035219136625528336,
+      "norm_ratio": 1.000634789466858
+    },
+    {
+      "layer": 15,
+      "cosine": 0.9999960660934448,
+      "relative_error": 0.0030481566209346056,
+      "norm_ratio": 1.0011630058288574
+    }
+  ],
+  "minimum_cosine": 0.9999562501907349,
+  "maximum_relative_error": 0.00939237605780363,
+  "passed": true,
+  "thresholds": {
+    "minimum_cosine_exclusive": 0.999,
+    "maximum_relative_error_exclusive": 0.01
+  },
+  "identity": {
+    "case": "depth16",
+    "shape": [
+      512,
+      16
+    ],
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "scaling_sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801"
+    },
+    "config": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    }
+  }
+}

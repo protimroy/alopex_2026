@@ -1,0 +1,4 @@
+arm,best_step,best_validation_accuracy,depth,elapsed_sec,final_validation_accuracy,final_validation_loss,initial_fingerprint,kind,logical_loss_evaluations,replay_units,seed
+adamw_contextual,8,0.12890625,1,0.9099070199299604,0.12890625,2.3430987000465393,-8.897947192192078,adamw,8,0,1523
+bia_adam_local,4,0.09375,1,1.0103267700178549,0.08203125,2.3793096840381622,-8.897947192192078,bia_adam,416,384,1523
+faststart_v5_core,8,0.0859375,1,0.983104020007886,0.0859375,2.4995581805706024,-8.897947192192078,faststart,432,416,1523

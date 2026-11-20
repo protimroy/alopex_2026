@@ -1,0 +1,90 @@
+{
+  "artifact": "ALOPEX-BIA CNN Bridge v61",
+  "mode": "smoke",
+  "device": "cuda",
+  "profile": {
+    "name": "smoke",
+    "steps": 8,
+    "batch_size": 16,
+    "train_examples": 256,
+    "validation_examples": 256,
+    "evaluation_every": 4,
+    "depths": [
+      1
+    ],
+    "seeds": [
+      1523
+    ]
+  },
+  "config": {
+    "width": 16,
+    "groups": 4,
+    "spatial_modes": 1,
+    "probes_per_step": 16,
+    "sigma_relative_rms": 0.03,
+    "sigma_rms_min": 0.0001,
+    "label_smoothing": 0.0,
+    "deterministic_lr": 0.002,
+    "head_lr": 0.002,
+    "adam_beta1": 0.8,
+    "adam_beta2": 0.995,
+    "adam_epsilon": 1e-08,
+    "max_relative_step": 0.01,
+    "faststart_immediate_weight": 0.25,
+    "faststart_preview_rho": 0.82,
+    "faststart_actual_rho": 0.94,
+    "faststart_actual_mix": 0.0,
+    "faststart_energy_start": 0.6,
+    "faststart_energy_final": 0.5,
+    "faststart_exploration_fraction": 0.01,
+    "faststart_probability_gain": 3.0,
+    "faststart_temperature_start": 0.75,
+    "faststart_temperature_final": 0.18,
+    "faststart_amplitude_floor": 0.25,
+    "faststart_move_relative_start": 0.01,
+    "faststart_move_final_fraction": 0.25,
+    "faststart_target_acceptance": 0.7,
+    "faststart_radius_rate": 0.12,
+    "faststart_radius_min": 0.25,
+    "faststart_radius_max": 8.0,
+    "uphill_acceptance": 0.0,
+    "loss_temperature": 1.0
+  },
+  "arms": [
+    {
+      "name": "adamw_contextual",
+      "kind": "adamw",
+      "split_outcome": true,
+      "actual_mix": 0.0,
+      "dynamic_support": true,
+      "uphill_acceptance": 0.0
+    },
+    {
+      "name": "bia_adam_local",
+      "kind": "bia_adam",
+      "split_outcome": true,
+      "actual_mix": 0.0,
+      "dynamic_support": true,
+      "uphill_acceptance": 0.0
+    },
+    {
+      "name": "faststart_v5_core",
+      "kind": "faststart",
+      "split_outcome": true,
+      "actual_mix": 0.0,
+      "dynamic_support": true,
+      "uphill_acceptance": 0.0
+    }
+  ],
+  "data_dir": "/home/protim/Documents/alopex_2026/current_experimentation/data",
+  "fp64_audit": {
+    "activation_projected_cosine": 1.0000000000000013,
+    "activation_projected_gain": 0.9999999999639918,
+    "activation_full_cosine": 0.9946948821226694,
+    "weight_projected_cosine": 0.9999999999999998,
+    "weight_projected_gain": 0.999999999970499,
+    "bias_projected_cosine": 0.9999999999999999,
+    "output_basis_relative_error": 1.087101850620483e-16
+  },
+  "claim_policy": "smoke is wiring only; pilot is screening only; registered requires the five configured seeds and reports validation-selected results, loss evaluations, replay units, and wall time."
+}

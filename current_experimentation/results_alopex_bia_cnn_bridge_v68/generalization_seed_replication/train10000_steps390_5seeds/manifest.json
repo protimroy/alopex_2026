@@ -1,0 +1,39 @@
+{
+  "objective": "replicate v68 viability result; no tuning or new components",
+  "source_notebook": "alopex_bia_cnn_bridge_v68_cifar_generalization_pilot.ipynb",
+  "data_split_seed": 1523,
+  "replicate_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "train_examples": 10000,
+  "validation_examples": 5000,
+  "batch_size": 256,
+  "steps": 390,
+  "epochs_approx": 10,
+  "arms": [
+    "adamw_lr_1e-3",
+    "adamw_lr_3e-3",
+    "p1_f2_nosplit"
+  ],
+  "p1_locked": {
+    "split": false,
+    "actual_mix": 0.0,
+    "adaptive_radius": false,
+    "uphill_acceptance": 0.0,
+    "hard_cap": 0.001
+  },
+  "pass_criteria": {
+    "adamw_lr_1e-3_mean_min": 0.45,
+    "adamw_lr_3e-3_mean_min": 0.48,
+    "adamw_lr_3e-3_seed_min": 0.45,
+    "p1_mean_min": 0.38,
+    "p1_seed_min": 0.35,
+    "p1_all_seed_above": 0.25,
+    "p1_no_collapse_below": 0.2,
+    "p1_final_within_best": 0.02
+  }
+}

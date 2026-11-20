@@ -1,0 +1,16 @@
+{
+  "scope": "Initial manual bundle: CPU audits complete; GPU stages not run",
+  "files": {
+    "forward_cs_control.py": "83de0f12a74d10ba36297eb52968562838eb7d5bd866d337f0e262fa4b8344c6",
+    "math_audit.py": "515490c97152b343a5cd914b64a5f7116d1764adf195da9878303450c12f6aa3",
+    "prepare.py": "0b9e8e8ab9003f5658747cb5bda19df334370815868a56db7d25a530aca971d7",
+    "run_experiments.py": "40d88a6da02ed1922d030a83ac27fcc458603acf2e214b5240e2961162f6716f",
+    "README.md": "041866b819e9caa57efd0141a7cf7c09a2c345a1b2b1006ace66fe2e8862ac9f",
+    "REPORT.md": "b3e0af5ce9201f422936762c01dbc64fbd6d03c734fb37909f037b2a7e7d2bec",
+    "protocol.json": "e8c41f52b91a2e35ac039febec68b564f882a668adee28f852bdcd72159f5383",
+    "frozen/backprop_free_v1.zip": "c701c577a84f35537ce4f1b2d9a744c4af1a505f6dd75a591c047125448aa61c",
+    "results/check.json": "b8ce11d9739a7c00769ac1b0345b783e6fe120e0412a62e38cf3ec4135bd781c",
+    "results/math_cpu.json": "b381fbc5fd1cf1e0a73218d526406784b2bcaf11643991c683fad4aa0f98e8c7",
+    "results/math_cpu_attempt001_failure.json": "1db42c2f9cdf5be02e1a328bd48d3f9033d59d666599e17f688d60811268934b"
+  }
+}

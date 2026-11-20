@@ -1,0 +1,136 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "mode": "split_bf16",
+    "compiled": true,
+    "width": 512,
+    "depth": 32,
+    "rank": 16,
+    "tf32": false,
+    "bf16_reduced_precision_reduction": false,
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "rows": [
+    {
+      "repeat": 0,
+      "method": "reference",
+      "warmup_seconds": 1.9525395410018973,
+      "timed_steps": 20,
+      "seconds_per_step": 0.34273401139944326,
+      "examples_per_second": 373.4674579781373,
+      "peak_allocated_mib": 912.52685546875,
+      "peak_reserved_mib": 10490.0
+    },
+    {
+      "repeat": 0,
+      "method": "candidate",
+      "warmup_seconds": 3.7645510509901214,
+      "timed_steps": 20,
+      "seconds_per_step": 0.17404133349991752,
+      "examples_per_second": 735.457476830127,
+      "peak_allocated_mib": 897.02685546875,
+      "peak_reserved_mib": 6346.0
+    },
+    {
+      "repeat": 0,
+      "method": "adamw",
+      "warmup_seconds": 0.49610204399505164,
+      "timed_steps": 20,
+      "seconds_per_step": 0.03440940625005169,
+      "examples_per_second": 3719.913068822794,
+      "peak_allocated_mib": 207.6083984375,
+      "peak_reserved_mib": 244.0
+    },
+    {
+      "repeat": 1,
+      "method": "candidate",
+      "warmup_seconds": 0.6282354199938709,
+      "timed_steps": 20,
+      "seconds_per_step": 0.15387484954990213,
+      "examples_per_second": 831.8448425744141,
+      "peak_allocated_mib": 905.15185546875,
+      "peak_reserved_mib": 6350.0
+    },
+    {
+      "repeat": 1,
+      "method": "adamw",
+      "warmup_seconds": 0.13683942500210833,
+      "timed_steps": 20,
+      "seconds_per_step": 0.03082978875027038,
+      "examples_per_second": 4151.828643291545,
+      "peak_allocated_mib": 207.6083984375,
+      "peak_reserved_mib": 244.0
+    },
+    {
+      "repeat": 1,
+      "method": "reference",
+      "warmup_seconds": 1.3575871970097069,
+      "timed_steps": 20,
+      "seconds_per_step": 0.36132816350000213,
+      "examples_per_second": 354.2486109029784,
+      "peak_allocated_mib": 920.65185546875,
+      "peak_reserved_mib": 10538.0
+    },
+    {
+      "repeat": 2,
+      "method": "adamw",
+      "warmup_seconds": 0.10333804499532562,
+      "timed_steps": 20,
+      "seconds_per_step": 0.025076940750295762,
+      "examples_per_second": 5104.290881194922,
+      "peak_allocated_mib": 207.6083984375,
+      "peak_reserved_mib": 244.0
+    },
+    {
+      "repeat": 2,
+      "method": "reference",
+      "warmup_seconds": 1.277372597993235,
+      "timed_steps": 20,
+      "seconds_per_step": 0.3448995813996589,
+      "examples_per_second": 371.12251479272624,
+      "peak_allocated_mib": 920.65185546875,
+      "peak_reserved_mib": 10538.0
+    },
+    {
+      "repeat": 2,
+      "method": "candidate",
+      "warmup_seconds": 0.45560595000279136,
+      "timed_steps": 20,
+      "seconds_per_step": 0.13012406429988915,
+      "examples_per_second": 983.6766219121935,
+      "peak_allocated_mib": 905.15185546875,
+      "peak_reserved_mib": 6350.0
+    }
+  ],
+  "median_seconds_per_step": {
+    "adamw": 0.03082978875027038,
+    "reference": 0.3448995813996589,
+    "candidate": 0.15387484954990213
+  },
+  "speedup_vs_fp32_reference": 2.241429203073286,
+  "candidate_to_adamw_time_ratio": 4.9911094362770365,
+  "batch_size": 128,
+  "rank": 16,
+  "depth": 32,
+  "width": 512,
+  "initial_parameters_sha256": "462291ff39c0c4820a9bde61208e19b4872e7571d19583de1e28e78b750c2cbd",
+  "batch_hashes": [
+    "c3c48c724bdd76a913ebd8b7d9f6c3200d932e80b901ed6c05218a7e798dcf38",
+    "131dc40eade63265297861ce9a6b2b6fc9ea4558f6e29bbee7cf87763da624ef",
+    "11eea7c436de40943032fe65232e91316c9f7c4fcd01f5ae8dc8cc531cd8f48f",
+    "8c2cd85822a1b5f7e138f968834d241fb6249afb315033d339fa6af4cee350e6"
+  ],
+  "scope": "Full optimizer steps on four resident calibration batches; compilation, loading, evaluation excluded. Three rotated timing rounds; no accuracy claims."
+}

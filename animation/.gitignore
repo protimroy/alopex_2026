@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+media/
+generated/
+dist/
+*.pyc
+.env
+.env.*
+*:Zone.Identifier

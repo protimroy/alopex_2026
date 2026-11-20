@@ -1,0 +1,41 @@
+{
+  "seed": 1523,
+  "method": "hfd",
+  "lr": 0.006,
+  "epochs": 1,
+  "steps": 100,
+  "evaluation_split": "official_test",
+  "final_train_loss": 2.1263225841522218,
+  "final_train_accuracy": 0.26609375,
+  "final_test_loss": 1.9339372375488282,
+  "final_test_accuracy": 0.3289,
+  "best_test_accuracy": 0.3289,
+  "best_test_epoch": 1,
+  "total_seconds": 3.060398675000215,
+  "seconds_per_epoch": 3.060398675000215,
+  "training_only_seconds": 2.2787984950000464,
+  "training_only_seconds_per_epoch": 2.2787984950000464,
+  "examples_per_second": 4182.46161997149,
+  "training_only_examples_per_second": 5616.99510864375,
+  "mean_training_step_seconds": 0.022787984950000464,
+  "peak_vram_mb": 255.85693359375,
+  "peak_reserved_vram_mb": 552.0,
+  "nan_or_divergence": false,
+  "initial_parameters_sha256": "0e6ae70ae7b57ea0e6ae16a81182227fedd161447a572e4ef59cb6da975a4e5b",
+  "first_augmented_batch_sha256": "956f657466962f16bf9ced66c441648501d95d31a6609b78bedaa412d6cd573d",
+  "strict_forward_guard_active": true,
+  "curve": [
+    {
+      "epoch": 1,
+      "train_loss": 2.1263225841522218,
+      "train_accuracy": 0.26609375,
+      "test_loss": 1.9339372375488282,
+      "test_smoothed_loss": 1.9920999450683594,
+      "test_accuracy": 0.3289,
+      "seconds": 2.2787984950000464,
+      "evaluation_seconds": 0.7338344780000625,
+      "examples": 12800,
+      "last_lr": 0.0
+    }
+  ]
+}

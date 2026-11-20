@@ -1,0 +1,177 @@
+{
+  "device": "cuda",
+  "role": "Research diagnostics, not genuine-training oracle credit",
+  "tests": {
+    "fs2t_existing_audit": {
+      "rank_refresh_and_frozen_measurements": {
+        "steps": 8,
+        "head_rank": 10,
+        "forward_evaluations": 136,
+        "exact_expected_count": true,
+        "guard_active": true
+      },
+      "procrustes_max_error": 4.023313522338867e-07,
+      "projected_evidence_and_C_squared_scale": true,
+      "fp64_full_basis_credit_relative_error": 1.7651946325923457e-09,
+      "exception_hook_cleanup": true,
+      "guard_rejects_reverse": true,
+      "passed": true,
+      "device": "cuda",
+      "scope": "Implementation/math diagnostics; no CIFAR competitiveness or scalar-verifier validation"
+    },
+    "finite_probe_vs_jvp": {
+      "jvp_relative_error_vs_oracle": 1.8121700111474902e-16,
+      "jvp_dual_forwards": 4,
+      "probe_rows": [
+        {
+          "sigma": 0.1,
+          "relative_error_vs_exact_jvp": 0.002249696259541374,
+          "full_model_calls": 8
+        },
+        {
+          "sigma": 0.03,
+          "relative_error_vs_exact_jvp": 0.00020299560195139547,
+          "full_model_calls": 8
+        },
+        {
+          "sigma": 0.01,
+          "relative_error_vs_exact_jvp": 2.256019559293723e-05,
+          "full_model_calls": 8
+        },
+        {
+          "sigma": 0.003,
+          "relative_error_vs_exact_jvp": 2.0304701401072623e-06,
+          "full_model_calls": 8
+        },
+        {
+          "sigma": 0.001,
+          "relative_error_vs_exact_jvp": 2.2560833388042813e-07,
+          "full_model_calls": 8
+        },
+        {
+          "sigma": 0.0001,
+          "relative_error_vs_exact_jvp": 2.2563736354556573e-09,
+          "full_model_calls": 8
+        }
+      ],
+      "full_rank_for_diagnostic_only": true
+    },
+    "one_channel": {
+      "credit_relative_error": 2.0045585721739974,
+      "interpretation": "Exact directional measurement is not exact decoded full credit"
+    },
+    "sensor_only_trajectory": {
+      "rows": [
+        {
+          "step": 1,
+          "parameter_relative_difference": 5.842011319145968e-07
+        },
+        {
+          "step": 2,
+          "parameter_relative_difference": 6.209912157828512e-07
+        },
+        {
+          "step": 3,
+          "parameter_relative_difference": 8.263092468041577e-07
+        },
+        {
+          "step": 4,
+          "parameter_relative_difference": 8.472004537907196e-07
+        },
+        {
+          "step": 5,
+          "parameter_relative_difference": 8.513329134984815e-07
+        },
+        {
+          "step": 6,
+          "parameter_relative_difference": 9.337406936538173e-07
+        },
+        {
+          "step": 7,
+          "parameter_relative_difference": 9.540600558466394e-07
+        },
+        {
+          "step": 8,
+          "parameter_relative_difference": 1.079167077477905e-06
+        }
+      ],
+      "basis_refresh": false,
+      "scope": "Small-radius FP32 perturbation versus exact JVP; not a historical v0.1 replication"
+    },
+    "forward_cs_guard_and_refresh": {
+      "steps": 8,
+      "head_rank": 10,
+      "dual_forwards_per_step": 8,
+      "total_primal_or_dual_forward_calls": 72,
+      "probes": 0
+    },
+    "scale_transport_counterexample": {
+      "relative_error": 1.0000000000000002,
+      "expected_scale": [
+        [
+          0.9999999999999996,
+          5.004680467665246e-34
+        ],
+        [
+          5.004680467665246e-34,
+          0.9999999999999996
+        ]
+      ],
+      "heuristic_scale": [
+        [
+          0.9999999999999998,
+          0.9999999999999998
+        ],
+        [
+          0.9999999999999998,
+          0.9999999999999998
+        ]
+      ],
+      "conclusion": "Absolute-overlap S transport is not exact even for a constant C in an unchanged subspace"
+    },
+    "actual_aligned_scale_transport": {
+      "relative_error": 0.04200635105371475,
+      "expected_scale": [
+        [
+          0.9431395530700684,
+          0.00083209975855425
+        ],
+        [
+          0.00083209975855425,
+          0.943139910697937
+        ]
+      ],
+      "heuristic_scale": [
+        [
+          0.971153736114502,
+          0.02884613908827305
+        ],
+        [
+          0.02884613908827305,
+          0.9711539149284363
+        ]
+      ],
+      "basis_alpha": 0.25,
+      "scope": "Actual repaired CreditSubspace.refresh with aligned QR and common rank; old constant-C scale",
+      "conclusion": "Procrustes alignment does not make the S transport an exact second-moment transform"
+    },
+    "two_timescales": {
+      "final": {
+        "C": -0.025489217199478612,
+        "S": 0.00044394775347968884,
+        "rawS": 0.6339676587267711
+      },
+      "conclusion": "S tracks updated C squared; it is not Adam/raw-M-squared normalization"
+    },
+    "shared_prior_counterexample": {
+      "relative_error": 1.0,
+      "scope": "Expressivity counterexample, not a measurement of its prevalence on CIFAR",
+      "conclusion": "Even an exact mean prior can miss example-dependent true credit"
+    }
+  },
+  "passed": true,
+  "sources": {
+    "math_audit.py": "515490c97152b343a5cd914b64a5f7116d1764adf195da9878303450c12f6aa3",
+    "forward_cs_control.py": "83de0f12a74d10ba36297eb52968562838eb7d5bd866d337f0e262fa4b8344c6"
+  }
+}

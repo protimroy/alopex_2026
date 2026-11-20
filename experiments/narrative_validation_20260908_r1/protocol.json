@@ -1,0 +1,59 @@
+{
+  "version": "narrative-validation-r1",
+  "archive_sha256": "c701c577a84f35537ce4f1b2d9a744c4af1a505f6dd75a591c047125448aa61c",
+  "scope": "New execution, mathematical audits, matched calibration, and exact latest-backend full training if resources permit. Historical source not invented.",
+  "math": [
+    "Rerun canonical HFD full-rank/actuator/guard anchors",
+    "Rerun repaired FS2T rank/refresh/order/probe audit",
+    "Guarded exact JVP versus finite probes with matched directions",
+    "C/S versus raw-evidence-squared semantics",
+    "Counterexample to exact S basis transport",
+    "Same frozen low-rank predictor input features can conceal sample-dependent true credit"
+  ],
+  "calibration": {
+    "width": 512,
+    "hidden_stages": 7,
+    "batch": 128,
+    "steps": 390,
+    "seeds": [
+      1519,
+      1520
+    ],
+    "methods": [
+      "hfd_jp_gpu",
+      "fs2t_probe",
+      "forward_cs_reconstruction",
+      "adamw"
+    ],
+    "same_architecture": true,
+    "selection": false,
+    "official_test": false,
+    "scope": "Short fixed-budget mechanism pilot; not final competitiveness"
+  },
+  "reconstruction": {
+    "name": "forward-CS mechanism reconstruction r1",
+    "historical_v01_reproduction": false,
+    "change": "Replace FS2T per-example probes with guarded exact per-example directional JVPs; retain repaired C/S actuator and matched direction RNG"
+  },
+  "final_latest_gpu": {
+    "width": 512,
+    "hidden_stages": 32,
+    "batch": 128,
+    "rank": 16,
+    "measurement_examples": 16,
+    "epochs": 50,
+    "seeds": [
+      1523,
+      1524,
+      1525
+    ],
+    "methods": [
+      "hfd_gemmcache",
+      "adamw_graph"
+    ],
+    "minimum_gap_pp": 5,
+    "strong_gap_pp": 2,
+    "selection": false
+  },
+  "resource_policy": "No competing process terminated. CPU audits first. GPU timing requires uncontended resource or explicit contention labeling. No threshold relaxation on audit failures."
+}

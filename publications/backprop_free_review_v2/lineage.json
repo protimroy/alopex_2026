@@ -1,0 +1,41 @@
+{
+  "version": "lineage-correction-v1",
+  "scope": "Taxonomy and author-attributed history; numerical results unchanged",
+  "early_hfd": {
+    "name": "Early HFD / HFD v0.1",
+    "lineage": "direct modern ALOPEX descendant",
+    "measurement": "forward derivatives",
+    "memory": "C/S, S observes updated C squared",
+    "actuator": "modernized ALOPEX 2T",
+    "evidence_basis": "Author-provided formulation in conversation",
+    "separate_executable_located": false,
+    "cifar_jp_accuracy_attributable": false
+  },
+  "fs2t": {
+    "name": "v43-FS-2T repair r1",
+    "lineage": "direct derivative-free modern ALOPEX descendant",
+    "memory": "bilateral low-rank C/S plus transient",
+    "real_data_validation": false
+  },
+  "coordinate_control": {
+    "name": "Recorded Coordinate-HFD CIFAR control",
+    "actuator": "CoordinateHFDAdam",
+    "source": "lineage_sources/coordinate_hfd_v1_core.py",
+    "sha256": "eae7a946c509b9abdb5e636b907f5e24caeeb8d1f19597d2f012cc74635daa7a",
+    "causal_cs_vs_adam_ablation": false
+  },
+  "hfd_jp": {
+    "name": "HFD-JP v1.0",
+    "lineage": "ALOPEX-inspired hybrid descendant",
+    "memory": "learned A plus Adam m/v",
+    "uses_modern_alopex_cs": false,
+    "quality_evidence": "CIFAR residual MLP; minimum criterion only"
+  },
+  "evidence_allocation": {
+    "early_hfd": "No JP results reassigned to early HFD",
+    "hfd_jp": "57.79% versus 60.93% at W512/H7",
+    "systems": "5.553 ms versus 2.213 ms at W512/H32; separate snapshot",
+    "fs2t": "CPU audit only"
+  },
+  "preserved_inner_archive_sha256": "c701c577a84f35537ce4f1b2d9a744c4af1a505f6dd75a591c047125448aa61c"
+}

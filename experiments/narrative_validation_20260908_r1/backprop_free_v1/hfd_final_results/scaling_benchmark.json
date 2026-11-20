@@ -1,0 +1,225 @@
+{
+  "runs": [
+    {
+      "width": 256,
+      "hidden_stages": 7,
+      "method": "hfd",
+      "ranks": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "directions_per_step": 112,
+      "rank_fractions": [
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "jvp_gemm_flops_per_step": 5710544896,
+      "seconds_per_step": 0.049507041449942335,
+      "examples_per_second": 2585.490795878474,
+      "peak_allocated_mib": 110.4775390625,
+      "parameters": 1184010
+    },
+    {
+      "width": 256,
+      "hidden_stages": 7,
+      "method": "adamw",
+      "ranks": [],
+      "directions_per_step": 0,
+      "rank_fractions": [],
+      "jvp_gemm_flops_per_step": 0,
+      "seconds_per_step": 0.007483035050063336,
+      "examples_per_second": 17105.358874260066,
+      "peak_allocated_mib": 40.3291015625,
+      "parameters": 1184010
+    },
+    {
+      "width": 512,
+      "hidden_stages": 3,
+      "method": "hfd",
+      "ranks": [
+        16,
+        16,
+        16
+      ],
+      "directions_per_step": 48,
+      "rank_fractions": [
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "jvp_gemm_flops_per_step": 3284140032,
+      "seconds_per_step": 0.006030892499984475,
+      "examples_per_second": 21224.055975186013,
+      "peak_allocated_mib": 109.5390625,
+      "parameters": 2103818
+    },
+    {
+      "width": 512,
+      "hidden_stages": 3,
+      "method": "adamw",
+      "ranks": [],
+      "directions_per_step": 0,
+      "rank_fractions": [],
+      "jvp_gemm_flops_per_step": 0,
+      "seconds_per_step": 0.004431903250042524,
+      "examples_per_second": 28881.496905143824,
+      "peak_allocated_mib": 57.8740234375,
+      "parameters": 2103818
+    },
+    {
+      "width": 512,
+      "hidden_stages": 7,
+      "method": "hfd",
+      "ranks": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "directions_per_step": 112,
+      "rank_fractions": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "jvp_gemm_flops_per_step": 22695378944,
+      "seconds_per_step": 0.016517391849993145,
+      "examples_per_second": 7749.40748288012,
+      "peak_allocated_mib": 212.830078125,
+      "parameters": 3154442
+    },
+    {
+      "width": 512,
+      "hidden_stages": 7,
+      "method": "adamw",
+      "ranks": [],
+      "directions_per_step": 0,
+      "rank_fractions": [],
+      "jvp_gemm_flops_per_step": 0,
+      "seconds_per_step": 0.005521514599968214,
+      "examples_per_second": 23182.045013652027,
+      "peak_allocated_mib": 77.9052734375,
+      "parameters": 3154442
+    },
+    {
+      "width": 512,
+      "hidden_stages": 15,
+      "method": "hfd",
+      "ranks": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "directions_per_step": 240,
+      "rank_fractions": [
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125,
+        0.03125
+      ],
+      "jvp_gemm_flops_per_step": 113057464320,
+      "seconds_per_step": 0.028030276500066974,
+      "examples_per_second": 4566.490808597417,
+      "peak_allocated_mib": 419.412109375,
+      "parameters": 5255690
+    },
+    {
+      "width": 512,
+      "hidden_stages": 15,
+      "method": "adamw",
+      "ranks": [],
+      "directions_per_step": 0,
+      "rank_fractions": [],
+      "jvp_gemm_flops_per_step": 0,
+      "seconds_per_step": 0.009387353500096651,
+      "examples_per_second": 13635.365920616723,
+      "peak_allocated_mib": 117.9677734375,
+      "parameters": 5255690
+    },
+    {
+      "width": 1024,
+      "hidden_stages": 7,
+      "method": "hfd",
+      "ranks": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "directions_per_step": 112,
+      "rank_fractions": [
+        0.015625,
+        0.015625,
+        0.015625,
+        0.015625,
+        0.015625,
+        0.015625,
+        0.015625
+      ],
+      "jvp_gemm_flops_per_step": 90487914496,
+      "seconds_per_step": 0.015783885000018927,
+      "examples_per_second": 8109.537037291295,
+      "peak_allocated_mib": 445.28515625,
+      "parameters": 9454602
+    },
+    {
+      "width": 1024,
+      "hidden_stages": 7,
+      "method": "adamw",
+      "ranks": [],
+      "directions_per_step": 0,
+      "rank_fractions": [],
+      "jvp_gemm_flops_per_step": 0,
+      "seconds_per_step": 0.006776049899963254,
+      "examples_per_second": 18890.061597789314,
+      "peak_allocated_mib": 198.0576171875,
+      "parameters": 9454602
+    }
+  ],
+  "warmup_steps": 5,
+  "measured_steps": 20,
+  "note": "Compute/memory scaling only, not quality validation at other widths/depths. Includes strict HFD guard overhead; excludes loaders/evaluation. FLOPs count large JVP GEMMs only, not primal/local-gradient/Adam/elementwise work."
+}

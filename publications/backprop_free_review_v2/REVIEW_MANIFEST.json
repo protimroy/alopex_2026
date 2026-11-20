@@ -1,0 +1,29 @@
+{
+  "version": "backprop-free-review-v2",
+  "date": "2026-09-08",
+  "scope": "Lineage correction and author-attributed early HFD formulation; original numerical review and frozen inner archive unchanged",
+  "supersedes_review": "backprop-free-review-v1",
+  "files": {
+    "00_lineage_guide.ipynb": "e58c21b503661485c652e11aa925ded738d6e4e98e3d4059fe180e4a4ca767e5",
+    "CHANGELOG.md": "ba0ad0a90f73c89fc08fcae6f8c2ec41996a30405832cce2484d091fe43b83e6",
+    "FUTURE_WORK.md": "f77c586b28829291b6dd77c2ebe78d2f694dca33e6c7940064a9da2369c909d6",
+    "LINEAGE.md": "d75c025856e9655f19ef63cf6f8de0f67a42dd5656acab15529c6bc28dc1d18f",
+    "README.md": "5edcc04b23ebd72b1eeffd7f5f530b7fce9b5575d33f7a6dc1b0d312da97c003",
+    "REVIEW.md": "551b837c02a5d0f6308591f06c9baadf4eb4be1f95e8ed9ffba91335f2fadb67",
+    "frozen/backprop_free_v1.zip": "c701c577a84f35537ce4f1b2d9a744c4af1a505f6dd75a591c047125448aa61c",
+    "frozen/backprop_free_v1.zip.sha256": "f832b9d627f25c5d15897a3f50a3189790779b19d00972f8b45c60a798e7d828",
+    "frozen/v70_summary.csv": "926a2b8a3b71c53397f0da602cca87294c95b9f7352e49dbf31ba551ae7ddbba",
+    "lineage.json": "73f383b937e855b0bbcb70a8fd4cd36b5b2dfb11e2c17f615f704cce52eec263",
+    "lineage.mmd": "579df9e0ecf43bde341958e5d736dd6f8b0909af29b5c024ae38090d45d20477",
+    "lineage_sources/coordinate_hfd_v1_core.py": "eae7a946c509b9abdb5e636b907f5e24caeeb8d1f19597d2f012cc74635daa7a",
+    "review_statistics.py": "baa825eb3bb23fb8b10815d4093e8d86065c3d7988d7e731ce7427ce316286e0",
+    "statistics/checks.json": "42d2db6ab0c8e67da5987259cbb2f3d0095a119ea53791c241fddd00f161ea0c",
+    "statistics/paired_gaps.png": "66245ac1809265d2adc0a3460e8de4119e1df20b20438918bf077c5315fb2b84",
+    "statistics/paired_gaps.svg": "f8ba08ae186296f20bf03d38ab24bd17bcf71ab011629c611fd2308231a4927f",
+    "statistics/per_seed.csv": "ae8ce4bac4240423be644e6bdbfb800c70d5930b6e28864c37054e3cd2e9d646",
+    "statistics/statistics.json": "2e7fc371705487414c868e425d75c93816e5dc6f333c69636fbb7771d9578ea7",
+    "statistics/table.md": "3a166f3726118a6e1048d5534111d4f5e3ec9f494ecf80b21fe6e988375ed0ec",
+    "verify_review.py": "bf98832e74584882309b5bc9f15f40804cec24c667beaa1b65036e66a569b76f",
+    "workspace_consistency.json": "e392abd9c9b6938e0bf235f89a2fe7b916e38e845270f9784d9007367fa43976"
+  }
+}

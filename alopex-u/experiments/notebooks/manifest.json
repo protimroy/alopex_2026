@@ -1,0 +1,17 @@
+{
+  "notebooks": [
+    "00_quadratic_validation.ipynb",
+    "01_null_gap_mnist.ipynb",
+    "02_small_gap_mnist.ipynb",
+    "03_medium_gap_mnist.ipynb",
+    "04_strong_gap_mnist.ipynb",
+    "05_aligned_gap_mnist.ipynb",
+    "06_orthogonal_gap_mnist.ipynb",
+    "07_conflicting_gap_mnist.ipynb",
+    "08_noisy_gap_mnist.ipynb",
+    "09_nondifferentiable_gap_mnist.ipynb",
+    "10_muon_overlay_medium_gap_mnist.ipynb"
+  ],
+  "count": 11,
+  "standalone": true
+}

@@ -1,0 +1,109 @@
+{
+  "seed": 1523,
+  "epochs": 20,
+  "batch_size": 128,
+  "width": 512,
+  "hfd_lr": 0.006,
+  "adamw_lr": 0.001,
+  "lr_schedule": "20-epoch cosine from initialization",
+  "arms": {
+    "k4": {
+      "K": [
+        64,
+        4,
+        4,
+        4,
+        4,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k8": {
+      "K": [
+        64,
+        8,
+        8,
+        8,
+        8,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k16": {
+      "K": [
+        64,
+        16,
+        16,
+        16,
+        16,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k32": {
+      "K": [
+        64,
+        32,
+        32,
+        32,
+        32,
+        16,
+        40
+      ],
+      "schedule": "fixed"
+    },
+    "k16_reshuffle": {
+      "K": [
+        64,
+        16,
+        16,
+        16,
+        16,
+        16,
+        40
+      ],
+      "schedule": "middle_reshuffle"
+    },
+    "adamw": {
+      "K": null,
+      "schedule": null
+    },
+    "high264": {
+      "K": [
+        64,
+        32,
+        32,
+        32,
+        32,
+        32,
+        40
+      ],
+      "schedule": "fixed"
+    }
+  },
+  "default_arms": [
+    "k4",
+    "k8",
+    "k16",
+    "k32",
+    "k16_reshuffle",
+    "adamw"
+  ],
+  "provenance": {
+    "hfd_bandwidth_sweep.py": "e350f41f36ef58e66de12b4dc28b5def2e5694ebb3ac1f4952c8acb78f5b7426",
+    "validate_coordinate_hfd.py": "e0d68208539310c274875d89c4a255fe23f3e9283d1186c08f5b3937eaf97bf2",
+    "coordinate_hfd_v1_core.py": "eae7a946c509b9abdb5e636b907f5e24caeeb8d1f19597d2f012cc74635daa7a"
+  },
+  "primary_endpoint": "final online augmented smoothed training CE",
+  "interpretation": "Exploratory one-seed bandwidth intervention; test curves descriptive. More K changes sparsity, refresh and Adam input statistics together. A monotonic response supports bandwidth sensitivity, not a uniquely identified mechanism.",
+  "high264_note": "Optional proposed high arm also increases layer 5; compare to k32 (248 probes) to isolate that extra change.",
+  "reshuffle_note": "Only layers 1\u20134 reshuffle after each 32-step complete cycle. Others retain the original fixed cyclic schedule. No within-batch wrap duplicates.",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "pytorch": "2.12.0+cu130",
+    "tf32": false
+  }
+}

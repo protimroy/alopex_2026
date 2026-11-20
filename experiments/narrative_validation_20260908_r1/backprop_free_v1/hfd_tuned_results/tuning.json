@@ -1,0 +1,4077 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72",
+      "hfd_custom.py": "15abcfc740e7f0a4040008e966aecf4574fbc3141dd3c63c597506e82587e342",
+      "hfd_triton_core.py": "aa51f0575d2eaa453ead0061b280b4e9806fb23df36f2b8b2b0801aa22be4f82",
+      "hfd_fused.py": "940174b68c7db94e1a5382e8b9e50cd7a2fdacb2f875c0e6d0355c95dffbeadf",
+      "hfd_fused_core.py": "a8fe1920f0a22dae577e8bd5becea0fcb7faf6f50dbff663464ff33d1765b875",
+      "hfd_tuned.py": "1f2e93cb157aa9af9ad3c566b1f02e1950085ddd2365cad0f4d964970207099e",
+      "hfd_tuned_core.py": "9f4a66341180efdf78ef6321052162fb6139c215b93d41272ccd92e0796d800d"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "mode": "split_bf16",
+    "compiled": true,
+    "width": 512,
+    "depth": 32,
+    "rank": 16,
+    "tf32": false,
+    "bf16_reduced_precision_reduction": false,
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "backend": "triton_tuned_geometry_v3",
+    "triton": "3.7.0",
+    "fp_fusion": false,
+    "previous_backend": "triton_triple_gemm_v2",
+    "tile": null,
+    "num_warps": null,
+    "num_stages": null,
+    "configurations": [
+      [
+        32,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        32,
+        64,
+        64,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        64,
+        4,
+        3
+      ],
+      [
+        64,
+        128,
+        32,
+        8,
+        3
+      ],
+      [
+        64,
+        128,
+        64,
+        8,
+        3
+      ],
+      [
+        32,
+        128,
+        64,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        32,
+        4,
+        4
+      ]
+    ],
+    "geometry": "per channel count; calibrated at batch128, W512",
+    "selection_minimum_kernel_speedup": 1.03
+  },
+  "status": "complete",
+  "selected": {
+    "16": 0,
+    "32": 0,
+    "48": 1,
+    "64": 1,
+    "80": 1,
+    "96": 1,
+    "112": 1,
+    "128": 1,
+    "144": 1,
+    "160": 1,
+    "176": 1,
+    "192": 1,
+    "208": 1,
+    "224": 1,
+    "240": 1,
+    "256": 5,
+    "272": 1,
+    "288": 1,
+    "304": 1,
+    "320": 1,
+    "336": 1,
+    "352": 5,
+    "368": 5,
+    "384": 5,
+    "400": 1,
+    "416": 4,
+    "432": 0,
+    "448": 6,
+    "464": 0,
+    "480": 1,
+    "496": 6
+  },
+  "rows": [
+    {
+      "channels": 16,
+      "M": 2048,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.07773600021998088,
+            0.07381333410739899,
+            0.0679253339767456
+          ],
+          "median_ms": 0.07381333410739899
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.08012799918651581,
+            0.07918933530648549,
+            0.07347199817498525
+          ],
+          "median_ms": 0.07918933530648549
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.08900266885757446,
+            0.07492266595363617,
+            0.08217599987983704
+          ],
+          "median_ms": 0.08217599987983704
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.07859200239181519,
+            0.07867733140786488,
+            0.08507733543713887
+          ],
+          "median_ms": 0.07867733140786488
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.08311466872692108,
+            0.0895146628220876,
+            0.08311466872692108
+          ],
+          "median_ms": 0.08311466872692108
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.08038400113582611,
+            0.08055466910203297,
+            0.08405333757400513
+          ],
+          "median_ms": 0.08055466910203297
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.08849066495895386,
+            0.09335466225941975,
+            0.0885759989420573
+          ],
+          "median_ms": 0.0885759989420573
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.07031466563542683,
+            0.0768773357073466,
+            0.0820906658967336
+          ],
+          "median_ms": 0.0768773357073466
+        }
+      ],
+      "selected_config": 0
+    },
+    {
+      "channels": 32,
+      "M": 4096,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.13030399878819784,
+            0.13030399878819784,
+            0.13482667009035745
+          ],
+          "median_ms": 0.13030399878819784
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.17962666352589926,
+            0.2228053410847982,
+            0.14173866311709085
+          ],
+          "median_ms": 0.17962666352589926
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.137472003698349,
+            0.1372160017490387,
+            0.13730133573214212
+          ],
+          "median_ms": 0.13730133573214212
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.1513813336690267,
+            0.15129599968592325,
+            0.15146666765213013
+          ],
+          "median_ms": 0.1513813336690267
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.15735466281572977,
+            0.1570133368174235,
+            0.15718400478363037
+          ],
+          "median_ms": 0.15718400478363037
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.15692800283432007,
+            0.1565013329188029,
+            0.15667200088500977
+          ],
+          "median_ms": 0.15667200088500977
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.17092265685399374,
+            0.17126399278640747,
+            0.17117865880330405
+          ],
+          "median_ms": 0.17117865880330405
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.17297067244847616,
+            0.1384106675783793,
+            0.1376426617304484
+          ],
+          "median_ms": 0.1384106675783793
+        }
+      ],
+      "selected_config": 0
+    },
+    {
+      "channels": 48,
+      "M": 6144,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.22229333718617758,
+            0.25548799832661945,
+            0.222378671169281
+          ],
+          "median_ms": 0.222378671169281
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.20838399728139242,
+            0.20872533321380615,
+            0.20881066719690958
+          ],
+          "median_ms": 0.20872533321380615
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.22459733486175537,
+            0.2230613430341085,
+            0.22357332706451416
+          ],
+          "median_ms": 0.22357332706451416
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.27298132578531903,
+            0.2216106653213501,
+            0.29678932825724286
+          ],
+          "median_ms": 0.27298132578531903
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.2313386599222819,
+            0.23150932788848877,
+            0.2315946618715922
+          ],
+          "median_ms": 0.23150932788848877
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.2307413419087728,
+            0.22988800207773843,
+            0.23142399390538534
+          ],
+          "median_ms": 0.2307413419087728
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.2855253418286641,
+            0.2502826650937398,
+            0.28706133365631104
+          ],
+          "median_ms": 0.2855253418286641
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.2208426594734192,
+            0.22041600942611694,
+            0.22092799345652261
+          ],
+          "median_ms": 0.2208426594734192
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 64,
+      "M": 8192,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3204266627629598,
+            0.3184640010197957,
+            0.3193173408508301
+          ],
+          "median_ms": 0.3193173408508301
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.2769920031229655,
+            0.2642773389816284,
+            0.2604373296101888
+          ],
+          "median_ms": 0.2642773389816284
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3221333424250285,
+            0.32238932450612384,
+            0.3222186764081319
+          ],
+          "median_ms": 0.3222186764081319
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.29098665714263916,
+            0.27938133478164673,
+            0.2777600089708964
+          ],
+          "median_ms": 0.27938133478164673
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3056640028953552,
+            0.28868265946706134,
+            0.2861226598421733
+          ],
+          "median_ms": 0.28868265946706134
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3033600052197774,
+            0.2863786617914836,
+            0.2857813239097595
+          ],
+          "median_ms": 0.2863786617914836
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.32443734010060626,
+            0.30805333455403644,
+            0.3089066743850708
+          ],
+          "median_ms": 0.3089066743850708
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3178666631380717,
+            0.3178666631380717,
+            0.31778132915496826
+          ],
+          "median_ms": 0.3178666631380717
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 80,
+      "M": 10240,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.39714133739471436,
+            0.3978240092595418,
+            0.3974826733271281
+          ],
+          "median_ms": 0.3974826733271281
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3160746693611145,
+            0.3114666740099589,
+            0.32767999172210693
+          ],
+          "median_ms": 0.3160746693611145
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4079786539077759,
+            0.406272013982137,
+            0.4065279960632324
+          ],
+          "median_ms": 0.4065279960632324
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3298986752827962,
+            0.33083732922871906,
+            0.3393706480662028
+          ],
+          "median_ms": 0.33083732922871906
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.34175999959309894,
+            0.3421013355255127,
+            0.36181334654490155
+          ],
+          "median_ms": 0.3421013355255127
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3364693323771159,
+            0.3487573464711507,
+            0.3615573247273763
+          ],
+          "median_ms": 0.3487573464711507
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.36369065443674725,
+            0.39082666238149005,
+            0.39031465848286945
+          ],
+          "median_ms": 0.39031465848286945
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4007253249486287,
+            0.39842132727305096,
+            0.399616003036499
+          ],
+          "median_ms": 0.399616003036499
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 96,
+      "M": 12288,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4766720136006673,
+            0.5306026538213094,
+            0.5044906536738077
+          ],
+          "median_ms": 0.5044906536738077
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3729066848754883,
+            0.39313066005706787,
+            0.5437333186467489
+          ],
+          "median_ms": 0.39313066005706787
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4848639965057373,
+            0.48264535268147785,
+            0.4830720027287801
+          ],
+          "median_ms": 0.4830720027287801
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.3924479881922404,
+            0.4055039882659912,
+            0.4055039882659912
+          ],
+          "median_ms": 0.4055039882659912
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4100266695022583,
+            0.4410026470820109,
+            0.45610666275024414
+          ],
+          "median_ms": 0.4410026470820109
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.418559988339742,
+            0.4325546820958455,
+            0.4457813501358032
+          ],
+          "median_ms": 0.4325546820958455
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4654080073038737,
+            0.46933333079020184,
+            0.45841066042582196
+          ],
+          "median_ms": 0.4654080073038737
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4720640182495117,
+            0.47223468621571857,
+            0.47300267219543457
+          ],
+          "median_ms": 0.47223468621571857
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 112,
+      "M": 14336,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5495466788609823,
+            0.5493760108947754,
+            0.5889706611633301
+          ],
+          "median_ms": 0.5495466788609823
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.4665173292160034,
+            0.4825599988301595,
+            0.5067946513493856
+          ],
+          "median_ms": 0.4825599988301595
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6747306982676188,
+            0.5559466679890951,
+            0.5958826541900635
+          ],
+          "median_ms": 0.5958826541900635
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.527018666267395,
+            0.5737813313802084,
+            0.4712959925333659
+          ],
+          "median_ms": 0.527018666267395
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5769386688868204,
+            0.502613345781962,
+            0.5376000006993612
+          ],
+          "median_ms": 0.5376000006993612
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.48298664887746173,
+            0.5814613501230875,
+            0.487338662147522
+          ],
+          "median_ms": 0.487338662147522
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5946880181630453,
+            0.5321386655171713,
+            0.5678933461507162
+          ],
+          "median_ms": 0.5678933461507162
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5448533296585083,
+            0.6295040051142374,
+            0.587775985399882
+          ],
+          "median_ms": 0.587775985399882
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 128,
+      "M": 16384,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6672213077545166,
+            0.6823253631591797,
+            0.6289066473642985
+          ],
+          "median_ms": 0.6672213077545166
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5191680192947388,
+            0.5550933281580607,
+            0.5405013163884481
+          ],
+          "median_ms": 0.5405013163884481
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6924800078074137,
+            0.7552853425343832,
+            0.6807893117268881
+          ],
+          "median_ms": 0.6924800078074137
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5967359940210978,
+            0.5737813313802084,
+            0.537173350652059
+          ],
+          "median_ms": 0.5737813313802084
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5956266721089681,
+            0.6095360120137533,
+            0.5926400025685629
+          ],
+          "median_ms": 0.5956266721089681
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5767680009206136,
+            0.5329920053482056,
+            0.5503146648406982
+          ],
+          "median_ms": 0.5503146648406982
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5645653406778971,
+            0.6304426590601603,
+            0.6095360120137533
+          ],
+          "median_ms": 0.6095360120137533
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6702079772949219,
+            0.6886400381724039,
+            0.650325338045756
+          ],
+          "median_ms": 0.6702079772949219
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 144,
+      "M": 18432,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7017813523610433,
+            0.7010986804962158,
+            0.7032319704691569
+          ],
+          "median_ms": 0.7017813523610433
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6036479870478312,
+            0.5812053283055624,
+            0.5870933135350546
+          ],
+          "median_ms": 0.5870933135350546
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7338666915893555,
+            0.707157293955485,
+            0.7086933453877767
+          ],
+          "median_ms": 0.7086933453877767
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.5974186658859253,
+            0.7284053166707357,
+            0.6212266683578491
+          ],
+          "median_ms": 0.6212266683578491
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6594560146331787,
+            0.6584320068359375,
+            0.634879986445109
+          ],
+          "median_ms": 0.6584320068359375
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6337706645329794,
+            0.6242133378982544,
+            0.6580906709035238
+          ],
+          "median_ms": 0.6337706645329794
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6890666484832764,
+            0.706816037495931,
+            0.6957226594289144
+          ],
+          "median_ms": 0.6957226594289144
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.696832021077474,
+            0.6975999673207601,
+            0.6960639953613281
+          ],
+          "median_ms": 0.696832021077474
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 160,
+      "M": 20480,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7817386786142985,
+            0.8058026631673177,
+            0.8082773685455322
+          ],
+          "median_ms": 0.8058026631673177
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.6231040159861246,
+            0.6481920083363851,
+            0.6513493458429972
+          ],
+          "median_ms": 0.6481920083363851
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7861759662628174,
+            0.7853226661682129,
+            0.7842133045196533
+          ],
+          "median_ms": 0.7853226661682129
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.8108373483022054,
+            0.7621973355611166,
+            0.7304533322652181
+          ],
+          "median_ms": 0.7621973355611166
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7141546408335367,
+            0.7659520308176676,
+            0.744874636332194
+          ],
+          "median_ms": 0.744874636332194
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7033173243204752,
+            0.6981973648071289,
+            0.6893226305643717
+          ],
+          "median_ms": 0.6981973648071289
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7656959692637125,
+            0.8302079836527506,
+            0.8015360037485758
+          ],
+          "median_ms": 0.8015360037485758
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7689387003580729,
+            0.8211627006530762,
+            0.8524800141652426
+          ],
+          "median_ms": 0.8211627006530762
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 176,
+      "M": 22528,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9483946959177653,
+            0.9126400152842203,
+            0.8571733633677164
+          ],
+          "median_ms": 0.9126400152842203
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7299413681030273,
+            0.7418879667917887,
+            0.7168853282928467
+          ],
+          "median_ms": 0.7299413681030273
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9221973419189453,
+            0.8607573509216309,
+            0.9706666469573975
+          ],
+          "median_ms": 0.9221973419189453
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.8135680357615153,
+            0.787285327911377,
+            0.8106666405995687
+          ],
+          "median_ms": 0.8106666405995687
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7703893184661865,
+            0.8424959977467855,
+            0.8122026920318604
+          ],
+          "median_ms": 0.8122026920318604
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7569066683451334,
+            0.8287573655446371,
+            0.7519573370615641
+          ],
+          "median_ms": 0.7569066683451334
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.895914634068807,
+            0.8273066679636637,
+            0.8564053376515707
+          ],
+          "median_ms": 0.8564053376515707
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9093120098114014,
+            0.8950613339742025,
+            0.8464213212331136
+          ],
+          "median_ms": 0.8950613339742025
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 192,
+      "M": 24576,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9908053080240885,
+            0.9329493045806885,
+            1.0786133607228596
+          ],
+          "median_ms": 0.9908053080240885
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.7659520308176676,
+            0.7787520090738932,
+            0.8521386782328287
+          ],
+          "median_ms": 0.7787520090738932
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9650346438090006,
+            0.9390933513641357,
+            0.9372159639994303
+          ],
+          "median_ms": 0.9390933513641357
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.8552959760030111,
+            0.8354986508687338,
+            0.8303786913553873
+          ],
+          "median_ms": 0.8354986508687338
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9019733270009359,
+            0.8573439915974935,
+            0.8527359962463379
+          ],
+          "median_ms": 0.8573439915974935
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.8765439987182617,
+            0.8744959831237793,
+            0.8399360179901123
+          ],
+          "median_ms": 0.8744959831237793
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9483093420664469,
+            0.9146026770273844,
+            0.9332906405131022
+          ],
+          "median_ms": 0.9332906405131022
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9198933442433676,
+            0.9180160363515218,
+            0.9767253398895264
+          ],
+          "median_ms": 0.9198933442433676
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 208,
+      "M": 26624,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.006165345509847,
+            1.0977280139923096,
+            1.006165345509847
+          ],
+          "median_ms": 1.006165345509847
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.8586239814758301,
+            0.8978772958119711,
+            0.8576853275299072
+          ],
+          "median_ms": 0.8586239814758301
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.0123093128204346,
+            1.008298635482788,
+            1.065130631128947
+          ],
+          "median_ms": 1.0123093128204346
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9129813512166342,
+            0.9534293015797933,
+            0.8812373479207357
+          ],
+          "median_ms": 0.9129813512166342
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9288533528645834,
+            0.9192960262298584,
+            0.9108479817708334
+          ],
+          "median_ms": 0.9192960262298584
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9026559988657633,
+            0.899498701095581,
+            0.899498701095581
+          ],
+          "median_ms": 0.899498701095581
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9916586875915527,
+            0.9854293664296468,
+            0.9814186890920004
+          ],
+          "median_ms": 0.9854293664296468
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9907200336456299,
+            1.0190506776173909,
+            0.989952007929484
+          ],
+          "median_ms": 0.9907200336456299
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 224,
+      "M": 28672,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.0850133101145427,
+            1.0832213560740154,
+            1.1409066518147786
+          ],
+          "median_ms": 1.0850133101145427
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.922111988067627,
+            0.9558186531066895,
+            0.9989973704020182
+          ],
+          "median_ms": 0.9558186531066895
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.082367976506551,
+            1.0864640076955159,
+            1.1966293652852376
+          ],
+          "median_ms": 1.0864640076955159
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9759573141733805,
+            1.012394666671753,
+            0.9870506922403971
+          ],
+          "median_ms": 0.9870506922403971
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.06496000289917,
+            1.015722672144572,
+            0.9823573430379232
+          ],
+          "median_ms": 1.015722672144572
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            0.9723733266194662,
+            0.9656319618225098,
+            0.9890986283620199
+          ],
+          "median_ms": 0.9723733266194662
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.1138559977213542,
+            1.054634650548299,
+            1.0754559834798176
+          ],
+          "median_ms": 1.0754559834798176
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.1333119869232178,
+            1.0674346288045247,
+            1.132373332977295
+          ],
+          "median_ms": 1.132373332977295
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 240,
+      "M": 30720,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2560213406880696,
+            1.246890703837077,
+            1.1950080394744873
+          ],
+          "median_ms": 1.246890703837077
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.0531840324401855,
+            1.0160640080769856,
+            1.0273280143737793
+          ],
+          "median_ms": 1.0273280143737793
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.242026646931966,
+            1.2104533513387044,
+            1.2454400062561035
+          ],
+          "median_ms": 1.242026646931966
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.119658629099528,
+            1.0851840178171794,
+            1.125205357869466
+          ],
+          "median_ms": 1.119658629099528
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.13809068997701,
+            1.1483306884765625,
+            1.1290453275044758
+          ],
+          "median_ms": 1.13809068997701
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.113429307937622,
+            1.062656005223592,
+            1.0807466506958008
+          ],
+          "median_ms": 1.0807466506958008
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.1967999935150146,
+            1.1532800197601318,
+            1.1741866270701091
+          ],
+          "median_ms": 1.1741866270701091
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2324693202972412,
+            1.2299946943918865,
+            1.1754666964213054
+          ],
+          "median_ms": 1.2299946943918865
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 256,
+      "M": 32768,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3226666450500488,
+            1.3257386684417725,
+            1.323520024617513
+          ],
+          "median_ms": 1.323520024617513
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.0882559617360432,
+            1.1332266330718994,
+            1.1111253102620442
+          ],
+          "median_ms": 1.1111253102620442
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2945066293080647,
+            1.324885368347168,
+            1.3134506543477376
+          ],
+          "median_ms": 1.3134506543477376
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.1599360307057698,
+            1.2032852967580159,
+            1.108565330505371
+          ],
+          "median_ms": 1.1599360307057698
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.182634671529134,
+            1.2113066514333088,
+            1.1613866488138835
+          ],
+          "median_ms": 1.182634671529134
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.0903039773305256,
+            1.1377493540445964,
+            1.0912426312764485
+          ],
+          "median_ms": 1.0912426312764485
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2235946655273438,
+            1.2571307023366292,
+            1.325994650522868
+          ],
+          "median_ms": 1.2571307023366292
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2764159838358562,
+            1.270357370376587,
+            1.264895995457967
+          ],
+          "median_ms": 1.270357370376587
+        }
+      ],
+      "selected_config": 5
+    },
+    {
+      "channels": 272,
+      "M": 34816,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3360640207926433,
+            1.3413546880086262,
+            1.3734399477640789
+          ],
+          "median_ms": 1.3413546880086262
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.1864746411641438,
+            1.1222186883290608,
+            1.2681386470794678
+          ],
+          "median_ms": 1.1864746411641438
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3615786234537761,
+            1.3675519625345867,
+            1.3716479937235515
+          ],
+          "median_ms": 1.3675519625345867
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2456106344858806,
+            1.2380159695943196,
+            1.2404906749725342
+          ],
+          "median_ms": 1.2404906749725342
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.252522627512614,
+            1.2759040196736653,
+            1.2101973692576091
+          ],
+          "median_ms": 1.252522627512614
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2282026608784993,
+            1.160533348719279,
+            1.27402663230896
+          ],
+          "median_ms": 1.2282026608784993
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3264213403065999,
+            1.3306026458740234,
+            1.264895995457967
+          ],
+          "median_ms": 1.3264213403065999
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2942506472269695,
+            1.3681492805480957,
+            1.293994665145874
+          ],
+          "median_ms": 1.2942506472269695
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 288,
+      "M": 36864,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4452907244364421,
+            1.481642723083496,
+            1.4381225903828938
+          ],
+          "median_ms": 1.4452907244364421
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2241919835408528,
+            1.224021355311076,
+            1.2048213481903076
+          ],
+          "median_ms": 1.224021355311076
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.475327968597412,
+            1.441450595855713,
+            1.4938453038533528
+          ],
+          "median_ms": 1.475327968597412
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3705387115478516,
+            1.3151573340098064,
+            1.2894720236460369
+          ],
+          "median_ms": 1.3151573340098064
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3077332973480225,
+            1.3136213620503743,
+            1.2589226563771565
+          ],
+          "median_ms": 1.3077332973480225
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2839252948760986,
+            1.222656011581421,
+            1.228117307027181
+          ],
+          "median_ms": 1.228117307027181
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.402623971303304,
+            1.340928077697754,
+            1.4475092887878418
+          ],
+          "median_ms": 1.402623971303304
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0000001192092896,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4202027320861816,
+            1.3945172627766926,
+            1.4705492655436199
+          ],
+          "median_ms": 1.4202027320861816
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 304,
+      "M": 38912,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5563093821207683,
+            1.4626132647196453,
+            1.4637227058410645
+          ],
+          "median_ms": 1.4637227058410645
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.2695893446604412,
+            1.2472319602966309,
+            1.4135467211405437
+          ],
+          "median_ms": 1.2695893446604412
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.465343952178955,
+            1.606485366821289,
+            1.4673919677734375
+          ],
+          "median_ms": 1.4673919677734375
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.339903990427653,
+            1.3134506543477376,
+            1.3189120292663574
+          ],
+          "median_ms": 1.3189120292663574
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3991252581278484,
+            1.322325309117635,
+            1.3491199811299641
+          ],
+          "median_ms": 1.3491199811299641
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4298453330993652,
+            1.2967253526051838,
+            1.4177279472351074
+          ],
+          "median_ms": 1.4177279472351074
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4393173853556316,
+            1.4202027320861816,
+            1.414229393005371
+          ],
+          "median_ms": 1.4202027320861816
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999999403953552,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.497429370880127,
+            1.4415359497070312,
+            1.4445226987202961
+          ],
+          "median_ms": 1.4445226987202961
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 320,
+      "M": 40960,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5432532628377278,
+            1.632597287495931,
+            1.6593920389811199
+          ],
+          "median_ms": 1.632597287495931
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.3269333044687908,
+            1.4194347063700359,
+            1.3806932767232258
+          ],
+          "median_ms": 1.3806932767232258
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5459839502970378,
+            1.6904533704121907,
+            1.6320853233337402
+          ],
+          "median_ms": 1.6320853233337402
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4055253664652507,
+            1.4412800470987956,
+            1.4364159901936848
+          ],
+          "median_ms": 1.4364159901936848
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4213120142618816,
+            1.4778879483540852,
+            1.4906880060831706
+          ],
+          "median_ms": 1.4778879483540852
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5134719212849934,
+            1.4487892786661785,
+            1.427029291788737
+          ],
+          "median_ms": 1.4487892786661785
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5114240646362305,
+            1.5738879839579265,
+            1.5541760126749675
+          ],
+          "median_ms": 1.5541760126749675
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6012800534566243,
+            1.6058026949564617,
+            1.6540160179138184
+          ],
+          "median_ms": 1.6058026949564617
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 336,
+      "M": 43008,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6149333318074544,
+            1.6085333824157715,
+            1.6107519467671711
+          ],
+          "median_ms": 1.6107519467671711
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.443413257598877,
+            1.386837323506673,
+            1.4462292989095051
+          ],
+          "median_ms": 1.443413257598877
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6071680386861165,
+            1.6079360644022624,
+            1.6620373725891113
+          ],
+          "median_ms": 1.6079360644022624
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4754133224487305,
+            1.48744535446167,
+            1.4551040331522624
+          ],
+          "median_ms": 1.4754133224487305
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4970879554748535,
+            1.5063039461771648,
+            1.4868480364481609
+          ],
+          "median_ms": 1.4970879554748535
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.4458880424499512,
+            1.4481066068013508,
+            1.4418773651123047
+          ],
+          "median_ms": 1.4458880424499512
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5749120712280273,
+            1.5699626604715984,
+            1.5756799379984539
+          ],
+          "median_ms": 1.5749120712280273
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5788373947143555,
+            1.5807147026062012,
+            1.5809706052144368
+          ],
+          "median_ms": 1.5807147026062012
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 352,
+      "M": 45056,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7535146077473958,
+            1.7489066123962402,
+            1.7694719632466633
+          ],
+          "median_ms": 1.7535146077473958
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.571071942647298,
+            1.4544213612874348,
+            1.5997440020243328
+          ],
+          "median_ms": 1.571071942647298
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.715285301208496,
+            1.6812373797098796,
+            1.6904533704121907
+          ],
+          "median_ms": 1.6904533704121907
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5199573834737141,
+            1.558186690012614,
+            1.5086933771769206
+          ],
+          "median_ms": 1.5199573834737141
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5491414070129395,
+            1.5653546651204426,
+            1.5436800320943196
+          ],
+          "median_ms": 1.5491414070129395
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.5063893000284831,
+            1.508522669474284,
+            1.4956372578938801
+          ],
+          "median_ms": 1.5063893000284831
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6420693397521973,
+            1.6493226687113445,
+            1.6382293701171875
+          ],
+          "median_ms": 1.6420693397521973
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7061546643575032,
+            1.6571733156840007,
+            1.6559786796569824
+          ],
+          "median_ms": 1.6571733156840007
+        }
+      ],
+      "selected_config": 5
+    },
+    {
+      "channels": 368,
+      "M": 47104,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8483200073242188,
+            1.7705814043680828,
+            1.8850986162821453
+          ],
+          "median_ms": 1.8483200073242188
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6511999766031902,
+            1.570133368174235,
+            1.6168959935506184
+          ],
+          "median_ms": 1.6168959935506184
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8961920738220215,
+            1.8765652974446614,
+            1.8807466824849446
+          ],
+          "median_ms": 1.8807466824849446
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6431786219278972,
+            1.6800427436828613,
+            1.573461373647054
+          ],
+          "median_ms": 1.6431786219278972
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7142613728841145,
+            1.6806400616963704,
+            1.6123733520507812
+          ],
+          "median_ms": 1.6806400616963704
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.612544059753418,
+            1.6707413991292317,
+            1.5703040758768718
+          ],
+          "median_ms": 1.612544059753418
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.785429318745931,
+            1.7563306490580242,
+            1.7220266660054524
+          ],
+          "median_ms": 1.7563306490580242
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8428586324055989,
+            1.886122703552246,
+            1.777664025624593
+          ],
+          "median_ms": 1.8428586324055989
+        }
+      ],
+      "selected_config": 5
+    },
+    {
+      "channels": 384,
+      "M": 49152,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8415786425272624,
+            1.8385066986083984,
+            2.7165867487589517
+          ],
+          "median_ms": 1.8415786425272624
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6597332954406738,
+            1.621247927347819,
+            1.7143467267354329
+          ],
+          "median_ms": 1.6597332954406738
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8343253135681152,
+            1.838165283203125,
+            1.8393600781758626
+          ],
+          "median_ms": 1.838165283203125
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            2.0490239461263022,
+            1.8589866956075032,
+            1.6773974100748699
+          ],
+          "median_ms": 1.8589866956075032
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6731306711832683,
+            2.2715733846028647,
+            2.1638827323913574
+          ],
+          "median_ms": 2.1638827323913574
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6264533996582031,
+            1.5606613159179688,
+            2.0113066037495932
+          ],
+          "median_ms": 1.6264533996582031
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7919146219889324,
+            1.757354736328125,
+            1.7817600568135579
+          ],
+          "median_ms": 1.7817600568135579
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8046293258666992,
+            1.8058239618937175,
+            2.2893226941426597
+          ],
+          "median_ms": 1.8058239618937175
+        }
+      ],
+      "selected_config": 5
+    },
+    {
+      "channels": 400,
+      "M": 51200,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.920512040456136,
+            1.9189759890238445,
+            2.9606399536132812
+          ],
+          "median_ms": 1.920512040456136
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7099092801411946,
+            1.5963306427001953,
+            1.548799991607666
+          ],
+          "median_ms": 1.5963306427001953
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.9183786710103352,
+            1.9163306554158528,
+            1.9165867169698079
+          ],
+          "median_ms": 1.9165867169698079
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7320106824239094,
+            1.7390079498291016,
+            1.7288533846537273
+          ],
+          "median_ms": 1.7320106824239094
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.7175040245056152,
+            1.730218728383382,
+            1.734399954477946
+          ],
+          "median_ms": 1.730218728383382
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.6570879618326824,
+            1.6704853375752766,
+            1.6634027163187664
+          ],
+          "median_ms": 1.6634027163187664
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8251946767171223,
+            1.8338133494059246,
+            1.8419200579325359
+          ],
+          "median_ms": 1.8338133494059246
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            1.8865493138631184,
+            2.1700266202290854,
+            2.4250879287719727
+          ],
+          "median_ms": 2.1700266202290854
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 416,
+      "M": 53248,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            19.523157755533855,
+            10.479018529256185,
+            14.980096181233725
+          ],
+          "median_ms": 14.980096181233725
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            12.351573944091797,
+            12.344069163004557,
+            8.763903935750326
+          ],
+          "median_ms": 12.344069163004557
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.810359954833984,
+            10.981805165608725,
+            8.274517059326172
+          ],
+          "median_ms": 10.810359954833984
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            12.157610575358072,
+            8.776362737019857,
+            10.826410929361979
+          ],
+          "median_ms": 10.826410929361979
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            11.088128407796225,
+            7.951957066853841,
+            7.84443728129069
+          ],
+          "median_ms": 7.951957066853841
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            11.564373016357422,
+            7.452330907185872,
+            9.923925399780273
+          ],
+          "median_ms": 9.923925399780273
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.580885569254557,
+            8.916138966878256,
+            8.941653569539389
+          ],
+          "median_ms": 8.941653569539389
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.802602132161459,
+            12.554837544759115,
+            8.637269337972006
+          ],
+          "median_ms": 10.802602132161459
+        }
+      ],
+      "selected_config": 4
+    },
+    {
+      "channels": 432,
+      "M": 55296,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.519168217976889,
+            8.402346928914389,
+            16.61516825358073
+          ],
+          "median_ms": 8.519168217976889
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            7.999146779378255,
+            14.974207560221354,
+            12.410194396972656
+          ],
+          "median_ms": 12.410194396972656
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.752639770507812,
+            15.197610219319662,
+            8.676693598429361
+          ],
+          "median_ms": 8.752639770507812
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.05021858215332,
+            13.220352172851562,
+            8.928341547648111
+          ],
+          "median_ms": 10.05021858215332
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.388352076212565,
+            12.674986521402994,
+            8.02406374613444
+          ],
+          "median_ms": 8.388352076212565
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            7.977045059204102,
+            13.254656473795572,
+            8.41156260172526
+          ],
+          "median_ms": 8.41156260172526
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.719296137491861,
+            10.004650751749674,
+            9.391103744506836
+          ],
+          "median_ms": 9.719296137491861
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 0.9999998807907104,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            16.38083775838216,
+            7.406506856282552,
+            13.653077443440756
+          ],
+          "median_ms": 13.653077443440756
+        }
+      ],
+      "selected_config": 0
+    },
+    {
+      "channels": 448,
+      "M": 57344,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            7.8988800048828125,
+            16.39944585164388,
+            8.409266789754232
+          ],
+          "median_ms": 8.409266789754232
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.97433598836263,
+            7.983104070027669,
+            8.047445297241211
+          ],
+          "median_ms": 8.047445297241211
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.598271687825521,
+            8.632917404174805,
+            8.595370610555014
+          ],
+          "median_ms": 8.598271687825521
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.604096094767252,
+            9.60981305440267,
+            9.48471450805664
+          ],
+          "median_ms": 9.604096094767252
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.766549428304037,
+            8.548863728841146,
+            8.788906733194986
+          ],
+          "median_ms": 8.766549428304037
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.385621388753256,
+            8.053589502970377,
+            9.024426778157553
+          ],
+          "median_ms": 8.385621388753256
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            7.521109263102214,
+            7.487573623657227,
+            7.603029251098633
+          ],
+          "median_ms": 7.521109263102214
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            7.608320236206055,
+            8.8450558980306,
+            7.577941258748372
+          ],
+          "median_ms": 7.608320236206055
+        }
+      ],
+      "selected_config": 6
+    },
+    {
+      "channels": 464,
+      "M": 59392,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.960255940755209,
+            7.881898880004883,
+            8.547754923502604
+          ],
+          "median_ms": 8.547754923502604
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.186623891194662,
+            9.020671844482422,
+            9.10037358601888
+          ],
+          "median_ms": 9.020671844482422
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.02408536275228,
+            8.909823735555014,
+            8.328533172607422
+          ],
+          "median_ms": 8.909823735555014
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.357077280680338,
+            11.711743672688803,
+            9.91982905069987
+          ],
+          "median_ms": 10.357077280680338
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.174954732259115,
+            9.110698699951172,
+            9.208917617797852
+          ],
+          "median_ms": 9.174954732259115
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.976640065511068,
+            9.130240122477213,
+            9.037567774454752
+          ],
+          "median_ms": 9.037567774454752
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.489557266235352,
+            8.558677037556967,
+            8.29747200012207
+          ],
+          "median_ms": 8.489557266235352
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.524138768513998,
+            8.190378824869791,
+            8.644437154134115
+          ],
+          "median_ms": 8.644437154134115
+        }
+      ],
+      "selected_config": 0
+    },
+    {
+      "channels": 480,
+      "M": 61440,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.344682693481445,
+            17.724842071533203,
+            16.58615493774414
+          ],
+          "median_ms": 16.58615493774414
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.461589177449545,
+            9.220778783162435,
+            12.879700978597006
+          ],
+          "median_ms": 9.461589177449545
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.338026682535807,
+            9.813162485758463,
+            13.334101359049479
+          ],
+          "median_ms": 9.813162485758463
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.835370381673178,
+            10.704981486002604,
+            11.030016581217447
+          ],
+          "median_ms": 10.835370381673178
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.365525563557943,
+            10.032725016276041,
+            10.9759152730306
+          ],
+          "median_ms": 10.365525563557943
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            9.54641087849935,
+            13.915733337402344,
+            14.225835164388021
+          ],
+          "median_ms": 13.915733337402344
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            8.515584309895834,
+            13.121109008789062,
+            11.014989217122396
+          ],
+          "median_ms": 11.014989217122396
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            10.544384002685547,
+            14.415189107259115,
+            13.838420867919922
+          ],
+          "median_ms": 13.838420867919922
+        }
+      ],
+      "selected_config": 1
+    },
+    {
+      "channels": 496,
+      "M": 63488,
+      "records": [
+        {
+          "config": 0,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            15.10860824584961,
+            14.462890625,
+            16.386987050374348
+          ],
+          "median_ms": 15.10860824584961
+        },
+        {
+          "config": 1,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            15.472469329833984,
+            12.73855972290039,
+            13.641471862792969
+          ],
+          "median_ms": 13.641471862792969
+        },
+        {
+          "config": 2,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            16.070826212565105,
+            13.901055653889975,
+            12.68505605061849
+          ],
+          "median_ms": 13.901055653889975
+        },
+        {
+          "config": 3,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            13.863594055175781,
+            13.94534428914388,
+            15.168938954671225
+          ],
+          "median_ms": 13.94534428914388
+        },
+        {
+          "config": 4,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            13.819221496582031,
+            13.71008046468099,
+            13.871871948242188
+          ],
+          "median_ms": 13.819221496582031
+        },
+        {
+          "config": 5,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            14.525269826253256,
+            15.256064097086588,
+            15.017045338948568
+          ],
+          "median_ms": 15.017045338948568
+        },
+        {
+          "config": 6,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            11.657727559407553,
+            12.117759704589844,
+            11.321941375732422
+          ],
+          "median_ms": 11.657727559407553
+        },
+        {
+          "config": 7,
+          "passed": true,
+          "delta_comparison": {
+            "cosine": 1.0,
+            "relative_error": 0.0,
+            "norm_ratio": 1.0
+          },
+          "milliseconds": [
+            14.043904622395834,
+            14.919167836507162,
+            13.9288698832194
+          ],
+          "median_ms": 14.043904622395834
+        }
+      ],
+      "selected_config": 6
+    }
+  ],
+  "kernel_repeats": 12,
+  "timing_rounds": 3,
+  "baseline_sum_kernel_ms": 97.94586532811324,
+  "selected_sum_kernel_ms": 75.59159411489964,
+  "predicted_kernel_only_speedup": 1.2957242994404246,
+  "scope": "Synthetic operands at actual 31 residual GEMM shapes; runtime/geometry selection only. No loss, accuracy or test data used. Not a full-step speedup."
+}

@@ -1,0 +1,83 @@
+{
+  "role": "one-batch reverse-mode diagnostic only; no parameter updates",
+  "width": 2048,
+  "hidden_stages": 7,
+  "batch_size": 8,
+  "seed": 1519,
+  "tangent_dtype": "torch.bfloat16",
+  "layers": [
+    {
+      "layer": 0,
+      "cosine": 0.9999812841415405,
+      "relative_error": 0.0062751928344368935,
+      "norm_ratio": 0.9985771179199219
+    },
+    {
+      "layer": 1,
+      "cosine": 0.9999828934669495,
+      "relative_error": 0.005851538386195898,
+      "norm_ratio": 1.0001088380813599
+    },
+    {
+      "layer": 2,
+      "cosine": 0.999982476234436,
+      "relative_error": 0.006154288537800312,
+      "norm_ratio": 0.9983100295066833
+    },
+    {
+      "layer": 3,
+      "cosine": 0.9999881386756897,
+      "relative_error": 0.004862796515226364,
+      "norm_ratio": 1.000074028968811
+    },
+    {
+      "layer": 4,
+      "cosine": 0.9999908208847046,
+      "relative_error": 0.0042886314913630486,
+      "norm_ratio": 1.0001215934753418
+    },
+    {
+      "layer": 5,
+      "cosine": 0.9999914169311523,
+      "relative_error": 0.004139997065067291,
+      "norm_ratio": 1.0001367330551147
+    },
+    {
+      "layer": 6,
+      "cosine": 0.9999953508377075,
+      "relative_error": 0.003040947252884507,
+      "norm_ratio": 1.00019371509552
+    }
+  ],
+  "minimum_cosine": 0.9999812841415405,
+  "maximum_relative_error": 0.0062751928344368935,
+  "passed": true,
+  "thresholds": {
+    "minimum_cosine_exclusive": 0.999,
+    "maximum_relative_error_exclusive": 0.01
+  },
+  "identity": {
+    "case": "width2048",
+    "shape": [
+      2048,
+      7
+    ],
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "scaling_sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801"
+    },
+    "config": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    }
+  }
+}

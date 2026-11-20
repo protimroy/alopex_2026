@@ -1,0 +1,70 @@
+Python: 3.10.12
+PyTorch: 2.12.0+cu130
+CUDA available: True
+GPU: NVIDIA GeForce RTX 3080
+CUDA runtime: 13.0
+Device: cuda
+K: [64, 4, 4, 4, 4, 16, 40] directions/step: 136
+Parameters: 3,154,442
+AUDIT {"batch_size": 32, "seed": 1523, "coordinate_seed": 999, "reverse_mode_batches": 1, "precisions": {"torch.bfloat16": {"layers": [{"layer": 0, "K": 64, "cosine": 0.9999767541885376, "relative_error": 0.006847986951470375}, {"layer": 1, "K": 4, "cosine": 0.9999832510948181, "relative_error": 0.00591319752857089}, {"layer": 2, "K": 4, "cosine": 0.9999847412109375, "relative_error": 0.005534464493393898}, {"layer": 3, "K": 4, "cosine": 0.9999851584434509, "relative_error": 0.0054677510634064674}, {"layer": 4, "K": 4, "cosine": 0.9999868273735046, "relative_error": 0.005194848868995905}, {"layer": 5, "K": 16, "cosine": 0.9999881982803345, "relative_error": 0.004857518244534731}, {"layer": 6, "K": 40, "cosine": 0.9999907612800598, "relative_error": 0.004314613528549671}], "min_selected_jvp_cosine": 0.9999767541885376, "max_selected_jvp_relative_error": 0.006847986951470375}, "torch.float32": {"layers": [{"layer": 0, "K": 64, "cosine": 1.0, "relative_error": 4.126455621644709e-07}, {"layer": 1, "K": 4, "cosine": 1.0, "relative_error": 2.6752834969556716e-07}, {"layer": 2, "K": 4, "cosine": 0.9999999403953552, "relative_error": 2.879397982269438e-07}, {"layer": 3, "K": 4, "cosine": 1.0, "relative_error": 3.244962272219709e-07}, {"layer": 4, "K": 4, "cosine": 0.9999999403953552, "relative_error": 3.6966810057492694e-07}, {"layer": 5, "K": 16, "cosine": 1.0, "relative_error": 3.2003896421883837e-07}, {"layer": 6, "K": 40, "cosine": 1.0, "relative_error": 3.3749711292330176e-07}], "min_selected_jvp_cosine": 0.9999999403953552, "max_selected_jvp_relative_error": 4.126455621644709e-07}}, "local_gradient_checks_fp32": [{"layer": 0, "selected_weight_relative_error": 3.467445139904157e-07, "selected_bias_relative_error": 2.432687153941515e-07, "unselected_rows_zero": true}, {"layer": 1, "selected_weight_relative_error": 2.8184970801703457e-07, "selected_bias_relative_error": 3.351663337980426e-07, "unselected_rows_zero": true}, {"layer": 2, "selected_weight_relative_error": 2.911069714173209e-07, "selected_bias_relative_error": 3.0861886557431717e-07, "unselected_rows_zero": true}, {"layer": 3, "selected_weight_relative_error": 3.888135609031451e-07, "selected_bias_relative_error": 3.9181580291369755e-07, "unselected_rows_zero": true}, {"layer": 4, "selected_weight_relative_error": 3.773255627947947e-07, "selected_bias_relative_error": 5.956522954875254e-07, "unselected_rows_zero": true}, {"layer": 5, "selected_weight_relative_error": 3.733866833499633e-07, "selected_bias_relative_error": 2.695731495805376e-07, "unselected_rows_zero": true}, {"layer": 6, "selected_weight_relative_error": 3.852203462884063e-07, "selected_bias_relative_error": 3.148910252548376e-07, "unselected_rows_zero": true}], "head_weight_relative_error": 2.070568427825492e-07, "primal_logits_max_absolute_error": 9.5367431640625e-07, "layers": [{"layer": 0, "K": 64, "cosine": 0.9999767541885376, "relative_error": 0.006847986951470375}, {"layer": 1, "K": 4, "cosine": 0.9999832510948181, "relative_error": 0.00591319752857089}, {"layer": 2, "K": 4, "cosine": 0.9999847412109375, "relative_error": 0.005534464493393898}, {"layer": 3, "K": 4, "cosine": 0.9999851584434509, "relative_error": 0.0054677510634064674}, {"layer": 4, "K": 4, "cosine": 0.9999868273735046, "relative_error": 0.005194848868995905}, {"layer": 5, "K": 16, "cosine": 0.9999881982803345, "relative_error": 0.004857518244534731}, {"layer": 6, "K": 40, "cosine": 0.9999907612800598, "relative_error": 0.004314613528549671}], "min_selected_jvp_cosine": 0.9999767541885376, "max_selected_jvp_relative_error": 0.006847986951470375, "passed": true}
+smoke_100_steps epoch=01/1 train=0.2661 eval=0.3289 loss=2.1263 sec=2.28
+hfd_10_epoch epoch=01/10 train=0.2883 eval=0.3477 loss=2.0491 sec=8.49
+hfd_10_epoch epoch=02/10 train=0.3309 eval=0.3890 loss=1.9287 sec=8.02
+hfd_10_epoch epoch=03/10 train=0.3453 eval=0.4128 loss=1.8834 sec=8.93
+hfd_10_epoch epoch=04/10 train=0.3660 eval=0.4112 loss=1.8391 sec=8.01
+hfd_10_epoch epoch=05/10 train=0.3818 eval=0.4136 loss=1.7958 sec=8.88
+hfd_10_epoch epoch=06/10 train=0.3949 eval=0.4378 loss=1.7602 sec=8.67
+hfd_10_epoch epoch=07/10 train=0.4157 eval=0.4474 loss=1.7151 sec=8.14
+hfd_10_epoch epoch=08/10 train=0.4283 eval=0.4626 loss=1.6896 sec=7.81
+hfd_10_epoch epoch=09/10 train=0.4405 eval=0.4662 loss=1.6643 sec=7.98
+hfd_10_epoch epoch=10/10 train=0.4420 eval=0.4704 loss=1.6577 sec=9.39
+calibration_adamw_0.0001 epoch=01/10 train=0.3367 eval=0.4184 loss=1.9285 sec=5.07
+calibration_adamw_0.0001 epoch=02/10 train=0.4097 eval=0.4582 loss=1.7252 sec=4.77
+calibration_adamw_0.0001 epoch=03/10 train=0.4395 eval=0.4726 loss=1.6546 sec=4.99
+calibration_adamw_0.0001 epoch=04/10 train=0.4604 eval=0.4864 loss=1.6009 sec=4.67
+calibration_adamw_0.0001 epoch=05/10 train=0.4733 eval=0.5028 loss=1.5645 sec=4.93
+calibration_adamw_0.0001 epoch=06/10 train=0.4905 eval=0.5060 loss=1.5331 sec=4.75
+calibration_adamw_0.0001 epoch=07/10 train=0.5016 eval=0.5140 loss=1.5093 sec=4.66
+calibration_adamw_0.0001 epoch=08/10 train=0.5078 eval=0.5172 loss=1.4940 sec=5.06
+calibration_adamw_0.0001 epoch=09/10 train=0.5137 eval=0.5194 loss=1.4766 sec=5.17
+calibration_adamw_0.0001 epoch=10/10 train=0.5172 eval=0.5214 loss=1.4728 sec=5.03
+calibration_adamw_0.0003 epoch=01/10 train=0.3458 eval=0.4262 loss=1.9089 sec=5.38
+calibration_adamw_0.0003 epoch=02/10 train=0.4170 eval=0.4610 loss=1.7073 sec=5.46
+calibration_adamw_0.0003 epoch=03/10 train=0.4445 eval=0.4794 loss=1.6341 sec=5.30
+calibration_adamw_0.0003 epoch=04/10 train=0.4706 eval=0.5036 loss=1.5758 sec=5.16
+calibration_adamw_0.0003 epoch=05/10 train=0.4849 eval=0.5132 loss=1.5338 sec=5.22
+calibration_adamw_0.0003 epoch=06/10 train=0.5037 eval=0.5232 loss=1.4954 sec=5.07
+calibration_adamw_0.0003 epoch=07/10 train=0.5175 eval=0.5298 loss=1.4623 sec=5.06
+calibration_adamw_0.0003 epoch=08/10 train=0.5288 eval=0.5314 loss=1.4363 sec=5.27
+calibration_adamw_0.0003 epoch=09/10 train=0.5402 eval=0.5360 loss=1.4114 sec=5.55
+calibration_adamw_0.0003 epoch=10/10 train=0.5460 eval=0.5396 loss=1.4028 sec=5.13
+calibration_adamw_0.001 epoch=01/10 train=0.3336 eval=0.4236 loss=1.9564 sec=5.50
+calibration_adamw_0.001 epoch=02/10 train=0.4028 eval=0.4552 loss=1.7330 sec=5.13
+calibration_adamw_0.001 epoch=03/10 train=0.4374 eval=0.4726 loss=1.6519 sec=5.03
+calibration_adamw_0.001 epoch=04/10 train=0.4617 eval=0.4914 loss=1.5933 sec=5.23
+calibration_adamw_0.001 epoch=05/10 train=0.4780 eval=0.5074 loss=1.5499 sec=5.21
+calibration_adamw_0.001 epoch=06/10 train=0.4987 eval=0.5236 loss=1.5062 sec=4.74
+calibration_adamw_0.001 epoch=07/10 train=0.5164 eval=0.5320 loss=1.4676 sec=4.70
+calibration_adamw_0.001 epoch=08/10 train=0.5266 eval=0.5412 loss=1.4370 sec=4.78
+calibration_adamw_0.001 epoch=09/10 train=0.5419 eval=0.5478 loss=1.4060 sec=4.74
+calibration_adamw_0.001 epoch=10/10 train=0.5478 eval=0.5518 loss=1.3915 sec=5.10
+calibration_adamw_0.003 epoch=01/10 train=0.3147 eval=0.4020 loss=2.0299 sec=5.15
+calibration_adamw_0.003 epoch=02/10 train=0.3890 eval=0.4410 loss=1.7639 sec=4.81
+calibration_adamw_0.003 epoch=03/10 train=0.4238 eval=0.4630 loss=1.6833 sec=5.13
+calibration_adamw_0.003 epoch=04/10 train=0.4479 eval=0.4748 loss=1.6239 sec=5.17
+calibration_adamw_0.003 epoch=05/10 train=0.4657 eval=0.4914 loss=1.5817 sec=5.06
+calibration_adamw_0.003 epoch=06/10 train=0.4834 eval=0.5138 loss=1.5415 sec=5.01
+calibration_adamw_0.003 epoch=07/10 train=0.5023 eval=0.5166 loss=1.5009 sec=4.81
+calibration_adamw_0.003 epoch=08/10 train=0.5132 eval=0.5250 loss=1.4681 sec=5.11
+calibration_adamw_0.003 epoch=09/10 train=0.5292 eval=0.5374 loss=1.4349 sec=5.08
+calibration_adamw_0.003 epoch=10/10 train=0.5354 eval=0.5430 loss=1.4170 sec=5.28
+adamw_10_epoch epoch=01/10 train=0.3429 eval=0.3958 loss=1.9269 sec=5.98
+adamw_10_epoch epoch=02/10 train=0.4117 eval=0.4504 loss=1.7165 sec=5.16
+adamw_10_epoch epoch=03/10 train=0.4433 eval=0.4768 loss=1.6370 sec=5.25
+adamw_10_epoch epoch=04/10 train=0.4682 eval=0.4817 loss=1.5809 sec=5.28
+adamw_10_epoch epoch=05/10 train=0.4823 eval=0.4990 loss=1.5377 sec=5.92
+adamw_10_epoch epoch=06/10 train=0.5000 eval=0.5137 loss=1.4992 sec=5.51
+adamw_10_epoch epoch=07/10 train=0.5195 eval=0.5229 loss=1.4563 sec=5.41
+adamw_10_epoch epoch=08/10 train=0.5333 eval=0.5360 loss=1.4239 sec=5.80
+adamw_10_epoch epoch=09/10 train=0.5435 eval=0.5405 loss=1.3978 sec=7.18
+adamw_10_epoch epoch=10/10 train=0.5473 eval=0.5440 loss=1.3873 sec=7.28

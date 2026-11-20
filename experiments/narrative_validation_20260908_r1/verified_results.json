@@ -1,0 +1,1085 @@
+{
+  "scope": "Independent CPU artifact verification; no new training and no GPU timing rerun",
+  "checks": [
+    {
+      "check": "CUDA audit passed",
+      "passed": true
+    },
+    {
+      "check": "protocol identity",
+      "passed": true
+    },
+    {
+      "check": "source run_experiments.py",
+      "passed": true
+    },
+    {
+      "check": "source forward_cs_control.py",
+      "passed": true
+    },
+    {
+      "check": "source math_audit.py",
+      "passed": true
+    },
+    {
+      "check": "source hfd_final_core.py",
+      "passed": true
+    },
+    {
+      "check": "source hfd_final_support.py",
+      "passed": true
+    },
+    {
+      "check": "source backprop_free_pair/fs2t_core.py",
+      "passed": true
+    },
+    {
+      "check": "source backprop_free_pair/fs2t_audit.py",
+      "passed": true
+    },
+    {
+      "check": "source backprop_free_pair/paired_workflow.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_jp_scaling.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_jp_scaling_oracle.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_gpu.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_gpu_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_custom.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_triton_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_fused.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_fused_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_graph.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_graph_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_fair.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_adamw_systems.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_half.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_half_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_sample.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_sample_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_directions.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_directions_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_lookahead.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_lookahead_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_actuator.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_actuator_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_indexed.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_indexed_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_credit.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_credit_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_tiles.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_tiles_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_batched.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_batched_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_primal.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_primal_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_primal_adamw.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_gemmcache.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_gemmcache_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_final_core.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_final_support.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_final_cifar10.py",
+      "passed": true
+    },
+    {
+      "check": "backend hfd_final_oracle_diagnostics.py",
+      "passed": true
+    },
+    {
+      "check": "retained CUDA audit hash",
+      "passed": true
+    },
+    {
+      "check": "check passed",
+      "passed": true
+    },
+    {
+      "check": "math_cpu passed",
+      "passed": true
+    },
+    {
+      "check": "math_cuda passed",
+      "passed": true
+    },
+    {
+      "check": "calibration complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1519 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1519 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1519 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1519 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration 1519 matched initial_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1519 matched first_batch_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1519 matched all_training_batches_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1519 matched steps",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_hfd_jp_gpu_1520 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_fs2t_probe_1520 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_forward_cs_reconstruction_1520 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 complete",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 paired label order",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 horizon",
+      "passed": true
+    },
+    {
+      "check": "calibration_adamw_1520 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "calibration 1520 matched initial_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1520 matched first_batch_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1520 matched all_training_batches_sha256",
+      "passed": true
+    },
+    {
+      "check": "calibration 1520 matched steps",
+      "passed": true
+    },
+    {
+      "check": "final complete",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 complete",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1523 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 complete",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 paired label order",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1523 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final 1523 matched initial_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1523 matched first_batch_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1523 matched all_training_batches_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1523 matched steps",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 complete",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1524 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 complete",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 paired label order",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1524 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final 1524 matched initial_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1524 matched first_batch_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1524 matched all_training_batches_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1524 matched steps",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 complete",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_hfd_jp_gpu_1525 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 embedded record matches",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 provenance matches audit",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 complete",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 prediction hash",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 probabilities valid",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 predictions match probabilities",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 accuracy recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 CE recomputed",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 paired label order",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 horizon",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 recorded guard policy",
+      "passed": true
+    },
+    {
+      "check": "final_adamw_1525 checkpoint identity",
+      "passed": true
+    },
+    {
+      "check": "final 1525 matched initial_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1525 matched first_batch_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1525 matched all_training_batches_sha256",
+      "passed": true
+    },
+    {
+      "check": "final 1525 matched steps",
+      "passed": true
+    },
+    {
+      "check": "benchmark audited backend identity",
+      "passed": true
+    },
+    {
+      "check": "timing median hfd_previous",
+      "passed": true
+    },
+    {
+      "check": "timing median hfd_graph",
+      "passed": true
+    },
+    {
+      "check": "timing median adamw_graph",
+      "passed": true
+    },
+    {
+      "check": "timing median adamw_primal_graph",
+      "passed": true
+    },
+    {
+      "check": "four benchmark windows per method, 512 steps declared",
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "run": "calibration_hfd_jp_gpu_1519",
+      "accuracy_pct": 44.2,
+      "ce": 1.5906890795495343,
+      "steps": 390
+    },
+    {
+      "run": "calibration_fs2t_probe_1519",
+      "accuracy_pct": 28.560000000000002,
+      "ce": 2.0764858092240677,
+      "steps": 390
+    },
+    {
+      "run": "calibration_forward_cs_reconstruction_1519",
+      "accuracy_pct": 28.599999999999998,
+      "ce": 2.046906329529078,
+      "steps": 390
+    },
+    {
+      "run": "calibration_adamw_1519",
+      "accuracy_pct": 42.1,
+      "ce": 1.6567276437250271,
+      "steps": 390
+    },
+    {
+      "run": "calibration_hfd_jp_gpu_1520",
+      "accuracy_pct": 44.080000000000005,
+      "ce": 1.5937880624040546,
+      "steps": 390
+    },
+    {
+      "run": "calibration_fs2t_probe_1520",
+      "accuracy_pct": 30.84,
+      "ce": 2.005191649664799,
+      "steps": 390
+    },
+    {
+      "run": "calibration_forward_cs_reconstruction_1520",
+      "accuracy_pct": 28.9,
+      "ce": 2.055346358024828,
+      "steps": 390
+    },
+    {
+      "run": "calibration_adamw_1520",
+      "accuracy_pct": 43.120000000000005,
+      "ce": 1.6506300169138686,
+      "steps": 390
+    },
+    {
+      "run": "final_hfd_jp_gpu_1523",
+      "accuracy_pct": 58.099999999999994,
+      "ce": 1.2201203982403974,
+      "steps": 19500
+    },
+    {
+      "run": "final_adamw_1523",
+      "accuracy_pct": 62.81,
+      "ce": 1.1302876019095067,
+      "steps": 19500
+    },
+    {
+      "run": "final_hfd_jp_gpu_1524",
+      "accuracy_pct": 57.410000000000004,
+      "ce": 1.2164912634926317,
+      "steps": 19500
+    },
+    {
+      "run": "final_adamw_1524",
+      "accuracy_pct": 62.93,
+      "ce": 1.132108604430185,
+      "steps": 19500
+    },
+    {
+      "run": "final_hfd_jp_gpu_1525",
+      "accuracy_pct": 58.07,
+      "ce": 1.2244768646769022,
+      "steps": 19500
+    },
+    {
+      "run": "final_adamw_1525",
+      "accuracy_pct": 63.22,
+      "ce": 1.1152550076663508,
+      "steps": 19500
+    }
+  ],
+  "paired_gap_pp": {
+    "mean": 5.126666666666664,
+    "sample_sd": 0.40550380187284174,
+    "ci95": [
+      4.119339380188687,
+      6.133993953144642
+    ],
+    "minimum_pass": false,
+    "strong_pass": false
+  },
+  "timing": {
+    "status": "complete",
+    "hfd_ms": 5.202707151369168,
+    "adamw_ms": 2.1035748115139086,
+    "delta_ms": 3.0991323398552595,
+    "ratio": 2.4732693712114115,
+    "scope": "Resident-input complete steps, warmup excluded; both original and fused-primal graph AdamW controls"
+  },
+  "historical_checkpoint_comparison": [
+    {
+      "run": "final_hfd_jp_gpu_1523",
+      "historical_checkpoint": "final_hfd_1523_final.pt",
+      "all_model_tensors_equal": true
+    },
+    {
+      "run": "final_adamw_1523",
+      "historical_checkpoint": "final_adamw_1523_final.pt",
+      "all_model_tensors_equal": true
+    },
+    {
+      "run": "final_hfd_jp_gpu_1524",
+      "historical_checkpoint": "final_hfd_1524_final.pt",
+      "all_model_tensors_equal": true
+    },
+    {
+      "run": "final_adamw_1524",
+      "historical_checkpoint": "final_adamw_1524_final.pt",
+      "all_model_tensors_equal": true
+    },
+    {
+      "run": "final_hfd_jp_gpu_1525",
+      "historical_checkpoint": "final_hfd_1525_final.pt",
+      "all_model_tensors_equal": true
+    },
+    {
+      "run": "final_adamw_1525",
+      "historical_checkpoint": "final_adamw_1525_final.pt",
+      "all_model_tensors_equal": true
+    }
+  ]
+}

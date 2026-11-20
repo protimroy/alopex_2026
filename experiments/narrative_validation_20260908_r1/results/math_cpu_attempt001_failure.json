@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "device": "cpu",
+  "error": "Duplicate torch object <function forward_only_guard.<locals>.prohibited at 0x7c75a5ed53f0> with different rules: <class 'torch._dynamo.variables.functions.SkipFunctionVariable'>, <class 'torch._dynamo.variables.torch.TorchInGraphFunctionVariable'>"
+}

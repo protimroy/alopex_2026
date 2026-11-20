@@ -1,0 +1,6 @@
+Command: hfd_gemmcache.py audit 
+Audit: provenance
+Audit: gemm_exactness
+Audit: initial_trajectory
+Audit: trained_trajectory
+PASS: exact local FP32 GEMM outputs and both HFD trajectories.

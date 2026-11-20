@@ -1,0 +1,85 @@
+{
+  "gate": "revised Gate 0A/0B/0C",
+  "steps": 500,
+  "batch_size": 256,
+  "architecture": "width-32, 4x4 spatial head, GroupNorm, no BatchNorm/dropout",
+  "success_criteria": {
+    "adamw_train_accuracy": 0.8,
+    "preview_final_accuracy": 0.25,
+    "preview_drawdown_max": 0.05,
+    "bia_adam_final_accuracy": 0.4,
+    "bia_adam_drawdown_max": 0.05
+  },
+  "config": {
+    "width": 32,
+    "groups": 4,
+    "spatial_modes": 1,
+    "probes_per_step": 16,
+    "sigma_relative_rms": 0.03,
+    "sigma_rms_min": 0.0001,
+    "label_smoothing": 0.0,
+    "deterministic_lr": 0.002,
+    "head_lr": 0.002,
+    "adam_beta1": 0.8,
+    "adam_beta2": 0.995,
+    "adam_epsilon": 1e-08,
+    "max_relative_step": 0.01,
+    "faststart_immediate_weight": 0.25,
+    "faststart_preview_rho": 0.82,
+    "faststart_actual_rho": 0.94,
+    "faststart_actual_mix": 0.0,
+    "faststart_energy_start": 0.6,
+    "faststart_energy_final": 0.5,
+    "faststart_exploration_fraction": 0.01,
+    "faststart_probability_gain": 3.0,
+    "faststart_temperature_start": 0.75,
+    "faststart_temperature_final": 0.18,
+    "faststart_amplitude_floor": 0.25,
+    "faststart_move_relative_start": 0.01,
+    "faststart_move_final_fraction": 0.25,
+    "faststart_target_acceptance": 0.7,
+    "faststart_radius_rate": 0.12,
+    "faststart_radius_min": 0.25,
+    "faststart_radius_max": 8.0,
+    "uphill_acceptance": 0.0,
+    "loss_temperature": 1.0
+  },
+  "arms": [
+    [
+      "adamw_lr_1e-3",
+      "adamw",
+      0.001
+    ],
+    [
+      "adamw_lr_3e-3",
+      "adamw",
+      0.003
+    ],
+    [
+      "adamw_lr_1e-2",
+      "adamw",
+      0.01
+    ],
+    [
+      "bia_preview",
+      "preview",
+      null
+    ],
+    [
+      "bia_adam_cap_1e-4",
+      "bia",
+      0.0001
+    ],
+    [
+      "bia_adam_cap_3e-4",
+      "bia",
+      0.0003
+    ],
+    [
+      "bia_adam_cap_1e-3",
+      "bia",
+      0.001
+    ]
+  ],
+  "seed": 1523
+}

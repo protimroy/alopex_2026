@@ -1,0 +1,27 @@
+{
+  "rank_refresh_and_frozen_measurements": {
+    "steps": 8,
+    "head_rank": 10,
+    "forward_evaluations": 136,
+    "exact_expected_count": true,
+    "guard_active": true
+  },
+  "procrustes_max_error": 1.4901161193847656e-07,
+  "projected_evidence_and_C_squared_scale": true,
+  "fp64_full_basis_credit_relative_error": 2.3730661048692338e-09,
+  "exception_hook_cleanup": true,
+  "guard_rejects_reverse": true,
+  "passed": true,
+  "device": "cpu",
+  "scope": "Implementation/math diagnostics; no CIFAR competitiveness or scalar-verifier validation",
+  "identity": {
+    "version": "FS-2T repair r1",
+    "sources": {
+      "fs2t_core.py": "e6753004df2b87733af0d25ee34ac8511670fb7bc84d693701f763f74b9180e9",
+      "fs2t_audit.py": "5d7e09d4a7ce255e147a77a9948f0ddf594d10577daf0b513b8f12ff14ebef15",
+      "paired_workflow.py": "1b2114bf88e8424c220c35cb972cbba047013dfe529050dac45cacba3dba66ce",
+      "run_fs2t_release.py": "52720111284e66a45c31cf69434846298b4efdebd83fe12b47abbd2649f38ec5"
+    },
+    "torch": "2.12.0+cu130"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "depths": [
+    1,
+    4,
+    8
+  ],
+  "seeds": [
+    1523
+  ],
+  "train_steps": 1000,
+  "checkpoint_steps": [
+    250,
+    500,
+    750,
+    1000
+  ],
+  "modes": [
+    "full_corr"
+  ],
+  "k_fast_last": 256,
+  "k_fast_early": 128,
+  "k_settle_last": 64,
+  "k_settle_early": 32,
+  "faststart_epochs": 1,
+  "max_relative_step": 0.002
+}

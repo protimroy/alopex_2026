@@ -1,0 +1,67 @@
+{
+  "title": "v4 decisive dense head optimizer gate",
+  "config": {
+    "delay_steps": 8,
+    "observation_dim": 3,
+    "hidden_size": 32,
+    "observation_noise": 0.02,
+    "head_init_std": 0.001,
+    "train_steps": 200,
+    "evaluation_every": 10,
+    "training_episodes": 64,
+    "evaluation_episodes": 1024,
+    "directions": 8,
+    "sigma_ratio": 0.002,
+    "step_relative": 0.002,
+    "hard_relative_cap": 0.003,
+    "bia_preview_beta": 0.9,
+    "optimization_seeds": [
+      11,
+      23,
+      37
+    ],
+    "base_seed": 4409,
+    "success_mean_gate": 0.8,
+    "success_min_gate": 0.7,
+    "dense_monotonic_fraction_gate": 0.7,
+    "dense_drawdown_gate": 0.02
+  },
+  "arms": [
+    {
+      "name": "ars_head",
+      "directions": 8,
+      "direction_type": "gaussian",
+      "preview_memory": false
+    },
+    {
+      "name": "spsa_head",
+      "directions": 1,
+      "direction_type": "rademacher",
+      "preview_memory": false
+    },
+    {
+      "name": "bia_minimal_head",
+      "directions": 8,
+      "direction_type": "hadamard",
+      "preview_memory": true
+    }
+  ],
+  "objective": "mean correct-action probability",
+  "decisive_evaluation": "deterministic binary success",
+  "gate_report": {
+    "environment_pass": true,
+    "dense_optimizer_gate_pass": false,
+    "passing_arms": [],
+    "tmaze_decision": "kill_tmaze_line_and_pivot_or_write_boundary",
+    "faststart_components_run": false
+  },
+  "historical_binary_calibration_results": "../v4_stochastic_binary_smoothing_calibration/",
+  "disabled": [
+    "split outcome",
+    "actual memory",
+    "adaptive radius",
+    "uphill acceptance",
+    "prioritized sparsity",
+    "FastStart"
+  ]
+}

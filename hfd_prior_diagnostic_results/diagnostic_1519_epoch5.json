@@ -1,0 +1,2459 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72",
+      "hfd_custom.py": "15abcfc740e7f0a4040008e966aecf4574fbc3141dd3c63c597506e82587e342",
+      "hfd_triton_core.py": "aa51f0575d2eaa453ead0061b280b4e9806fb23df36f2b8b2b0801aa22be4f82",
+      "hfd_fused.py": "940174b68c7db94e1a5382e8b9e50cd7a2fdacb2f875c0e6d0355c95dffbeadf",
+      "hfd_fused_core.py": "a8fe1920f0a22dae577e8bd5becea0fcb7faf6f50dbff663464ff33d1765b875",
+      "hfd_graph.py": "08ea32d9e450692ccacc6d4054f6431bb6eca8b6ea6200dae8f3c067c7da1324",
+      "hfd_graph_core.py": "6a0ff8dc4b97d415444aa0636253a6efcfb91c017f6a53723b0cf3970a19951f",
+      "hfd_fair.py": "6eef2e2dd39c37d58199a1ccfe8c52f14b7b7a4949871c545f1f835080bd2c99",
+      "hfd_adamw_systems.py": "c3afbe325447d106aad986b363459a5ec4d65d7a7cf553e1e2dc22a00720ef88",
+      "hfd_half.py": "16452baa573b3cf4dcb881424a30f05e35bba7d1dd72c16eb6449356d7a89e39",
+      "hfd_half_core.py": "adfa70a24682b3a53d3ec3572dec2e197fa654d71a2108167d810adef2d3b65d",
+      "hfd_sample.py": "1eb224df6c55c0a84965e5c7fdcc9bc89c22f5530e3515f6b893fd05927c48df",
+      "hfd_sample_core.py": "65201433ea33c60965303e538951308157392641a1ff83384c13be48fd37626a",
+      "hfd_directions.py": "2de62420b684464dcc9a1caefd0c03a5cd4c4d6d4c28eb7eba8bea0606f9a2a8",
+      "hfd_directions_core.py": "7cc0ea64191513ce8f203f30917d86c42cfb03de9d34c72f62b6177896ed0509",
+      "hfd_lookahead.py": "f41411b81b08937d4f615ffdcce79eee665d68d3750576cdcac5981159d55af3",
+      "hfd_lookahead_core.py": "19fd22baa0c5af079b345d31b351d53f2b060faa7931b67d1b26bf8513e0fcfe",
+      "hfd_actuator.py": "3b613bb212436e9dda642ed07073c1d87793baafc6e42217523e32d368cebad5",
+      "hfd_actuator_core.py": "4ca6b3e3452d51968de97e2a6872187e0eaf70a2b6754446792ac3130290ad37",
+      "hfd_indexed.py": "6669d188ad73420d826437a607147c57c1a1530ab8059860856e547c72cf67bc",
+      "hfd_indexed_core.py": "231669f4a57c80dd4ea41294e855d2cea7e20df5e1abcb7053abf419a8bbb844",
+      "hfd_credit.py": "c2cbad5f637d12b1c17fa1845402051c4bf69e34c0f8fa588bf612763e248d33",
+      "hfd_credit_core.py": "ac37bbdc9046a185fdc5120ed18890ba54afa03fbf76b047224e32bc35d13977",
+      "hfd_tiles.py": "365512d9915bf88ea40ef72db1b47f8fe65b159c1e2b9d7f3d1a178770c9837d",
+      "hfd_tiles_core.py": "4f372265c5dd862f84e5b4a1ac43f28d1c98b6e0a01a6d2b3c925592cdc3747c",
+      "hfd_batched.py": "9c497e97a35959999cfbd4445628e4be49a80c4af3693a6879a9c9bc51620fa6",
+      "hfd_batched_core.py": "acac254e83aaef78fe0bbf97e5320e8a1eb61e04b548b878b144960d121716fe",
+      "hfd_prior_diagnostic.py": "108a28e4ade8af0fd28d7567c18489bb521097dd7ff33fe1144b2f833cd69520",
+      "hfd_prior_oracle.py": "55618b576c3feb0d1af8290fc9e91745af677152c3ab33b42b28f5a21be892ba"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "width": 512,
+    "depth": 32,
+    "batch": 128,
+    "rank": 16,
+    "tf32": false,
+    "policy": "FP32 primals, normalization, tangent bank, accumulation, priors and Adam state; FP16 residual GEMM operands only; FP32 head; TF32 off",
+    "adamw_fusion": true,
+    "graph_replay_available_to_both": true,
+    "backend": "batched_layer_prior_prediction_learning",
+    "experimental": true,
+    "measurement_examples": 16,
+    "training_examples": 128,
+    "sampling": "uniform without replacement, independent RNG, fresh each step",
+    "calibration": {
+      "seeds": [
+        1519,
+        1520
+      ],
+      "epochs": 20,
+      "maximum_degradation_vs_full_hfd_pp": 1.0
+    },
+    "estimator": "biased learned credit predictor; unbiased subsample mean of current minibatch prior measurement only",
+    "lookahead": 8,
+    "rng_policy": "canonical producer sequence; producer advances eight frames per refill; queued frames consumed once in order",
+    "actuator": "one Triton kernel per parameter tensor, FP32 state and correctly rounded div/sqrt, contraction disabled",
+    "sampled_cache": "direct indexed residual LN and GELU derivative reads; head normalization retains two small gathers",
+    "local_credit": "inplace FP32 scale, GELU derivative and residual product; unchanged prediction and reconstruction GEMMs",
+    "configs": [
+      [
+        32,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        32,
+        4,
+        3
+      ],
+      [
+        32,
+        128,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        128,
+        32,
+        4,
+        3
+      ],
+      [
+        64,
+        64,
+        64,
+        4,
+        3
+      ],
+      [
+        64,
+        128,
+        64,
+        4,
+        3
+      ],
+      [
+        32,
+        64,
+        32,
+        4,
+        2
+      ],
+      [
+        64,
+        128,
+        32,
+        8,
+        3
+      ]
+    ],
+    "success_criterion": "Diagnostic only: no algorithm selected by this run",
+    "tuning_sha256": "703c21b2dd11d4cbcbb058beeef9b77ce938d24e64c83d7a1df21987b377d3ec",
+    "batching": "FP32 bmm for prediction, prior projection and prior update; persistent contiguous prior bank",
+    "experiment": "calibration_prior_diagnosis",
+    "seeds": [
+      1519,
+      1520
+    ],
+    "epochs": 20,
+    "stages": [
+      0,
+      5,
+      20
+    ],
+    "layers": [
+      0,
+      7,
+      15,
+      23,
+      31
+    ],
+    "fit_examples": 1024,
+    "heldout_examples": 512,
+    "conditional_features": "constant plus 3 fixed tanh Rademacher projections of layer-normalized hidden state",
+    "relative_ridge": 0.001,
+    "shadow_lr": 0.001,
+    "official_test_used": false
+  },
+  "seed": 1519,
+  "epoch": 5,
+  "layers": [
+    {
+      "layer": 0,
+      "heldout_batches": [
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.055959705263376236,
+            "update_l2": 0.21171963214874268,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.4813302755355835,
+            "one_layer_actual_loss_change": -0.0539700984954834
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7017092704772949,
+              "relative_error": 0.7175376415252686,
+              "norm_ratio": 0.7868924140930176
+            },
+            "parameter_gradient": {
+              "cosine": 0.7098156213760376,
+              "relative_error": 0.7044585943222046,
+              "norm_ratio": 0.7198271751403809
+            },
+            "adam_update": {
+              "cosine": 0.776960015296936,
+              "relative_error": 0.6335107684135437,
+              "norm_ratio": 0.8476908206939697
+            },
+            "first_order_loss_change": -0.021404225379228592,
+            "update_l2": 0.17947278916835785,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5143872499465942,
+            "one_layer_actual_loss_change": -0.020913124084472656
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7801247239112854,
+              "relative_error": 0.6268115639686584,
+              "norm_ratio": 0.741560697555542
+            },
+            "parameter_gradient": {
+              "cosine": 0.8371396064758301,
+              "relative_error": 0.5669474005699158,
+              "norm_ratio": 0.6880356073379517
+            },
+            "adam_update": {
+              "cosine": 0.8956151008605957,
+              "relative_error": 0.4484686255455017,
+              "norm_ratio": 0.8386006355285645
+            },
+            "first_order_loss_change": -0.028136612847447395,
+            "update_l2": 0.17754821479320526,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5078842639923096,
+            "one_layer_actual_loss_change": -0.027416110038757324
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.7958694696426392,
+              "relative_error": 0.6056497693061829,
+              "norm_ratio": 0.8106920123100281
+            },
+            "parameter_gradient": {
+              "cosine": 0.8377918004989624,
+              "relative_error": 0.5517919659614563,
+              "norm_ratio": 0.7579820156097412
+            },
+            "adam_update": {
+              "cosine": 0.9013060927391052,
+              "relative_error": 0.435049444437027,
+              "norm_ratio": 0.861049473285675
+            },
+            "first_order_loss_change": -0.031457267701625824,
+            "update_l2": 0.18230107426643372,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5046871900558472,
+            "one_layer_actual_loss_change": -0.030613183975219727
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8049505949020386,
+              "relative_error": 0.5950948596000671,
+              "norm_ratio": 0.8505919575691223
+            },
+            "parameter_gradient": {
+              "cosine": 0.8578605651855469,
+              "relative_error": 0.5164702534675598,
+              "norm_ratio": 0.8062227964401245
+            },
+            "adam_update": {
+              "cosine": 0.9137897491455078,
+              "relative_error": 0.4073618948459625,
+              "norm_ratio": 0.8828778862953186
+            },
+            "first_order_loss_change": -0.034978073090314865,
+            "update_l2": 0.1869225800037384,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5013608932495117,
+            "one_layer_actual_loss_change": -0.033939480781555176
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.06287441402673721,
+            "update_l2": 0.21831488609313965,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6413054466247559,
+            "one_layer_actual_loss_change": -0.060927629470825195
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.674494743347168,
+              "relative_error": 0.7401460409164429,
+              "norm_ratio": 0.727023184299469
+            },
+            "parameter_gradient": {
+              "cosine": 0.7132726907730103,
+              "relative_error": 0.7010278105735779,
+              "norm_ratio": 0.7273387312889099
+            },
+            "adam_update": {
+              "cosine": 0.7907438278198242,
+              "relative_error": 0.6146736741065979,
+              "norm_ratio": 0.8464168906211853
+            },
+            "first_order_loss_change": -0.028033427894115448,
+            "update_l2": 0.1847854107618332,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6749138832092285,
+            "one_layer_actual_loss_change": -0.02731919288635254
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7712793350219727,
+              "relative_error": 0.6410391926765442,
+              "norm_ratio": 0.6951021552085876
+            },
+            "parameter_gradient": {
+              "cosine": 0.8235529065132141,
+              "relative_error": 0.581569492816925,
+              "norm_ratio": 0.6952466368675232
+            },
+            "adam_update": {
+              "cosine": 0.8901702165603638,
+              "relative_error": 0.45901310443878174,
+              "norm_ratio": 0.8345276713371277
+            },
+            "first_order_loss_change": -0.0339636355638504,
+            "update_l2": 0.18218980729579926,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6691288948059082,
+            "one_layer_actual_loss_change": -0.03310418128967285
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.7759993076324463,
+              "relative_error": 0.6307732462882996,
+              "norm_ratio": 0.7689504027366638
+            },
+            "parameter_gradient": {
+              "cosine": 0.819445013999939,
+              "relative_error": 0.5754479169845581,
+              "norm_ratio": 0.7681573033332825
+            },
+            "adam_update": {
+              "cosine": 0.8908900022506714,
+              "relative_error": 0.45544660091400146,
+              "norm_ratio": 0.8574743866920471
+            },
+            "first_order_loss_change": -0.03715892136096954,
+            "update_l2": 0.1871994286775589,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.666068434715271,
+            "one_layer_actual_loss_change": -0.03616464138031006
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.7899799346923828,
+              "relative_error": 0.6132203340530396,
+              "norm_ratio": 0.8003448843955994
+            },
+            "parameter_gradient": {
+              "cosine": 0.829950213432312,
+              "relative_error": 0.5583750605583191,
+              "norm_ratio": 0.8054552674293518
+            },
+            "adam_update": {
+              "cosine": 0.8989217877388,
+              "relative_error": 0.43855714797973633,
+              "norm_ratio": 0.8791046142578125
+            },
+            "first_order_loss_change": -0.04003572836518288,
+            "update_l2": 0.19192162156105042,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6632599830627441,
+            "one_layer_actual_loss_change": -0.038973093032836914
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.04623180627822876,
+            "update_l2": 0.20326529443264008,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.327512264251709,
+            "one_layer_actual_loss_change": -0.04485964775085449
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.6991176605224609,
+              "relative_error": 0.7151875495910645,
+              "norm_ratio": 0.7152083516120911
+            },
+            "parameter_gradient": {
+              "cosine": 0.7035406231880188,
+              "relative_error": 0.7108181715011597,
+              "norm_ratio": 0.7187663316726685
+            },
+            "adam_update": {
+              "cosine": 0.8181582093238831,
+              "relative_error": 0.5780187845230103,
+              "norm_ratio": 0.8772223591804504
+            },
+            "first_order_loss_change": -0.019305752590298653,
+            "update_l2": 0.1783088594675064,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3535043001174927,
+            "one_layer_actual_loss_change": -0.0188676118850708
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7761483788490295,
+              "relative_error": 0.6361850500106812,
+              "norm_ratio": 0.6916632056236267
+            },
+            "parameter_gradient": {
+              "cosine": 0.8161282539367676,
+              "relative_error": 0.5916457176208496,
+              "norm_ratio": 0.6892033815383911
+            },
+            "adam_update": {
+              "cosine": 0.9072124361991882,
+              "relative_error": 0.42274314165115356,
+              "norm_ratio": 0.8654248714447021
+            },
+            "first_order_loss_change": -0.02410716935992241,
+            "update_l2": 0.1759108453989029,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3488184213638306,
+            "one_layer_actual_loss_change": -0.02355349063873291
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.7986208200454712,
+              "relative_error": 0.6032085418701172,
+              "norm_ratio": 0.7579283714294434
+            },
+            "parameter_gradient": {
+              "cosine": 0.8142428994178772,
+              "relative_error": 0.5832763314247131,
+              "norm_ratio": 0.7576506733894348
+            },
+            "adam_update": {
+              "cosine": 0.9040200710296631,
+              "relative_error": 0.42797964811325073,
+              "norm_ratio": 0.8835526704788208
+            },
+            "first_order_loss_change": -0.026190632954239845,
+            "update_l2": 0.17959558963775635,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3467906713485718,
+            "one_layer_actual_loss_change": -0.0255812406539917
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8081080913543701,
+              "relative_error": 0.5898623466491699,
+              "norm_ratio": 0.7768614292144775
+            },
+            "parameter_gradient": {
+              "cosine": 0.8302229046821594,
+              "relative_error": 0.559923529624939,
+              "norm_ratio": 0.7774558067321777
+            },
+            "adam_update": {
+              "cosine": 0.9103314876556396,
+              "relative_error": 0.4142530858516693,
+              "norm_ratio": 0.8927536010742188
+            },
+            "first_order_loss_change": -0.027654150500893593,
+            "update_l2": 0.18146581947803497,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3453296422958374,
+            "one_layer_actual_loss_change": -0.027042269706726074
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.04670669510960579,
+            "update_l2": 0.20177482068538666,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.411666989326477,
+            "one_layer_actual_loss_change": -0.04522097110748291
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.6899995803833008,
+              "relative_error": 0.7293055057525635,
+              "norm_ratio": 0.7793640494346619
+            },
+            "parameter_gradient": {
+              "cosine": 0.7413449287414551,
+              "relative_error": 0.6711584329605103,
+              "norm_ratio": 0.7481358647346497
+            },
+            "adam_update": {
+              "cosine": 0.8185508251190186,
+              "relative_error": 0.5767794251441956,
+              "norm_ratio": 0.8705130815505981
+            },
+            "first_order_loss_change": -0.02076553925871849,
+            "update_l2": 0.17564761638641357,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4366514682769775,
+            "one_layer_actual_loss_change": -0.020236492156982422
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7569604516029358,
+              "relative_error": 0.6534926295280457,
+              "norm_ratio": 0.7505057454109192
+            },
+            "parameter_gradient": {
+              "cosine": 0.8238121271133423,
+              "relative_error": 0.5772794485092163,
+              "norm_ratio": 0.7146419882774353
+            },
+            "adam_update": {
+              "cosine": 0.9004632234573364,
+              "relative_error": 0.43653684854507446,
+              "norm_ratio": 0.8630684018135071
+            },
+            "first_order_loss_change": -0.024490438401699066,
+            "update_l2": 0.17414547502994537,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4329969882965088,
+            "one_layer_actual_loss_change": -0.023890972137451172
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.7743215560913086,
+              "relative_error": 0.6347923874855042,
+              "norm_ratio": 0.8246718645095825
+            },
+            "parameter_gradient": {
+              "cosine": 0.8296905755996704,
+              "relative_error": 0.5600264668464661,
+              "norm_ratio": 0.7847881317138672
+            },
+            "adam_update": {
+              "cosine": 0.9069833159446716,
+              "relative_error": 0.42195791006088257,
+              "norm_ratio": 0.8811523914337158
+            },
+            "first_order_loss_change": -0.02740025334060192,
+            "update_l2": 0.17779436707496643,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4302247762680054,
+            "one_layer_actual_loss_change": -0.02666318416595459
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.7888227105140686,
+              "relative_error": 0.6195069551467896,
+              "norm_ratio": 0.8664765357971191
+            },
+            "parameter_gradient": {
+              "cosine": 0.8471454381942749,
+              "relative_error": 0.5314344763755798,
+              "norm_ratio": 0.8383108377456665
+            },
+            "adam_update": {
+              "cosine": 0.9153216481208801,
+              "relative_error": 0.4028588533401489,
+              "norm_ratio": 0.904878556728363
+            },
+            "first_order_loss_change": -0.030500315129756927,
+            "update_l2": 0.18258170783519745,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4272511005401611,
+            "one_layer_actual_loss_change": -0.029636859893798828
+          }
+        }
+      ]
+    },
+    {
+      "layer": 7,
+      "heldout_batches": [
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0034312766510993242,
+            "update_l2": 0.07907460629940033,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5318766832351685,
+            "one_layer_actual_loss_change": -0.0034236907958984375
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7333306074142456,
+              "relative_error": 0.6893556714057922,
+              "norm_ratio": 0.847283124923706
+            },
+            "parameter_gradient": {
+              "cosine": 0.6757268905639648,
+              "relative_error": 0.7550585865974426,
+              "norm_ratio": 0.8391904234886169
+            },
+            "adam_update": {
+              "cosine": 0.7663941383361816,
+              "relative_error": 0.6532889008522034,
+              "norm_ratio": 0.8853328227996826
+            },
+            "first_order_loss_change": -0.001690491335466504,
+            "update_l2": 0.07000734657049179,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5336114168167114,
+            "one_layer_actual_loss_change": -0.0016889572143554688
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8072029948234558,
+              "relative_error": 0.5913448333740234,
+              "norm_ratio": 0.7716301679611206
+            },
+            "parameter_gradient": {
+              "cosine": 0.8254685401916504,
+              "relative_error": 0.5679589509963989,
+              "norm_ratio": 0.7624158263206482
+            },
+            "adam_update": {
+              "cosine": 0.880500078201294,
+              "relative_error": 0.4750842750072479,
+              "norm_ratio": 0.8491087555885315
+            },
+            "first_order_loss_change": -0.001995335565879941,
+            "update_l2": 0.06714294105768204,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5333077907562256,
+            "one_layer_actual_loss_change": -0.0019925832748413086
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.823088526725769,
+              "relative_error": 0.5679359436035156,
+              "norm_ratio": 0.828183650970459
+            },
+            "parameter_gradient": {
+              "cosine": 0.8321049213409424,
+              "relative_error": 0.554701030254364,
+              "norm_ratio": 0.8225302696228027
+            },
+            "adam_update": {
+              "cosine": 0.8845154047012329,
+              "relative_error": 0.4666023850440979,
+              "norm_ratio": 0.8752756714820862
+            },
+            "first_order_loss_change": -0.002185261808335781,
+            "update_l2": 0.06921207904815674,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5331186056137085,
+            "one_layer_actual_loss_change": -0.0021817684173583984
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8441764116287231,
+              "relative_error": 0.5363914370536804,
+              "norm_ratio": 0.86287522315979
+            },
+            "parameter_gradient": {
+              "cosine": 0.8733146786689758,
+              "relative_error": 0.48719215393066406,
+              "norm_ratio": 0.8674203157424927
+            },
+            "adam_update": {
+              "cosine": 0.9139045476913452,
+              "relative_error": 0.4059295654296875,
+              "norm_ratio": 0.9131919145584106
+            },
+            "first_order_loss_change": -0.0024953349493443966,
+            "update_l2": 0.07221028953790665,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5328094959259033,
+            "one_layer_actual_loss_change": -0.0024908781051635742
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0045217727310955524,
+            "update_l2": 0.08567941188812256,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6977249383926392,
+            "one_layer_actual_loss_change": -0.0045081377029418945
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7105624675750732,
+              "relative_error": 0.7109940648078918,
+              "norm_ratio": 0.8125995993614197
+            },
+            "parameter_gradient": {
+              "cosine": 0.6915721893310547,
+              "relative_error": 0.734796404838562,
+              "norm_ratio": 0.8264715671539307
+            },
+            "adam_update": {
+              "cosine": 0.7635963559150696,
+              "relative_error": 0.6551273465156555,
+              "norm_ratio": 0.8743716478347778
+            },
+            "first_order_loss_change": -0.0023648554924875498,
+            "update_l2": 0.07491564750671387,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6998733282089233,
+            "one_layer_actual_loss_change": -0.002359747886657715
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7991750836372375,
+              "relative_error": 0.6032935976982117,
+              "norm_ratio": 0.7477554082870483
+            },
+            "parameter_gradient": {
+              "cosine": 0.8301960229873657,
+              "relative_error": 0.5614160895347595,
+              "norm_ratio": 0.7637622952461243
+            },
+            "adam_update": {
+              "cosine": 0.8764063119888306,
+              "relative_error": 0.4829748570919037,
+              "norm_ratio": 0.8396264314651489
+            },
+            "first_order_loss_change": -0.002748143160715699,
+            "update_l2": 0.07193870097398758,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6994909048080444,
+            "one_layer_actual_loss_change": -0.002742171287536621
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8053444623947144,
+              "relative_error": 0.5928492546081543,
+              "norm_ratio": 0.8124139904975891
+            },
+            "parameter_gradient": {
+              "cosine": 0.8292760252952576,
+              "relative_error": 0.5589953064918518,
+              "norm_ratio": 0.8160637021064758
+            },
+            "adam_update": {
+              "cosine": 0.8768998384475708,
+              "relative_error": 0.4808606803417206,
+              "norm_ratio": 0.8634722232818604
+            },
+            "first_order_loss_change": -0.0029292437247931957,
+            "update_l2": 0.07398179173469543,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6993106603622437,
+            "one_layer_actual_loss_change": -0.0029224157333374023
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8296281099319458,
+              "relative_error": 0.5586755275726318,
+              "norm_ratio": 0.8496516346931458
+            },
+            "parameter_gradient": {
+              "cosine": 0.8615652918815613,
+              "relative_error": 0.5077471137046814,
+              "norm_ratio": 0.8716545104980469
+            },
+            "adam_update": {
+              "cosine": 0.9012928009033203,
+              "relative_error": 0.4332585036754608,
+              "norm_ratio": 0.9077420830726624
+            },
+            "first_order_loss_change": -0.003314906032755971,
+            "update_l2": 0.07777480781078339,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6989266872406006,
+            "one_layer_actual_loss_change": -0.0033063888549804688
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0029584388248622417,
+            "update_l2": 0.07641923427581787,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3694216012954712,
+            "one_layer_actual_loss_change": -0.002950310707092285
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7343616485595703,
+              "relative_error": 0.6819740533828735,
+              "norm_ratio": 0.800510585308075
+            },
+            "parameter_gradient": {
+              "cosine": 0.6728893518447876,
+              "relative_error": 0.748627781867981,
+              "norm_ratio": 0.7878837585449219
+            },
+            "adam_update": {
+              "cosine": 0.7869654893875122,
+              "relative_error": 0.6241637468338013,
+              "norm_ratio": 0.8812787532806396
+            },
+            "first_order_loss_change": -0.0013887709937989712,
+            "update_l2": 0.06734664738178253,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.370985507965088,
+            "one_layer_actual_loss_change": -0.001386404037475586
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8086313009262085,
+              "relative_error": 0.5920330286026001,
+              "norm_ratio": 0.7423927187919617
+            },
+            "parameter_gradient": {
+              "cosine": 0.8130252361297607,
+              "relative_error": 0.5883921980857849,
+              "norm_ratio": 0.7280815839767456
+            },
+            "adam_update": {
+              "cosine": 0.88163161277771,
+              "relative_error": 0.4727104902267456,
+              "norm_ratio": 0.8546236753463745
+            },
+            "first_order_loss_change": -0.0016468800604343414,
+            "update_l2": 0.06530968844890594,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.370727777481079,
+            "one_layer_actual_loss_change": -0.001644134521484375
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8275337815284729,
+              "relative_error": 0.5621626377105713,
+              "norm_ratio": 0.7985681295394897
+            },
+            "parameter_gradient": {
+              "cosine": 0.8204870223999023,
+              "relative_error": 0.5727317333221436,
+              "norm_ratio": 0.7855494618415833
+            },
+            "adam_update": {
+              "cosine": 0.8840336203575134,
+              "relative_error": 0.46747317910194397,
+              "norm_ratio": 0.8772103190422058
+            },
+            "first_order_loss_change": -0.001792373601347208,
+            "update_l2": 0.0670357421040535,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3705828189849854,
+            "one_layer_actual_loss_change": -0.001789093017578125
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.850012481212616,
+              "relative_error": 0.5270245671272278,
+              "norm_ratio": 0.8333935737609863
+            },
+            "parameter_gradient": {
+              "cosine": 0.8510348796844482,
+              "relative_error": 0.5256597995758057,
+              "norm_ratio": 0.8269817233085632
+            },
+            "adam_update": {
+              "cosine": 0.9072738885879517,
+              "relative_error": 0.42056015133857727,
+              "norm_ratio": 0.9031921625137329
+            },
+            "first_order_loss_change": -0.0020049463491886854,
+            "update_l2": 0.06902125477790833,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3703703880310059,
+            "one_layer_actual_loss_change": -0.002001523971557617
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0029245507903397083,
+            "update_l2": 0.07635016739368439,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4539716243743896,
+            "one_layer_actual_loss_change": -0.0029163360595703125
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7257312536239624,
+              "relative_error": 0.6979610919952393,
+              "norm_ratio": 0.8433555960655212
+            },
+            "parameter_gradient": {
+              "cosine": 0.668535590171814,
+              "relative_error": 0.7665125131607056,
+              "norm_ratio": 0.8542269468307495
+            },
+            "adam_update": {
+              "cosine": 0.7849578261375427,
+              "relative_error": 0.6309381127357483,
+              "norm_ratio": 0.9042968153953552
+            },
+            "first_order_loss_change": -0.001474822056479752,
+            "update_l2": 0.06904321163892746,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4554165601730347,
+            "one_layer_actual_loss_change": -0.001471400260925293
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.7923046350479126,
+              "relative_error": 0.6102860569953918,
+              "norm_ratio": 0.7783157229423523
+            },
+            "parameter_gradient": {
+              "cosine": 0.7945362329483032,
+              "relative_error": 0.6076279878616333,
+              "norm_ratio": 0.7721838355064392
+            },
+            "adam_update": {
+              "cosine": 0.8756659030914307,
+              "relative_error": 0.4829629063606262,
+              "norm_ratio": 0.8690417408943176
+            },
+            "first_order_loss_change": -0.0016774155665189028,
+            "update_l2": 0.06635148078203201,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.455214023590088,
+            "one_layer_actual_loss_change": -0.0016739368438720703
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.807454526424408,
+              "relative_error": 0.590740442276001,
+              "norm_ratio": 0.8383892774581909
+            },
+            "parameter_gradient": {
+              "cosine": 0.8061810731887817,
+              "relative_error": 0.592465341091156,
+              "norm_ratio": 0.8368911147117615
+            },
+            "adam_update": {
+              "cosine": 0.8803414106369019,
+              "relative_error": 0.47457796335220337,
+              "norm_ratio": 0.895346462726593
+            },
+            "first_order_loss_change": -0.0018518127035349607,
+            "update_l2": 0.0683598518371582,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4550403356552124,
+            "one_layer_actual_loss_change": -0.0018476247787475586
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8246452808380127,
+              "relative_error": 0.5672512054443359,
+              "norm_ratio": 0.867233157157898
+            },
+            "parameter_gradient": {
+              "cosine": 0.8388464450836182,
+              "relative_error": 0.545608639717102,
+              "norm_ratio": 0.8756181597709656
+            },
+            "adam_update": {
+              "cosine": 0.8994495868682861,
+              "relative_error": 0.43757638335227966,
+              "norm_ratio": 0.9214197993278503
+            },
+            "first_order_loss_change": -0.002051135990768671,
+            "update_l2": 0.07035055756568909,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4548417329788208,
+            "one_layer_actual_loss_change": -0.00204622745513916
+          }
+        }
+      ]
+    },
+    {
+      "layer": 15,
+      "heldout_batches": [
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.002596844220533967,
+            "update_l2": 0.07243800908327103,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5327069759368896,
+            "one_layer_actual_loss_change": -0.002593398094177246
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7899696826934814,
+              "relative_error": 0.6264970302581787,
+              "norm_ratio": 0.9186192154884338
+            },
+            "parameter_gradient": {
+              "cosine": 0.7565547823905945,
+              "relative_error": 0.6770325303077698,
+              "norm_ratio": 0.9319067597389221
+            },
+            "adam_update": {
+              "cosine": 0.8258794546127319,
+              "relative_error": 0.5787591338157654,
+              "norm_ratio": 0.9564133286476135
+            },
+            "first_order_loss_change": -0.001662431750446558,
+            "update_l2": 0.06928067654371262,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5336389541625977,
+            "one_layer_actual_loss_change": -0.0016614198684692383
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8482133150100708,
+              "relative_error": 0.5302135348320007,
+              "norm_ratio": 0.8238757252693176
+            },
+            "parameter_gradient": {
+              "cosine": 0.8590492010116577,
+              "relative_error": 0.5127150416374207,
+              "norm_ratio": 0.8300296664237976
+            },
+            "adam_update": {
+              "cosine": 0.9048243165016174,
+              "relative_error": 0.4257853329181671,
+              "norm_ratio": 0.9052924513816833
+            },
+            "first_order_loss_change": -0.0017309365794062614,
+            "update_l2": 0.06557758152484894,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5335708856582642,
+            "one_layer_actual_loss_change": -0.0017294883728027344
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8630052208900452,
+              "relative_error": 0.5051965117454529,
+              "norm_ratio": 0.8617583513259888
+            },
+            "parameter_gradient": {
+              "cosine": 0.8686472177505493,
+              "relative_error": 0.4954887330532074,
+              "norm_ratio": 0.8761932849884033
+            },
+            "adam_update": {
+              "cosine": 0.9125180244445801,
+              "relative_error": 0.4091751277446747,
+              "norm_ratio": 0.9231710433959961
+            },
+            "first_order_loss_change": -0.0018596600275486708,
+            "update_l2": 0.06687267124652863,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.533442497253418,
+            "one_layer_actual_loss_change": -0.0018578767776489258
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8657793998718262,
+              "relative_error": 0.501001238822937,
+              "norm_ratio": 0.8897815346717834
+            },
+            "parameter_gradient": {
+              "cosine": 0.8819378614425659,
+              "relative_error": 0.47166043519973755,
+              "norm_ratio": 0.8986120223999023
+            },
+            "adam_update": {
+              "cosine": 0.9231231212615967,
+              "relative_error": 0.38477039337158203,
+              "norm_ratio": 0.9374237656593323
+            },
+            "first_order_loss_change": -0.001960368826985359,
+            "update_l2": 0.06790511310100555,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5333417654037476,
+            "one_layer_actual_loss_change": -0.001958608627319336
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0032107895240187645,
+            "update_l2": 0.07718988507986069,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.699026107788086,
+            "one_layer_actual_loss_change": -0.003206968307495117
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7791510820388794,
+              "relative_error": 0.6388895511627197,
+              "norm_ratio": 0.9026674628257751
+            },
+            "parameter_gradient": {
+              "cosine": 0.7547637224197388,
+              "relative_error": 0.6806271076202393,
+              "norm_ratio": 0.9362066388130188
+            },
+            "adam_update": {
+              "cosine": 0.8150662183761597,
+              "relative_error": 0.5956611037254333,
+              "norm_ratio": 0.9534325003623962
+            },
+            "first_order_loss_change": -0.0020835422910749912,
+            "update_l2": 0.07359534502029419,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.700150728225708,
+            "one_layer_actual_loss_change": -0.002082347869873047
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8423177003860474,
+              "relative_error": 0.5396490693092346,
+              "norm_ratio": 0.8154810667037964
+            },
+            "parameter_gradient": {
+              "cosine": 0.8553427457809448,
+              "relative_error": 0.518120527267456,
+              "norm_ratio": 0.8475824594497681
+            },
+            "adam_update": {
+              "cosine": 0.8992080092430115,
+              "relative_error": 0.4375251233577728,
+              "norm_ratio": 0.9010578989982605
+            },
+            "first_order_loss_change": -0.0022037955932319164,
+            "update_l2": 0.06955255568027496,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.70003080368042,
+            "one_layer_actual_loss_change": -0.002202272415161133
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8498700261116028,
+              "relative_error": 0.5272089242935181,
+              "norm_ratio": 0.8649805784225464
+            },
+            "parameter_gradient": {
+              "cosine": 0.8603472709655762,
+              "relative_error": 0.5103825330734253,
+              "norm_ratio": 0.8865719437599182
+            },
+            "adam_update": {
+              "cosine": 0.904236912727356,
+              "relative_error": 0.42730218172073364,
+              "norm_ratio": 0.9194515943527222
+            },
+            "first_order_loss_change": -0.002331709023565054,
+            "update_l2": 0.07097236067056656,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.699902892112732,
+            "one_layer_actual_loss_change": -0.002330183982849121
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8606826066970825,
+              "relative_error": 0.5096415877342224,
+              "norm_ratio": 0.8832464218139648
+            },
+            "parameter_gradient": {
+              "cosine": 0.8841460943222046,
+              "relative_error": 0.4676115810871124,
+              "norm_ratio": 0.9035089015960693
+            },
+            "adam_update": {
+              "cosine": 0.9230520725250244,
+              "relative_error": 0.384856641292572,
+              "norm_ratio": 0.93487548828125
+            },
+            "first_order_loss_change": -0.0024752856697887182,
+            "update_l2": 0.0721629336476326,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6997597217559814,
+            "one_layer_actual_loss_change": -0.0024733543395996094
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0022957127075642347,
+            "update_l2": 0.07169879972934723,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3700802326202393,
+            "one_layer_actual_loss_change": -0.0022916793823242188
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7982142567634583,
+              "relative_error": 0.6093533635139465,
+              "norm_ratio": 0.8901791572570801
+            },
+            "parameter_gradient": {
+              "cosine": 0.7478700280189514,
+              "relative_error": 0.6838875412940979,
+              "norm_ratio": 0.9122223258018494
+            },
+            "adam_update": {
+              "cosine": 0.8476608991622925,
+              "relative_error": 0.5411701202392578,
+              "norm_ratio": 0.9544039964675903
+            },
+            "first_order_loss_change": -0.0014702086336910725,
+            "update_l2": 0.0684296190738678,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3709031343460083,
+            "one_layer_actual_loss_change": -0.0014687776565551758
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8554706573486328,
+              "relative_error": 0.5200097560882568,
+              "norm_ratio": 0.808139979839325
+            },
+            "parameter_gradient": {
+              "cosine": 0.8482394218444824,
+              "relative_error": 0.530047595500946,
+              "norm_ratio": 0.826774537563324
+            },
+            "adam_update": {
+              "cosine": 0.9188088178634644,
+              "relative_error": 0.39471691846847534,
+              "norm_ratio": 0.9155129790306091
+            },
+            "first_order_loss_change": -0.0015675851609557867,
+            "update_l2": 0.06564117968082428,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.370806097984314,
+            "one_layer_actual_loss_change": -0.0015658140182495117
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8699713945388794,
+              "relative_error": 0.4935266077518463,
+              "norm_ratio": 0.8495085835456848
+            },
+            "parameter_gradient": {
+              "cosine": 0.855047345161438,
+              "relative_error": 0.5186598300933838,
+              "norm_ratio": 0.8657278418540955
+            },
+            "adam_update": {
+              "cosine": 0.9207022786140442,
+              "relative_error": 0.39043575525283813,
+              "norm_ratio": 0.9322223663330078
+            },
+            "first_order_loss_change": -0.0016558784991502762,
+            "update_l2": 0.06683922559022903,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3707178831100464,
+            "one_layer_actual_loss_change": -0.0016540288925170898
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8827433586120605,
+              "relative_error": 0.469856321811676,
+              "norm_ratio": 0.8817664384841919
+            },
+            "parameter_gradient": {
+              "cosine": 0.8739068508148193,
+              "relative_error": 0.48617100715637207,
+              "norm_ratio": 0.882597804069519
+            },
+            "adam_update": {
+              "cosine": 0.9330896139144897,
+              "relative_error": 0.3597857654094696,
+              "norm_ratio": 0.9431857466697693
+            },
+            "first_order_loss_change": -0.0017433626344427466,
+            "update_l2": 0.06762528419494629,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3706302642822266,
+            "one_layer_actual_loss_change": -0.001741647720336914
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0023350988049060106,
+            "update_l2": 0.07164794206619263,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4545568227767944,
+            "one_layer_actual_loss_change": -0.0023311376571655273
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.7836785912513733,
+              "relative_error": 0.6348012089729309,
+              "norm_ratio": 0.9145400524139404
+            },
+            "parameter_gradient": {
+              "cosine": 0.752446711063385,
+              "relative_error": 0.6831759810447693,
+              "norm_ratio": 0.9338453412055969
+            },
+            "adam_update": {
+              "cosine": 0.8365811109542847,
+              "relative_error": 0.5620221495628357,
+              "norm_ratio": 0.9620280861854553
+            },
+            "first_order_loss_change": -0.0015034399693831801,
+            "update_l2": 0.0689273327589035,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4553864002227783,
+            "one_layer_actual_loss_change": -0.0015015602111816406
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.8364442586898804,
+              "relative_error": 0.5481153726577759,
+              "norm_ratio": 0.8281126022338867
+            },
+            "parameter_gradient": {
+              "cosine": 0.8434686660766602,
+              "relative_error": 0.5371782779693604,
+              "norm_ratio": 0.8435963988304138
+            },
+            "adam_update": {
+              "cosine": 0.905987024307251,
+              "relative_error": 0.42338916659355164,
+              "norm_ratio": 0.9144144654273987
+            },
+            "first_order_loss_change": -0.001563337049447,
+            "update_l2": 0.0655159130692482,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4553266763687134,
+            "one_layer_actual_loss_change": -0.001561284065246582
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.8497940301895142,
+              "relative_error": 0.5275440216064453,
+              "norm_ratio": 0.8710663914680481
+            },
+            "parameter_gradient": {
+              "cosine": 0.8509756326675415,
+              "relative_error": 0.5268871784210205,
+              "norm_ratio": 0.8930440545082092
+            },
+            "adam_update": {
+              "cosine": 0.9094737768173218,
+              "relative_error": 0.4165445566177368,
+              "norm_ratio": 0.9350070357322693
+            },
+            "first_order_loss_change": -0.0016786899650469422,
+            "update_l2": 0.06699132919311523,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4552116394042969,
+            "one_layer_actual_loss_change": -0.001676321029663086
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.8569101095199585,
+              "relative_error": 0.5170868635177612,
+              "norm_ratio": 0.8978220820426941
+            },
+            "parameter_gradient": {
+              "cosine": 0.8657252192497253,
+              "relative_error": 0.5022413730621338,
+              "norm_ratio": 0.9072760939598083
+            },
+            "adam_update": {
+              "cosine": 0.9203477501869202,
+              "relative_error": 0.39170220494270325,
+              "norm_ratio": 0.9420417547225952
+            },
+            "first_order_loss_change": -0.0017499704845249653,
+            "update_l2": 0.06749535351991653,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.455140471458435,
+            "one_layer_actual_loss_change": -0.0017474889755249023
+          }
+        }
+      ]
+    },
+    {
+      "layer": 23,
+      "heldout_batches": [
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0022849184460937977,
+            "update_l2": 0.07164420187473297,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5330199003219604,
+            "one_layer_actual_loss_change": -0.0022804737091064453
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.8809959888458252,
+              "relative_error": 0.4908101558685303,
+              "norm_ratio": 1.0115660429000854
+            },
+            "parameter_gradient": {
+              "cosine": 0.8699374794960022,
+              "relative_error": 0.5244100689888,
+              "norm_ratio": 1.0482547283172607
+            },
+            "adam_update": {
+              "cosine": 0.925523042678833,
+              "relative_error": 0.3927150070667267,
+              "norm_ratio": 1.0295310020446777
+            },
+            "first_order_loss_change": -0.0020347414538264275,
+            "update_l2": 0.07375992834568024,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5332692861557007,
+            "one_layer_actual_loss_change": -0.002031087875366211
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9130632877349854,
+              "relative_error": 0.40806126594543457,
+              "norm_ratio": 0.9271513223648071
+            },
+            "parameter_gradient": {
+              "cosine": 0.9157929420471191,
+              "relative_error": 0.4039478898048401,
+              "norm_ratio": 0.9588108062744141
+            },
+            "adam_update": {
+              "cosine": 0.9567341804504395,
+              "relative_error": 0.2923688292503357,
+              "norm_ratio": 0.9853652119636536
+            },
+            "first_order_loss_change": -0.0019572016317397356,
+            "update_l2": 0.07059570401906967,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5333465337753296,
+            "one_layer_actual_loss_change": -0.0019538402557373047
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9245501756668091,
+              "relative_error": 0.38106220960617065,
+              "norm_ratio": 0.923350989818573
+            },
+            "parameter_gradient": {
+              "cosine": 0.928981363773346,
+              "relative_error": 0.3711933195590973,
+              "norm_ratio": 0.9571030735969543
+            },
+            "adam_update": {
+              "cosine": 0.9622441530227661,
+              "relative_error": 0.2728714644908905,
+              "norm_ratio": 0.9815456867218018
+            },
+            "first_order_loss_change": -0.0019814707338809967,
+            "update_l2": 0.07032205909490585,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5333225727081299,
+            "one_layer_actual_loss_change": -0.0019778013229370117
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9240975379943848,
+              "relative_error": 0.3825359344482422,
+              "norm_ratio": 0.9411340951919556
+            },
+            "parameter_gradient": {
+              "cosine": 0.9305981397628784,
+              "relative_error": 0.36820557713508606,
+              "norm_ratio": 0.9704501032829285
+            },
+            "adam_update": {
+              "cosine": 0.9630894064903259,
+              "relative_error": 0.2703211307525635,
+              "norm_ratio": 0.987881064414978
+            },
+            "first_order_loss_change": -0.002019150648266077,
+            "update_l2": 0.07077594846487045,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5332846641540527,
+            "one_layer_actual_loss_change": -0.00201570987701416
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.002726373029872775,
+            "update_l2": 0.07469240576028824,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6995110511779785,
+            "one_layer_actual_loss_change": -0.002722024917602539
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.8820115327835083,
+              "relative_error": 0.48539111018180847,
+              "norm_ratio": 0.9984112977981567
+            },
+            "parameter_gradient": {
+              "cosine": 0.8739930987358093,
+              "relative_error": 0.5103752613067627,
+              "norm_ratio": 1.030027985572815
+            },
+            "adam_update": {
+              "cosine": 0.9203336834907532,
+              "relative_error": 0.4029741883277893,
+              "norm_ratio": 1.0172995328903198
+            },
+            "first_order_loss_change": -0.0023956093937158585,
+            "update_l2": 0.07598455250263214,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6998416185379028,
+            "one_layer_actual_loss_change": -0.0023914575576782227
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.914819598197937,
+              "relative_error": 0.40390026569366455,
+              "norm_ratio": 0.9203183054924011
+            },
+            "parameter_gradient": {
+              "cosine": 0.9170963764190674,
+              "relative_error": 0.40026602149009705,
+              "norm_ratio": 0.9528532028198242
+            },
+            "adam_update": {
+              "cosine": 0.9515095949172974,
+              "relative_error": 0.3086668848991394,
+              "norm_ratio": 0.9769231081008911
+            },
+            "first_order_loss_change": -0.0023296349681913853,
+            "update_l2": 0.0729687362909317,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.699906826019287,
+            "one_layer_actual_loss_change": -0.0023262500762939453
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9210073947906494,
+              "relative_error": 0.389744371175766,
+              "norm_ratio": 0.9334625005722046
+            },
+            "parameter_gradient": {
+              "cosine": 0.9240067005157471,
+              "relative_error": 0.3840111792087555,
+              "norm_ratio": 0.9594043493270874
+            },
+            "adam_update": {
+              "cosine": 0.9552817344665527,
+              "relative_error": 0.29657992720603943,
+              "norm_ratio": 0.9781498312950134
+            },
+            "first_order_loss_change": -0.0023646564222872257,
+            "update_l2": 0.07306036353111267,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6998720169067383,
+            "one_layer_actual_loss_change": -0.0023610591888427734
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9259975552558899,
+              "relative_error": 0.37788471579551697,
+              "norm_ratio": 0.942375659942627
+            },
+            "parameter_gradient": {
+              "cosine": 0.9299081563949585,
+              "relative_error": 0.3693358302116394,
+              "norm_ratio": 0.9636435508728027
+            },
+            "adam_update": {
+              "cosine": 0.9593633413314819,
+              "relative_error": 0.2830953299999237,
+              "norm_ratio": 0.9821910858154297
+            },
+            "first_order_loss_change": -0.0023985160514712334,
+            "update_l2": 0.07336221635341644,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6998381614685059,
+            "one_layer_actual_loss_change": -0.0023949146270751953
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.001942191505804658,
+            "update_l2": 0.07050657272338867,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3704324960708618,
+            "one_layer_actual_loss_change": -0.0019394159317016602
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.8888666033744812,
+              "relative_error": 0.4685552716255188,
+              "norm_ratio": 0.9869876503944397
+            },
+            "parameter_gradient": {
+              "cosine": 0.8675268292427063,
+              "relative_error": 0.5205731391906738,
+              "norm_ratio": 1.0211472511291504
+            },
+            "adam_update": {
+              "cosine": 0.9298195242881775,
+              "relative_error": 0.37568435072898865,
+              "norm_ratio": 1.0053390264511108
+            },
+            "first_order_loss_change": -0.001652639708481729,
+            "update_l2": 0.07088301330804825,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3707215785980225,
+            "one_layer_actual_loss_change": -0.0016503334045410156
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9201558232307434,
+              "relative_error": 0.39161908626556396,
+              "norm_ratio": 0.9129257798194885
+            },
+            "parameter_gradient": {
+              "cosine": 0.9125844240188599,
+              "relative_error": 0.4102063775062561,
+              "norm_ratio": 0.9454415440559387
+            },
+            "adam_update": {
+              "cosine": 0.958126962184906,
+              "relative_error": 0.28684717416763306,
+              "norm_ratio": 0.9751157164573669
+            },
+            "first_order_loss_change": -0.0016241620760411024,
+            "update_l2": 0.06875206530094147,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3707499504089355,
+            "one_layer_actual_loss_change": -0.0016219615936279297
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9297875165939331,
+              "relative_error": 0.36828961968421936,
+              "norm_ratio": 0.9178634881973267
+            },
+            "parameter_gradient": {
+              "cosine": 0.9217008352279663,
+              "relative_error": 0.3887336552143097,
+              "norm_ratio": 0.9471266269683838
+            },
+            "adam_update": {
+              "cosine": 0.9617241621017456,
+              "relative_error": 0.2743406593799591,
+              "norm_ratio": 0.9749955534934998
+            },
+            "first_order_loss_change": -0.0016457864549010992,
+            "update_l2": 0.06874359399080276,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3707283735275269,
+            "one_layer_actual_loss_change": -0.001643538475036621
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9289665818214417,
+              "relative_error": 0.3701752722263336,
+              "norm_ratio": 0.9319028854370117
+            },
+            "parameter_gradient": {
+              "cosine": 0.9247862100601196,
+              "relative_error": 0.38202810287475586,
+              "norm_ratio": 0.9590656757354736
+            },
+            "adam_update": {
+              "cosine": 0.9632622003555298,
+              "relative_error": 0.2689923644065857,
+              "norm_ratio": 0.9784619212150574
+            },
+            "first_order_loss_change": -0.0016717526596039534,
+            "update_l2": 0.06898799538612366,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3707025051116943,
+            "one_layer_actual_loss_change": -0.0016694068908691406
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.001927055767737329,
+            "update_l2": 0.07001851499080658,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4549651145935059,
+            "one_layer_actual_loss_change": -0.0019228458404541016
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.873138427734375,
+              "relative_error": 0.505083441734314,
+              "norm_ratio": 1.0053508281707764
+            },
+            "parameter_gradient": {
+              "cosine": 0.8691995143890381,
+              "relative_error": 0.5199958682060242,
+              "norm_ratio": 1.030145525932312
+            },
+            "adam_update": {
+              "cosine": 0.9297114610671997,
+              "relative_error": 0.37737923860549927,
+              "norm_ratio": 1.0120422840118408
+            },
+            "first_order_loss_change": -0.0016678787069395185,
+            "update_l2": 0.07086169719696045,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.455223798751831,
+            "one_layer_actual_loss_change": -0.0016641616821289062
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9025378823280334,
+              "relative_error": 0.43130242824554443,
+              "norm_ratio": 0.9269638657569885
+            },
+            "parameter_gradient": {
+              "cosine": 0.9094361662864685,
+              "relative_error": 0.41780272126197815,
+              "norm_ratio": 0.9498515129089355
+            },
+            "adam_update": {
+              "cosine": 0.955851674079895,
+              "relative_error": 0.2947477698326111,
+              "norm_ratio": 0.9788452982902527
+            },
+            "first_order_loss_change": -0.0016138383653014898,
+            "update_l2": 0.06853729486465454,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.455277681350708,
+            "one_layer_actual_loss_change": -0.0016102790832519531
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9140772819519043,
+              "relative_error": 0.4058993458747864,
+              "norm_ratio": 0.9311563372612
+            },
+            "parameter_gradient": {
+              "cosine": 0.9174535274505615,
+              "relative_error": 0.39983054995536804,
+              "norm_ratio": 0.9572747945785522
+            },
+            "adam_update": {
+              "cosine": 0.9585291147232056,
+              "relative_error": 0.2859644889831543,
+              "norm_ratio": 0.9820586442947388
+            },
+            "first_order_loss_change": -0.001644606702029705,
+            "update_l2": 0.06876228749752045,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.455247163772583,
+            "one_layer_actual_loss_change": -0.0016407966613769531
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9200748205184937,
+              "relative_error": 0.39204102754592896,
+              "norm_ratio": 0.9353703856468201
+            },
+            "parameter_gradient": {
+              "cosine": 0.9250892400741577,
+              "relative_error": 0.38091015815734863,
+              "norm_ratio": 0.9547998905181885
+            },
+            "adam_update": {
+              "cosine": 0.962988555431366,
+              "relative_error": 0.27006497979164124,
+              "norm_ratio": 0.9797804355621338
+            },
+            "first_order_loss_change": -0.0016582143725827336,
+            "update_l2": 0.06860277056694031,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4552333354949951,
+            "one_layer_actual_loss_change": -0.0016546249389648438
+          }
+        }
+      ]
+    },
+    {
+      "layer": 31,
+      "heldout_batches": [
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.00400320952758193,
+            "update_l2": 0.0778297409415245,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5313094854354858,
+            "one_layer_actual_loss_change": -0.003990888595581055
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.9942771792411804,
+              "relative_error": 0.10703243315219879,
+              "norm_ratio": 1.0008313655853271
+            },
+            "parameter_gradient": {
+              "cosine": 0.9945595860481262,
+              "relative_error": 0.10426975786685944,
+              "norm_ratio": 0.9991284012794495
+            },
+            "adam_update": {
+              "cosine": 0.9977731704711914,
+              "relative_error": 0.06674807518720627,
+              "norm_ratio": 1.0003390312194824
+            },
+            "first_order_loss_change": -0.003983275964856148,
+            "update_l2": 0.07785613089799881,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5313292741775513,
+            "one_layer_actual_loss_change": -0.003971099853515625
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9975301027297974,
+              "relative_error": 0.07023941725492477,
+              "norm_ratio": 0.9974157214164734
+            },
+            "parameter_gradient": {
+              "cosine": 0.9976904392242432,
+              "relative_error": 0.0679280236363411,
+              "norm_ratio": 0.9971804022789001
+            },
+            "adam_update": {
+              "cosine": 0.999062716960907,
+              "relative_error": 0.04328567162156105,
+              "norm_ratio": 0.998954713344574
+            },
+            "first_order_loss_change": -0.003983920905739069,
+            "update_l2": 0.0777483880519867,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5313284397125244,
+            "one_layer_actual_loss_change": -0.0039719343185424805
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9975638389587402,
+              "relative_error": 0.06976230442523956,
+              "norm_ratio": 0.9982048869132996
+            },
+            "parameter_gradient": {
+              "cosine": 0.9976368546485901,
+              "relative_error": 0.06871341168880463,
+              "norm_ratio": 0.9984963536262512
+            },
+            "adam_update": {
+              "cosine": 0.9990556240081787,
+              "relative_error": 0.04344964399933815,
+              "norm_ratio": 0.9994010329246521
+            },
+            "first_order_loss_change": -0.003989683464169502,
+            "update_l2": 0.07778312265872955,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.5313228368759155,
+            "one_layer_actual_loss_change": -0.003977537155151367
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9974783658981323,
+              "relative_error": 0.07098190486431122,
+              "norm_ratio": 0.9987638592720032
+            },
+            "parameter_gradient": {
+              "cosine": 0.9975510239601135,
+              "relative_error": 0.06995931267738342,
+              "norm_ratio": 0.9990528225898743
+            },
+            "adam_update": {
+              "cosine": 0.9990229606628418,
+              "relative_error": 0.04419533163309097,
+              "norm_ratio": 0.9993932843208313
+            },
+            "first_order_loss_change": -0.003991149365901947,
+            "update_l2": 0.0777825191617012,
+            "baseline_smoothed_loss": 1.535300374031067,
+            "one_layer_trial_smoothed_loss": 1.531321406364441,
+            "one_layer_actual_loss_change": -0.0039789676666259766
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.004568165633827448,
+            "update_l2": 0.08014386147260666,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.697675347328186,
+            "one_layer_actual_loss_change": -0.0045577287673950195
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.9946601390838623,
+              "relative_error": 0.10329879820346832,
+              "norm_ratio": 0.9990746378898621
+            },
+            "parameter_gradient": {
+              "cosine": 0.9948265552520752,
+              "relative_error": 0.1018156185746193,
+              "norm_ratio": 1.0016374588012695
+            },
+            "adam_update": {
+              "cosine": 0.9975373148918152,
+              "relative_error": 0.07021600008010864,
+              "norm_ratio": 1.0008740425109863
+            },
+            "first_order_loss_change": -0.004552415106445551,
+            "update_l2": 0.08021391183137894,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6976909637451172,
+            "one_layer_actual_loss_change": -0.004542112350463867
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9974358081817627,
+              "relative_error": 0.07157685607671738,
+              "norm_ratio": 0.9962794184684753
+            },
+            "parameter_gradient": {
+              "cosine": 0.9975983500480652,
+              "relative_error": 0.06927113234996796,
+              "norm_ratio": 0.9985422492027283
+            },
+            "adam_update": {
+              "cosine": 0.998816728591919,
+              "relative_error": 0.04863213375210762,
+              "norm_ratio": 0.9986858367919922
+            },
+            "first_order_loss_change": -0.004548533353954554,
+            "update_l2": 0.08003854006528854,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6976946592330933,
+            "one_layer_actual_loss_change": -0.004538416862487793
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9974803924560547,
+              "relative_error": 0.07094240188598633,
+              "norm_ratio": 0.9975484013557434
+            },
+            "parameter_gradient": {
+              "cosine": 0.9976620674133301,
+              "relative_error": 0.06836437433958054,
+              "norm_ratio": 0.9995067119598389
+            },
+            "adam_update": {
+              "cosine": 0.9988505840301514,
+              "relative_error": 0.04793285205960274,
+              "norm_ratio": 0.9991114139556885
+            },
+            "first_order_loss_change": -0.004553598817437887,
+            "update_l2": 0.08007264882326126,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6976897716522217,
+            "one_layer_actual_loss_change": -0.004543304443359375
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9974039196968079,
+              "relative_error": 0.07201260328292847,
+              "norm_ratio": 0.9981091022491455
+            },
+            "parameter_gradient": {
+              "cosine": 0.997588574886322,
+              "relative_error": 0.06944068521261215,
+              "norm_ratio": 0.9998497366905212
+            },
+            "adam_update": {
+              "cosine": 0.998805046081543,
+              "relative_error": 0.0488726831972599,
+              "norm_ratio": 0.9992250204086304
+            },
+            "first_order_loss_change": -0.004554129205644131,
+            "update_l2": 0.0800817534327507,
+            "baseline_smoothed_loss": 1.702233076095581,
+            "one_layer_trial_smoothed_loss": 1.6976890563964844,
+            "one_layer_actual_loss_change": -0.00454401969909668
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.000000238418579,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.003456873120740056,
+            "update_l2": 0.07655706256628036,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3689199686050415,
+            "one_layer_actual_loss_change": -0.0034519433975219727
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.9953579306602478,
+              "relative_error": 0.09630756825208664,
+              "norm_ratio": 0.9988934397697449
+            },
+            "parameter_gradient": {
+              "cosine": 0.9957964420318604,
+              "relative_error": 0.09171244502067566,
+              "norm_ratio": 1.0004388093948364
+            },
+            "adam_update": {
+              "cosine": 0.9983095526695251,
+              "relative_error": 0.05816527456045151,
+              "norm_ratio": 1.0006192922592163
+            },
+            "first_order_loss_change": -0.00344441132619977,
+            "update_l2": 0.07660447061061859,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3689323663711548,
+            "one_layer_actual_loss_change": -0.0034395456314086914
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9984460473060608,
+              "relative_error": 0.05579235404729843,
+              "norm_ratio": 0.9957821369171143
+            },
+            "parameter_gradient": {
+              "cosine": 0.9987301230430603,
+              "relative_error": 0.05043919011950493,
+              "norm_ratio": 0.9963110685348511
+            },
+            "adam_update": {
+              "cosine": 0.9995015859603882,
+              "relative_error": 0.031572163105010986,
+              "norm_ratio": 0.9990286231040955
+            },
+            "first_order_loss_change": -0.0034398327115923166,
+            "update_l2": 0.07648269832134247,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3689370155334473,
+            "one_layer_actual_loss_change": -0.003434896469116211
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9984310865402222,
+              "relative_error": 0.05603611469268799,
+              "norm_ratio": 0.9962823987007141
+            },
+            "parameter_gradient": {
+              "cosine": 0.9987282752990723,
+              "relative_error": 0.05045803636312485,
+              "norm_ratio": 0.9967591166496277
+            },
+            "adam_update": {
+              "cosine": 0.9994984865188599,
+              "relative_error": 0.03166777640581131,
+              "norm_ratio": 0.999323308467865
+            },
+            "first_order_loss_change": -0.0034418515861034393,
+            "update_l2": 0.07650525867938995,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.368934988975525,
+            "one_layer_actual_loss_change": -0.0034369230270385742
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.9983647465705872,
+              "relative_error": 0.05718645453453064,
+              "norm_ratio": 0.9968392848968506
+            },
+            "parameter_gradient": {
+              "cosine": 0.9985918998718262,
+              "relative_error": 0.05307042598724365,
+              "norm_ratio": 0.9972284436225891
+            },
+            "adam_update": {
+              "cosine": 0.9994430541992188,
+              "relative_error": 0.0333699993789196,
+              "norm_ratio": 0.9993772506713867
+            },
+            "first_order_loss_change": -0.0034423298202455044,
+            "update_l2": 0.07650938630104065,
+            "baseline_smoothed_loss": 1.3723719120025635,
+            "one_layer_trial_smoothed_loss": 1.3689346313476562,
+            "one_layer_actual_loss_change": -0.0034372806549072266
+          }
+        },
+        {
+          "oracle": {
+            "hidden": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "parameter_gradient": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "adam_update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "first_order_loss_change": -0.0031648841686546803,
+            "update_l2": 0.07539001107215881,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4537279605865479,
+            "one_layer_actual_loss_change": -0.0031599998474121094
+          },
+          "persistent": {
+            "hidden": {
+              "cosine": 0.9942209720611572,
+              "relative_error": 0.10756491124629974,
+              "norm_ratio": 1.0009733438491821
+            },
+            "parameter_gradient": {
+              "cosine": 0.9948883056640625,
+              "relative_error": 0.10098902881145477,
+              "norm_ratio": 0.9960634708404541
+            },
+            "adam_update": {
+              "cosine": 0.998108983039856,
+              "relative_error": 0.061468176543712616,
+              "norm_ratio": 0.9982069730758667
+            },
+            "first_order_loss_change": -0.0031319758854806423,
+            "update_l2": 0.07525483518838882,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4537606239318848,
+            "one_layer_actual_loss_change": -0.0031273365020751953
+          },
+          "fresh_mean": {
+            "hidden": {
+              "cosine": 0.9972196221351624,
+              "relative_error": 0.07452306896448135,
+              "norm_ratio": 0.9964284300804138
+            },
+            "parameter_gradient": {
+              "cosine": 0.9977099895477295,
+              "relative_error": 0.06770329177379608,
+              "norm_ratio": 0.9947198629379272
+            },
+            "adam_update": {
+              "cosine": 0.9991942644119263,
+              "relative_error": 0.0401514507830143,
+              "norm_ratio": 0.9980208873748779
+            },
+            "first_order_loss_change": -0.0031365687027573586,
+            "update_l2": 0.07524080574512482,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4537560939788818,
+            "one_layer_actual_loss_change": -0.003131866455078125
+          },
+          "shared_credit_fit": {
+            "hidden": {
+              "cosine": 0.9972957372665405,
+              "relative_error": 0.07349202781915665,
+              "norm_ratio": 0.9975340366363525
+            },
+            "parameter_gradient": {
+              "cosine": 0.997797966003418,
+              "relative_error": 0.06635461747646332,
+              "norm_ratio": 0.9958846569061279
+            },
+            "adam_update": {
+              "cosine": 0.9992167949676514,
+              "relative_error": 0.03958011791110039,
+              "norm_ratio": 0.9983475208282471
+            },
+            "first_order_loss_change": -0.003140804823487997,
+            "update_l2": 0.07526542991399765,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.453752040863037,
+            "one_layer_actual_loss_change": -0.0031359195709228516
+          },
+          "conditional_credit_fit": {
+            "hidden": {
+              "cosine": 0.997272253036499,
+              "relative_error": 0.07381564378738403,
+              "norm_ratio": 0.9980565309524536
+            },
+            "parameter_gradient": {
+              "cosine": 0.9977529048919678,
+              "relative_error": 0.06701555848121643,
+              "norm_ratio": 0.9963539838790894
+            },
+            "adam_update": {
+              "cosine": 0.9991810321807861,
+              "relative_error": 0.04046713188290596,
+              "norm_ratio": 0.9985684156417847
+            },
+            "first_order_loss_change": -0.0031423105392605066,
+            "update_l2": 0.07528208196163177,
+            "baseline_smoothed_loss": 1.45688796043396,
+            "one_layer_trial_smoothed_loss": 1.4537503719329834,
+            "one_layer_actual_loss_change": -0.0031375885009765625
+          }
+        }
+      ]
+    }
+  ],
+  "fit_subset": {
+    "subset_positions_sha256": "be17108879267403dc625a109f58a7cb5d94729573a441e279946b76ef26d080",
+    "class_counts": [
+      112,
+      101,
+      85,
+      86,
+      106,
+      102,
+      105,
+      109,
+      117,
+      101
+    ]
+  },
+  "heldout_subset": {
+    "subset_positions_sha256": "d2ec57e48529b5c087a821b5b932b3e51a24b27d83f890164d54c16de6d3112b",
+    "class_counts": [
+      45,
+      49,
+      48,
+      36,
+      55,
+      56,
+      47,
+      63,
+      58,
+      55
+    ]
+  },
+  "checkpoint_sha256": "ad541935bad40fbe1d006b4843f4ccda06e5e137ca2725a6aa083f265bbd585b",
+  "oracle_controls_only": true
+}

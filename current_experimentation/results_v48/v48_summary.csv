@@ -1,0 +1,4 @@
+kind,seed,depth,head_mode,best_acc,best_step_fraction,final_acc,final_loss,logical_forward_evals,model_replay_units,epochs_completed,steps_completed,elapsed_sec
+alopex,1523,1,full_corr,0.9008,0.75,0.9003,0.6187455529212952,239240,220240,5,1000,29.132995128631592
+alopex,1523,4,full_corr,0.891,0.25,0.8898,0.6629369640350342,157448,304840,5,1000,32.20850658416748
+alopex,1523,8,full_corr,0.8937,0.25,0.891,0.6652440800666809,143880,512360,5,1000,40.366119384765625

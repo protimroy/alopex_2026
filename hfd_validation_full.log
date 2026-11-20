@@ -1,0 +1,317 @@
+Python: 3.10.12
+PyTorch: 2.12.0+cu130
+CUDA available: True
+GPU: NVIDIA GeForce RTX 3080
+CUDA runtime: 13.0
+Device: cuda
+K: [64, 4, 4, 4, 4, 16, 40] directions/step: 136
+Parameters: 3,154,442
+hfd_seed_1523 epoch=01/50 train=0.2871 eval=0.3476 loss=2.0503 sec=9.99
+hfd_seed_1523 epoch=02/50 train=0.3280 eval=0.3851 loss=1.9381 sec=8.46
+hfd_seed_1523 epoch=03/50 train=0.3420 eval=0.4105 loss=1.9065 sec=8.80
+hfd_seed_1523 epoch=04/50 train=0.3511 eval=0.4064 loss=1.8824 sec=8.96
+hfd_seed_1523 epoch=05/50 train=0.3580 eval=0.3887 loss=1.8581 sec=8.66
+hfd_seed_1523 epoch=06/50 train=0.3658 eval=0.4027 loss=1.8472 sec=9.03
+hfd_seed_1523 epoch=07/50 train=0.3710 eval=0.4236 loss=1.8359 sec=8.51
+hfd_seed_1523 epoch=08/50 train=0.3777 eval=0.4142 loss=1.8182 sec=7.69
+hfd_seed_1523 epoch=09/50 train=0.3761 eval=0.3933 loss=1.8189 sec=8.53
+hfd_seed_1523 epoch=10/50 train=0.3810 eval=0.4161 loss=1.8030 sec=8.01
+hfd_seed_1523 epoch=11/50 train=0.3890 eval=0.4380 loss=1.7873 sec=8.95
+hfd_seed_1523 epoch=12/50 train=0.3983 eval=0.4372 loss=1.7696 sec=7.72
+hfd_seed_1523 epoch=13/50 train=0.3940 eval=0.4246 loss=1.7717 sec=8.01
+hfd_seed_1523 epoch=14/50 train=0.3974 eval=0.4379 loss=1.7725 sec=8.17
+hfd_seed_1523 epoch=15/50 train=0.3982 eval=0.4310 loss=1.7604 sec=8.14
+hfd_seed_1523 epoch=16/50 train=0.4092 eval=0.4372 loss=1.7437 sec=7.95
+hfd_seed_1523 epoch=17/50 train=0.4095 eval=0.4297 loss=1.7332 sec=7.95
+hfd_seed_1523 epoch=18/50 train=0.4094 eval=0.4422 loss=1.7264 sec=7.52
+hfd_seed_1523 epoch=19/50 train=0.4132 eval=0.4479 loss=1.7203 sec=8.71
+hfd_seed_1523 epoch=20/50 train=0.4198 eval=0.4467 loss=1.7117 sec=8.57
+hfd_seed_1523 epoch=21/50 train=0.4210 eval=0.4479 loss=1.7007 sec=8.76
+hfd_seed_1523 epoch=22/50 train=0.4267 eval=0.4470 loss=1.6914 sec=8.44
+hfd_seed_1523 epoch=23/50 train=0.4287 eval=0.4465 loss=1.6805 sec=8.43
+hfd_seed_1523 epoch=24/50 train=0.4317 eval=0.4571 loss=1.6747 sec=8.56
+hfd_seed_1523 epoch=25/50 train=0.4357 eval=0.4652 loss=1.6664 sec=8.50
+hfd_seed_1523 epoch=26/50 train=0.4412 eval=0.4600 loss=1.6534 sec=8.13
+hfd_seed_1523 epoch=27/50 train=0.4436 eval=0.4721 loss=1.6439 sec=8.38
+hfd_seed_1523 epoch=28/50 train=0.4517 eval=0.4756 loss=1.6337 sec=8.59
+hfd_seed_1523 epoch=29/50 train=0.4506 eval=0.4745 loss=1.6290 sec=8.05
+hfd_seed_1523 epoch=30/50 train=0.4576 eval=0.4794 loss=1.6139 sec=7.63
+hfd_seed_1523 epoch=31/50 train=0.4562 eval=0.4767 loss=1.6132 sec=8.17
+hfd_seed_1523 epoch=32/50 train=0.4626 eval=0.4907 loss=1.6041 sec=7.43
+hfd_seed_1523 epoch=33/50 train=0.4633 eval=0.4891 loss=1.5985 sec=7.80
+hfd_seed_1523 epoch=34/50 train=0.4685 eval=0.4894 loss=1.5864 sec=7.70
+hfd_seed_1523 epoch=35/50 train=0.4733 eval=0.4876 loss=1.5795 sec=8.03
+hfd_seed_1523 epoch=36/50 train=0.4746 eval=0.4947 loss=1.5740 sec=8.08
+hfd_seed_1523 epoch=37/50 train=0.4777 eval=0.4985 loss=1.5672 sec=7.88
+hfd_seed_1523 epoch=38/50 train=0.4800 eval=0.4977 loss=1.5628 sec=8.12
+hfd_seed_1523 epoch=39/50 train=0.4826 eval=0.4995 loss=1.5562 sec=7.69
+hfd_seed_1523 epoch=40/50 train=0.4837 eval=0.5012 loss=1.5558 sec=7.87
+hfd_seed_1523 epoch=41/50 train=0.4854 eval=0.5020 loss=1.5470 sec=8.76
+hfd_seed_1523 epoch=42/50 train=0.4872 eval=0.5036 loss=1.5438 sec=8.57
+hfd_seed_1523 epoch=43/50 train=0.4890 eval=0.5039 loss=1.5401 sec=8.23
+hfd_seed_1523 epoch=44/50 train=0.4947 eval=0.5083 loss=1.5346 sec=8.35
+hfd_seed_1523 epoch=45/50 train=0.4918 eval=0.5061 loss=1.5338 sec=8.44
+hfd_seed_1523 epoch=46/50 train=0.4939 eval=0.5076 loss=1.5301 sec=8.97
+hfd_seed_1523 epoch=47/50 train=0.4917 eval=0.5073 loss=1.5333 sec=9.44
+hfd_seed_1523 epoch=48/50 train=0.4962 eval=0.5076 loss=1.5272 sec=11.56
+hfd_seed_1523 epoch=49/50 train=0.4962 eval=0.5078 loss=1.5271 sec=11.02
+hfd_seed_1523 epoch=50/50 train=0.4964 eval=0.5082 loss=1.5291 sec=9.60
+adamw_seed_1523 epoch=01/50 train=0.3429 eval=0.3943 loss=1.9272 sec=5.99
+adamw_seed_1523 epoch=02/50 train=0.4112 eval=0.4489 loss=1.7188 sec=5.85
+adamw_seed_1523 epoch=03/50 train=0.4405 eval=0.4768 loss=1.6437 sec=5.76
+adamw_seed_1523 epoch=04/50 train=0.4613 eval=0.4690 loss=1.5948 sec=6.75
+adamw_seed_1523 epoch=05/50 train=0.4717 eval=0.4864 loss=1.5621 sec=8.76
+adamw_seed_1523 epoch=06/50 train=0.4873 eval=0.4936 loss=1.5361 sec=7.63
+adamw_seed_1523 epoch=07/50 train=0.4966 eval=0.5079 loss=1.5072 sec=7.12
+adamw_seed_1523 epoch=08/50 train=0.5075 eval=0.5086 loss=1.4858 sec=6.82
+adamw_seed_1523 epoch=09/50 train=0.5120 eval=0.5006 loss=1.4659 sec=7.13
+adamw_seed_1523 epoch=10/50 train=0.5211 eval=0.5233 loss=1.4481 sec=6.83
+adamw_seed_1523 epoch=11/50 train=0.5261 eval=0.5247 loss=1.4333 sec=6.88
+adamw_seed_1523 epoch=12/50 train=0.5361 eval=0.5408 loss=1.4149 sec=7.02
+adamw_seed_1523 epoch=13/50 train=0.5403 eval=0.5220 loss=1.3991 sec=6.73
+adamw_seed_1523 epoch=14/50 train=0.5467 eval=0.5341 loss=1.3886 sec=6.71
+adamw_seed_1523 epoch=15/50 train=0.5556 eval=0.5202 loss=1.3695 sec=6.78
+adamw_seed_1523 epoch=16/50 train=0.5580 eval=0.5401 loss=1.3610 sec=6.94
+adamw_seed_1523 epoch=17/50 train=0.5657 eval=0.5357 loss=1.3423 sec=6.94
+adamw_seed_1523 epoch=18/50 train=0.5715 eval=0.5576 loss=1.3332 sec=6.76
+adamw_seed_1523 epoch=19/50 train=0.5773 eval=0.5519 loss=1.3153 sec=6.83
+adamw_seed_1523 epoch=20/50 train=0.5818 eval=0.5555 loss=1.3060 sec=6.80
+adamw_seed_1523 epoch=21/50 train=0.5863 eval=0.5611 loss=1.2937 sec=7.15
+adamw_seed_1523 epoch=22/50 train=0.5909 eval=0.5544 loss=1.2817 sec=6.84
+adamw_seed_1523 epoch=23/50 train=0.5949 eval=0.5600 loss=1.2692 sec=6.97
+adamw_seed_1523 epoch=24/50 train=0.6061 eval=0.5580 loss=1.2544 sec=6.92
+adamw_seed_1523 epoch=25/50 train=0.6109 eval=0.5605 loss=1.2422 sec=7.13
+adamw_seed_1523 epoch=26/50 train=0.6141 eval=0.5737 loss=1.2321 sec=6.78
+adamw_seed_1523 epoch=27/50 train=0.6202 eval=0.5708 loss=1.2201 sec=6.84
+adamw_seed_1523 epoch=28/50 train=0.6241 eval=0.5710 loss=1.2037 sec=6.89
+adamw_seed_1523 epoch=29/50 train=0.6286 eval=0.5850 loss=1.1969 sec=6.76
+adamw_seed_1523 epoch=30/50 train=0.6374 eval=0.5817 loss=1.1810 sec=6.77
+adamw_seed_1523 epoch=31/50 train=0.6395 eval=0.5865 loss=1.1716 sec=6.80
+adamw_seed_1523 epoch=32/50 train=0.6438 eval=0.5824 loss=1.1624 sec=6.92
+adamw_seed_1523 epoch=33/50 train=0.6484 eval=0.5891 loss=1.1491 sec=6.81
+adamw_seed_1523 epoch=34/50 train=0.6534 eval=0.5927 loss=1.1425 sec=6.81
+adamw_seed_1523 epoch=35/50 train=0.6588 eval=0.5920 loss=1.1293 sec=6.77
+adamw_seed_1523 epoch=36/50 train=0.6608 eval=0.5962 loss=1.1238 sec=6.93
+adamw_seed_1523 epoch=37/50 train=0.6637 eval=0.5930 loss=1.1163 sec=6.27
+adamw_seed_1523 epoch=38/50 train=0.6688 eval=0.5989 loss=1.1056 sec=5.67
+adamw_seed_1523 epoch=39/50 train=0.6729 eval=0.5947 loss=1.0988 sec=7.26
+adamw_seed_1523 epoch=40/50 train=0.6716 eval=0.6019 loss=1.0959 sec=6.85
+adamw_seed_1523 epoch=41/50 train=0.6782 eval=0.6014 loss=1.0859 sec=6.74
+adamw_seed_1523 epoch=42/50 train=0.6797 eval=0.6025 loss=1.0814 sec=5.94
+adamw_seed_1523 epoch=43/50 train=0.6859 eval=0.6048 loss=1.0748 sec=7.04
+adamw_seed_1523 epoch=44/50 train=0.6857 eval=0.6036 loss=1.0737 sec=6.92
+adamw_seed_1523 epoch=45/50 train=0.6879 eval=0.6071 loss=1.0683 sec=6.95
+adamw_seed_1523 epoch=46/50 train=0.6854 eval=0.6049 loss=1.0670 sec=7.00
+adamw_seed_1523 epoch=47/50 train=0.6835 eval=0.6058 loss=1.0659 sec=6.96
+adamw_seed_1523 epoch=48/50 train=0.6861 eval=0.6061 loss=1.0640 sec=6.89
+adamw_seed_1523 epoch=49/50 train=0.6881 eval=0.6053 loss=1.0626 sec=6.96
+adamw_seed_1523 epoch=50/50 train=0.6866 eval=0.6055 loss=1.0657 sec=7.20
+hfd_seed_1524 epoch=01/50 train=0.2871 eval=0.3620 loss=2.0614 sec=11.61
+hfd_seed_1524 epoch=02/50 train=0.3241 eval=0.3841 loss=1.9473 sec=11.94
+hfd_seed_1524 epoch=03/50 train=0.3430 eval=0.3955 loss=1.9048 sec=10.48
+hfd_seed_1524 epoch=04/50 train=0.3590 eval=0.4094 loss=1.8684 sec=9.08
+hfd_seed_1524 epoch=05/50 train=0.3695 eval=0.4142 loss=1.8399 sec=10.35
+hfd_seed_1524 epoch=06/50 train=0.3681 eval=0.3926 loss=1.8372 sec=10.53
+hfd_seed_1524 epoch=07/50 train=0.3743 eval=0.4111 loss=1.8236 sec=9.40
+hfd_seed_1524 epoch=08/50 train=0.3764 eval=0.4230 loss=1.8207 sec=10.80
+hfd_seed_1524 epoch=09/50 train=0.3843 eval=0.4163 loss=1.7966 sec=10.08
+hfd_seed_1524 epoch=10/50 train=0.3848 eval=0.4231 loss=1.7890 sec=11.43
+hfd_seed_1524 epoch=11/50 train=0.3973 eval=0.4224 loss=1.7690 sec=9.73
+hfd_seed_1524 epoch=12/50 train=0.3986 eval=0.4243 loss=1.7676 sec=10.85
+hfd_seed_1524 epoch=13/50 train=0.4059 eval=0.4455 loss=1.7447 sec=10.99
+hfd_seed_1524 epoch=14/50 train=0.4038 eval=0.4489 loss=1.7452 sec=11.26
+hfd_seed_1524 epoch=15/50 train=0.4049 eval=0.4452 loss=1.7419 sec=10.26
+hfd_seed_1524 epoch=16/50 train=0.4126 eval=0.4488 loss=1.7283 sec=10.73
+hfd_seed_1524 epoch=17/50 train=0.4140 eval=0.4368 loss=1.7196 sec=9.54
+hfd_seed_1524 epoch=18/50 train=0.4202 eval=0.4538 loss=1.7071 sec=10.49
+hfd_seed_1524 epoch=19/50 train=0.4208 eval=0.4515 loss=1.7005 sec=10.60
+hfd_seed_1524 epoch=20/50 train=0.4242 eval=0.4567 loss=1.6961 sec=11.00
+hfd_seed_1524 epoch=21/50 train=0.4299 eval=0.4622 loss=1.6824 sec=11.09
+hfd_seed_1524 epoch=22/50 train=0.4325 eval=0.4539 loss=1.6744 sec=11.74
+hfd_seed_1524 epoch=23/50 train=0.4341 eval=0.4549 loss=1.6688 sec=10.94
+hfd_seed_1524 epoch=24/50 train=0.4392 eval=0.4682 loss=1.6617 sec=11.15
+hfd_seed_1524 epoch=25/50 train=0.4411 eval=0.4668 loss=1.6520 sec=10.78
+hfd_seed_1524 epoch=26/50 train=0.4436 eval=0.4591 loss=1.6467 sec=9.57
+hfd_seed_1524 epoch=27/50 train=0.4482 eval=0.4672 loss=1.6352 sec=8.88
+hfd_seed_1524 epoch=28/50 train=0.4468 eval=0.4721 loss=1.6326 sec=8.55
+hfd_seed_1524 epoch=29/50 train=0.4544 eval=0.4712 loss=1.6207 sec=10.11
+hfd_seed_1524 epoch=30/50 train=0.4551 eval=0.4747 loss=1.6218 sec=9.30
+hfd_seed_1524 epoch=31/50 train=0.4589 eval=0.4749 loss=1.6091 sec=10.09
+hfd_seed_1524 epoch=32/50 train=0.4643 eval=0.4860 loss=1.5995 sec=10.73
+hfd_seed_1524 epoch=33/50 train=0.4682 eval=0.4935 loss=1.5921 sec=11.45
+hfd_seed_1524 epoch=34/50 train=0.4686 eval=0.4904 loss=1.5838 sec=10.93
+hfd_seed_1524 epoch=35/50 train=0.4741 eval=0.4901 loss=1.5772 sec=11.32
+hfd_seed_1524 epoch=36/50 train=0.4786 eval=0.5010 loss=1.5667 sec=9.79
+hfd_seed_1524 epoch=37/50 train=0.4784 eval=0.4960 loss=1.5632 sec=11.06
+hfd_seed_1524 epoch=38/50 train=0.4820 eval=0.5034 loss=1.5569 sec=10.08
+hfd_seed_1524 epoch=39/50 train=0.4856 eval=0.5034 loss=1.5497 sec=10.80
+hfd_seed_1524 epoch=40/50 train=0.4886 eval=0.5039 loss=1.5458 sec=10.77
+hfd_seed_1524 epoch=41/50 train=0.4891 eval=0.5059 loss=1.5409 sec=11.11
+hfd_seed_1524 epoch=42/50 train=0.4906 eval=0.5033 loss=1.5368 sec=10.79
+hfd_seed_1524 epoch=43/50 train=0.4910 eval=0.5097 loss=1.5348 sec=8.80
+hfd_seed_1524 epoch=44/50 train=0.4941 eval=0.5103 loss=1.5308 sec=9.05
+hfd_seed_1524 epoch=45/50 train=0.4944 eval=0.5108 loss=1.5285 sec=10.01
+hfd_seed_1524 epoch=46/50 train=0.4983 eval=0.5128 loss=1.5259 sec=10.84
+hfd_seed_1524 epoch=47/50 train=0.4962 eval=0.5125 loss=1.5239 sec=10.80
+hfd_seed_1524 epoch=48/50 train=0.4968 eval=0.5119 loss=1.5243 sec=10.78
+hfd_seed_1524 epoch=49/50 train=0.4986 eval=0.5118 loss=1.5254 sec=11.03
+hfd_seed_1524 epoch=50/50 train=0.4981 eval=0.5110 loss=1.5223 sec=10.17
+adamw_seed_1524 epoch=01/50 train=0.3395 eval=0.4227 loss=1.9328 sec=7.24
+adamw_seed_1524 epoch=02/50 train=0.4129 eval=0.4436 loss=1.7160 sec=6.15
+adamw_seed_1524 epoch=03/50 train=0.4396 eval=0.4664 loss=1.6397 sec=5.74
+adamw_seed_1524 epoch=04/50 train=0.4618 eval=0.4748 loss=1.5930 sec=6.01
+adamw_seed_1524 epoch=05/50 train=0.4769 eval=0.4827 loss=1.5553 sec=5.77
+adamw_seed_1524 epoch=06/50 train=0.4865 eval=0.4845 loss=1.5296 sec=6.45
+adamw_seed_1524 epoch=07/50 train=0.4988 eval=0.4992 loss=1.5035 sec=6.77
+adamw_seed_1524 epoch=08/50 train=0.5068 eval=0.5100 loss=1.4799 sec=6.59
+adamw_seed_1524 epoch=09/50 train=0.5165 eval=0.5018 loss=1.4618 sec=6.58
+adamw_seed_1524 epoch=10/50 train=0.5205 eval=0.5157 loss=1.4423 sec=6.65
+adamw_seed_1524 epoch=11/50 train=0.5318 eval=0.5151 loss=1.4276 sec=7.17
+adamw_seed_1524 epoch=12/50 train=0.5359 eval=0.5272 loss=1.4121 sec=6.70
+adamw_seed_1524 epoch=13/50 train=0.5471 eval=0.5334 loss=1.3918 sec=6.74
+adamw_seed_1524 epoch=14/50 train=0.5486 eval=0.5424 loss=1.3827 sec=6.77
+adamw_seed_1524 epoch=15/50 train=0.5560 eval=0.5283 loss=1.3677 sec=5.89
+adamw_seed_1524 epoch=16/50 train=0.5608 eval=0.5491 loss=1.3532 sec=5.73
+adamw_seed_1524 epoch=17/50 train=0.5682 eval=0.5513 loss=1.3396 sec=5.98
+adamw_seed_1524 epoch=18/50 train=0.5764 eval=0.5596 loss=1.3245 sec=6.76
+adamw_seed_1524 epoch=19/50 train=0.5822 eval=0.5538 loss=1.3096 sec=6.67
+adamw_seed_1524 epoch=20/50 train=0.5869 eval=0.5557 loss=1.2985 sec=6.87
+adamw_seed_1524 epoch=21/50 train=0.5889 eval=0.5649 loss=1.2854 sec=6.79
+adamw_seed_1524 epoch=22/50 train=0.5966 eval=0.5571 loss=1.2718 sec=6.97
+adamw_seed_1524 epoch=23/50 train=0.6011 eval=0.5596 loss=1.2603 sec=6.50
+adamw_seed_1524 epoch=24/50 train=0.6090 eval=0.5700 loss=1.2456 sec=6.85
+adamw_seed_1524 epoch=25/50 train=0.6147 eval=0.5641 loss=1.2345 sec=5.77
+adamw_seed_1524 epoch=26/50 train=0.6192 eval=0.5727 loss=1.2243 sec=5.73
+adamw_seed_1524 epoch=27/50 train=0.6247 eval=0.5763 loss=1.2097 sec=6.11
+adamw_seed_1524 epoch=28/50 train=0.6279 eval=0.5806 loss=1.1997 sec=5.87
+adamw_seed_1524 epoch=29/50 train=0.6330 eval=0.5818 loss=1.1900 sec=6.56
+adamw_seed_1524 epoch=30/50 train=0.6372 eval=0.5893 loss=1.1764 sec=6.72
+adamw_seed_1524 epoch=31/50 train=0.6421 eval=0.5897 loss=1.1675 sec=6.85
+adamw_seed_1524 epoch=32/50 train=0.6486 eval=0.5929 loss=1.1542 sec=6.80
+adamw_seed_1524 epoch=33/50 train=0.6515 eval=0.5894 loss=1.1447 sec=6.81
+adamw_seed_1524 epoch=34/50 train=0.6546 eval=0.5984 loss=1.1369 sec=6.77
+adamw_seed_1524 epoch=35/50 train=0.6593 eval=0.5946 loss=1.1235 sec=6.83
+adamw_seed_1524 epoch=36/50 train=0.6636 eval=0.5992 loss=1.1172 sec=6.84
+adamw_seed_1524 epoch=37/50 train=0.6699 eval=0.5942 loss=1.1072 sec=6.95
+adamw_seed_1524 epoch=38/50 train=0.6716 eval=0.5997 loss=1.0991 sec=6.95
+adamw_seed_1524 epoch=39/50 train=0.6784 eval=0.5999 loss=1.0891 sec=6.64
+adamw_seed_1524 epoch=40/50 train=0.6788 eval=0.6028 loss=1.0852 sec=6.53
+adamw_seed_1524 epoch=41/50 train=0.6783 eval=0.6054 loss=1.0798 sec=6.47
+adamw_seed_1524 epoch=42/50 train=0.6809 eval=0.6067 loss=1.0722 sec=6.50
+adamw_seed_1524 epoch=43/50 train=0.6850 eval=0.6096 loss=1.0700 sec=7.06
+adamw_seed_1524 epoch=44/50 train=0.6886 eval=0.6073 loss=1.0621 sec=6.57
+adamw_seed_1524 epoch=45/50 train=0.6879 eval=0.6094 loss=1.0639 sec=6.40
+adamw_seed_1524 epoch=46/50 train=0.6905 eval=0.6123 loss=1.0580 sec=6.59
+adamw_seed_1524 epoch=47/50 train=0.6899 eval=0.6118 loss=1.0601 sec=5.77
+adamw_seed_1524 epoch=48/50 train=0.6922 eval=0.6118 loss=1.0575 sec=5.78
+adamw_seed_1524 epoch=49/50 train=0.6937 eval=0.6117 loss=1.0545 sec=6.82
+adamw_seed_1524 epoch=50/50 train=0.6916 eval=0.6120 loss=1.0521 sec=6.64
+hfd_seed_1525 epoch=01/50 train=0.2847 eval=0.3622 loss=2.0651 sec=11.01
+hfd_seed_1525 epoch=02/50 train=0.3322 eval=0.3850 loss=1.9251 sec=10.98
+hfd_seed_1525 epoch=03/50 train=0.3491 eval=0.4075 loss=1.8978 sec=11.59
+hfd_seed_1525 epoch=04/50 train=0.3535 eval=0.3882 loss=1.8794 sec=11.12
+hfd_seed_1525 epoch=05/50 train=0.3630 eval=0.4179 loss=1.8496 sec=11.70
+hfd_seed_1525 epoch=06/50 train=0.3698 eval=0.4057 loss=1.8302 sec=11.19
+hfd_seed_1525 epoch=07/50 train=0.3767 eval=0.3924 loss=1.8217 sec=11.16
+hfd_seed_1525 epoch=08/50 train=0.3752 eval=0.4166 loss=1.8091 sec=11.25
+hfd_seed_1525 epoch=09/50 train=0.3861 eval=0.3944 loss=1.7920 sec=11.70
+hfd_seed_1525 epoch=10/50 train=0.3895 eval=0.4278 loss=1.7833 sec=11.87
+hfd_seed_1525 epoch=11/50 train=0.3936 eval=0.4245 loss=1.7744 sec=11.85
+hfd_seed_1525 epoch=12/50 train=0.4007 eval=0.4095 loss=1.7602 sec=9.05
+hfd_seed_1525 epoch=13/50 train=0.4052 eval=0.4342 loss=1.7523 sec=10.69
+hfd_seed_1525 epoch=14/50 train=0.4046 eval=0.4217 loss=1.7451 sec=11.13
+hfd_seed_1525 epoch=15/50 train=0.4118 eval=0.4405 loss=1.7264 sec=10.92
+hfd_seed_1525 epoch=16/50 train=0.4130 eval=0.4489 loss=1.7210 sec=11.82
+hfd_seed_1525 epoch=17/50 train=0.4184 eval=0.4115 loss=1.7128 sec=10.20
+hfd_seed_1525 epoch=18/50 train=0.4186 eval=0.4349 loss=1.7087 sec=11.43
+hfd_seed_1525 epoch=19/50 train=0.4218 eval=0.4529 loss=1.6999 sec=11.05
+hfd_seed_1525 epoch=20/50 train=0.4268 eval=0.4413 loss=1.6938 sec=10.94
+hfd_seed_1525 epoch=21/50 train=0.4288 eval=0.4543 loss=1.6875 sec=11.13
+hfd_seed_1525 epoch=22/50 train=0.4346 eval=0.4458 loss=1.6766 sec=9.82
+hfd_seed_1525 epoch=23/50 train=0.4364 eval=0.4644 loss=1.6690 sec=10.89
+hfd_seed_1525 epoch=24/50 train=0.4400 eval=0.4496 loss=1.6565 sec=9.80
+hfd_seed_1525 epoch=25/50 train=0.4393 eval=0.4562 loss=1.6532 sec=10.48
+hfd_seed_1525 epoch=26/50 train=0.4455 eval=0.4603 loss=1.6435 sec=10.85
+hfd_seed_1525 epoch=27/50 train=0.4466 eval=0.4630 loss=1.6432 sec=11.08
+hfd_seed_1525 epoch=28/50 train=0.4481 eval=0.4572 loss=1.6370 sec=11.16
+hfd_seed_1525 epoch=29/50 train=0.4514 eval=0.4726 loss=1.6305 sec=10.30
+hfd_seed_1525 epoch=30/50 train=0.4565 eval=0.4728 loss=1.6165 sec=10.36
+hfd_seed_1525 epoch=31/50 train=0.4589 eval=0.4847 loss=1.6109 sec=10.89
+hfd_seed_1525 epoch=32/50 train=0.4632 eval=0.4810 loss=1.6039 sec=10.94
+hfd_seed_1525 epoch=33/50 train=0.4680 eval=0.4857 loss=1.5937 sec=10.77
+hfd_seed_1525 epoch=34/50 train=0.4733 eval=0.4897 loss=1.5888 sec=11.02
+hfd_seed_1525 epoch=35/50 train=0.4753 eval=0.4861 loss=1.5779 sec=11.70
+hfd_seed_1525 epoch=36/50 train=0.4750 eval=0.4900 loss=1.5722 sec=11.53
+hfd_seed_1525 epoch=37/50 train=0.4794 eval=0.4891 loss=1.5645 sec=11.43
+hfd_seed_1525 epoch=38/50 train=0.4829 eval=0.5001 loss=1.5592 sec=11.03
+hfd_seed_1525 epoch=39/50 train=0.4802 eval=0.5000 loss=1.5565 sec=10.93
+hfd_seed_1525 epoch=40/50 train=0.4860 eval=0.4970 loss=1.5486 sec=10.55
+hfd_seed_1525 epoch=41/50 train=0.4865 eval=0.4969 loss=1.5451 sec=11.21
+hfd_seed_1525 epoch=42/50 train=0.4884 eval=0.5033 loss=1.5462 sec=11.76
+hfd_seed_1525 epoch=43/50 train=0.4921 eval=0.5030 loss=1.5355 sec=10.75
+hfd_seed_1525 epoch=44/50 train=0.4914 eval=0.5063 loss=1.5356 sec=10.79
+hfd_seed_1525 epoch=45/50 train=0.4920 eval=0.5065 loss=1.5313 sec=12.02
+hfd_seed_1525 epoch=46/50 train=0.4963 eval=0.5081 loss=1.5295 sec=12.36
+hfd_seed_1525 epoch=47/50 train=0.4966 eval=0.5067 loss=1.5272 sec=11.37
+hfd_seed_1525 epoch=48/50 train=0.4989 eval=0.5066 loss=1.5246 sec=11.39
+hfd_seed_1525 epoch=49/50 train=0.4957 eval=0.5072 loss=1.5251 sec=11.21
+hfd_seed_1525 epoch=50/50 train=0.4980 eval=0.5072 loss=1.5249 sec=10.89
+adamw_seed_1525 epoch=01/50 train=0.3370 eval=0.4210 loss=1.9498 sec=6.39
+adamw_seed_1525 epoch=02/50 train=0.4122 eval=0.4524 loss=1.7195 sec=5.63
+adamw_seed_1525 epoch=03/50 train=0.4393 eval=0.4748 loss=1.6441 sec=6.37
+adamw_seed_1525 epoch=04/50 train=0.4601 eval=0.4835 loss=1.5933 sec=6.01
+adamw_seed_1525 epoch=05/50 train=0.4768 eval=0.4962 loss=1.5587 sec=6.06
+adamw_seed_1525 epoch=06/50 train=0.4854 eval=0.5050 loss=1.5303 sec=5.96
+adamw_seed_1525 epoch=07/50 train=0.4940 eval=0.5134 loss=1.5073 sec=5.71
+adamw_seed_1525 epoch=08/50 train=0.5057 eval=0.5152 loss=1.4867 sec=5.91
+adamw_seed_1525 epoch=09/50 train=0.5145 eval=0.5189 loss=1.4641 sec=6.46
+adamw_seed_1525 epoch=10/50 train=0.5191 eval=0.5193 loss=1.4486 sec=6.53
+adamw_seed_1525 epoch=11/50 train=0.5312 eval=0.5263 loss=1.4311 sec=6.62
+adamw_seed_1525 epoch=12/50 train=0.5353 eval=0.5298 loss=1.4128 sec=6.54
+adamw_seed_1525 epoch=13/50 train=0.5424 eval=0.5352 loss=1.3994 sec=6.63
+adamw_seed_1525 epoch=14/50 train=0.5482 eval=0.5408 loss=1.3872 sec=6.74
+adamw_seed_1525 epoch=15/50 train=0.5552 eval=0.5315 loss=1.3708 sec=6.43
+adamw_seed_1525 epoch=16/50 train=0.5594 eval=0.5445 loss=1.3557 sec=6.70
+adamw_seed_1525 epoch=17/50 train=0.5680 eval=0.5481 loss=1.3406 sec=6.52
+adamw_seed_1525 epoch=18/50 train=0.5717 eval=0.5509 loss=1.3296 sec=6.37
+adamw_seed_1525 epoch=19/50 train=0.5779 eval=0.5597 loss=1.3175 sec=6.55
+adamw_seed_1525 epoch=20/50 train=0.5841 eval=0.5632 loss=1.3025 sec=6.25
+adamw_seed_1525 epoch=21/50 train=0.5878 eval=0.5536 loss=1.2945 sec=5.63
+adamw_seed_1525 epoch=22/50 train=0.5934 eval=0.5639 loss=1.2788 sec=5.93
+adamw_seed_1525 epoch=23/50 train=0.6008 eval=0.5691 loss=1.2643 sec=6.16
+adamw_seed_1525 epoch=24/50 train=0.6053 eval=0.5700 loss=1.2552 sec=5.64
+Traceback (most recent call last):
+  File "/home/protim/Documents/alopex_2026/current_experimentation/validate_coordinate_hfd.py", line 356, in <module>
+    main()
+  File "/home/protim/Documents/alopex_2026/current_experimentation/validate_coordinate_hfd.py", line 350, in main
+    train(method, seed, 50, lr, name)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/validate_coordinate_hfd.py", line 205, in train
+    logits = model(images)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/.venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/coordinate_hfd_v1_core.py", line 145, in forward
+    x = images.flatten(1)
+KeyboardInterrupt
+Exception in thread Thread-11 (_pin_memory_loop):
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/threading.py", line 1016, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.10/threading.py", line 953, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/pin_memory.py", line 52, in _pin_memory_loop
+    do_one_step()
+  File "/home/protim/Documents/alopex_2026/current_experimentation/.venv/lib/python3.10/site-packages/torch/utils/data/_utils/pin_memory.py", line 28, in do_one_step
+    r = in_queue.get(timeout=MP_STATUS_CHECK_INTERVAL)
+  File "/usr/lib/python3.10/multiprocessing/queues.py", line 122, in get
+    return _ForkingPickler.loads(res)
+  File "/home/protim/Documents/alopex_2026/current_experimentation/.venv/lib/python3.10/site-packages/torch/multiprocessing/reductions.py", line 540, in rebuild_storage_fd
+    fd = df.detach()
+  File "/usr/lib/python3.10/multiprocessing/resource_sharer.py", line 58, in detach
+    return reduction.recv_handle(conn)
+  File "/usr/lib/python3.10/multiprocessing/reduction.py", line 189, in recv_handle
+    return recvfds(s, 1)[0]
+  File "/usr/lib/python3.10/multiprocessing/reduction.py", line 157, in recvfds
+    msg, ancdata, flags, addr = sock.recvmsg(1, socket.CMSG_SPACE(bytes_size))
+ConnectionResetError: [Errno 104] Connection reset by peer

@@ -1,0 +1,25 @@
+{
+  "dataset": "CIFAR-10",
+  "depths": [
+    1,
+    4,
+    8
+  ],
+  "seeds": [
+    1523
+  ],
+  "train_steps": 1000,
+  "checkpoint_steps": [
+    250,
+    500,
+    750,
+    1000
+  ],
+  "width": 64,
+  "faststart_steps": 250,
+  "k_fast_last": 64,
+  "k_fast_early": 32,
+  "k_settle_last": 32,
+  "k_settle_early": 16,
+  "head_estimator": "coordinate_central_difference"
+}

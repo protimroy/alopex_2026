@@ -1,0 +1,68 @@
+{
+  "dataset": "CIFAR-10",
+  "train_size": 45000,
+  "validation_size": 5000,
+  "split_seed": 1523,
+  "screen_seed": 1523,
+  "screen_depths": [
+    4,
+    8
+  ],
+  "confirm_seeds": [
+    1523,
+    1701,
+    2027
+  ],
+  "confirm_depths": [
+    1,
+    4,
+    8
+  ],
+  "train_steps": 1000,
+  "checkpoint_steps": [
+    250,
+    375,
+    500,
+    625,
+    750,
+    875,
+    1000
+  ],
+  "faststart_steps": 250,
+  "transition_end": 500,
+  "schedules": [
+    {
+      "name": "v49_hard",
+      "hold_high_k": false,
+      "state_mode": "hard",
+      "conv_rel_step_settle": 0.002
+    },
+    {
+      "name": "holdK_hard",
+      "hold_high_k": true,
+      "state_mode": "hard",
+      "conv_rel_step_settle": 0.002
+    },
+    {
+      "name": "holdK_fast",
+      "hold_high_k": true,
+      "state_mode": "fast",
+      "conv_rel_step_settle": 0.002
+    },
+    {
+      "name": "holdK_smooth",
+      "hold_high_k": true,
+      "state_mode": "smooth",
+      "conv_rel_step_settle": 0.002
+    },
+    {
+      "name": "holdK_guarded",
+      "hold_high_k": true,
+      "state_mode": "smooth",
+      "conv_rel_step_settle": 0.001
+    }
+  ],
+  "winner": "holdK_guarded",
+  "selection_rule": "fallback: smallest drawdown, then accuracy, then replay cost",
+  "strictly_gradient_free": true
+}

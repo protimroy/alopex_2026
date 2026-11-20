@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "reference": "../ALGORITHMS.md",
+  "units": {
+    "accuracy": "fraction in data, percent in UI",
+    "gap": "percentage points",
+    "latency": "ms per resident training step",
+    "memory": "FP32 persistent state bytes, excluding parameters/temporaries"
+  },
+  "panels": [
+    {
+      "id": "measurement",
+      "purpose": "Separate exact directional derivative from finite-radius probe",
+      "loss": "x^4/4+x^2/2",
+      "gradient": "x^3+x",
+      "probe_descent": "(loss(x-sigma)-loss(x+sigma))/(2*sigma)",
+      "controls": [
+        "x",
+        "sigma"
+      ],
+      "disclaimer": "Scalar illustration, not an HFD or FS-2T training benchmark"
+    },
+    {
+      "id": "memory",
+      "purpose": "Show FS-2T S observes updated C squared",
+      "recurrences": [
+        "C=rho*C+(1-rho)*M",
+        "S=nu*S+(1-nu)*C*C",
+        "rawS=nu*rawS+(1-nu)*M*M",
+        "P=clip(C/(sqrt(S)+eps),-u_max,u_max)"
+      ],
+      "initial_state": {
+        "C": 0,
+        "S": 0
+      },
+      "controls": [
+        "rho",
+        "nu"
+      ],
+      "clock": "one site visit per step",
+      "disclaimer": "rawS is a comparison filter, not FS-2T; Adam also uses bias corrections omitted here"
+    },
+    {
+      "id": "prior",
+      "purpose": "Prediction uses old A; measured projection corrects future A",
+      "shapes": {
+        "A": [
+          2,
+          1
+        ],
+        "U": [
+          2,
+          1
+        ]
+      },
+      "controls": [
+        "direction_angle",
+        "observe",
+        "reset"
+      ],
+      "disclaimer": "Fixed target, noiseless rank1 toy; no guarantee for moving minibatch Jacobians"
+    },
+    {
+      "id": "cost",
+      "purpose": "Count persistent state and full forward calls",
+      "controls": [
+        "width",
+        "hidden_stages",
+        "rank",
+        "output_classes"
+      ],
+      "disclaimer": "No peak VRAM or latency prediction; HFD tangent suffix work grows quadratically with uniform depth"
+    },
+    {
+      "id": "results",
+      "purpose": "Explore measured held-out curves with explicit configuration",
+      "data": "../evidence.json",
+      "selection": "fixed final epoch; no best-test selection"
+    }
+  ]
+}

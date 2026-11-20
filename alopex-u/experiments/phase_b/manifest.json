@@ -1,0 +1,130 @@
+{
+  "protocol_id": "phase_b_1",
+  "schema_id": "phase_b_1",
+  "package_version": "0.0.1",
+  "phase": "B",
+  "standalone": true,
+  "evidence_default": false,
+  "count": 10,
+  "embedded_modules": [
+    "base_direction.py",
+    "probe_basis.py",
+    "residual_estimator.py",
+    "gap_geometry.py",
+    "experiment_support.py",
+    "phase_b_protocol.py",
+    "phase_b_compute.py",
+    "phase_b_memory.py",
+    "phase_b_gate.py",
+    "phase_b_support.py",
+    "phase_b_analytics.py",
+    "phase_b_controller.py"
+  ],
+  "embedded_source_sha256": {
+    "base_direction.py": "e5e33e84a52117bbc088d85dadaf943de86630956373a72c30d7e066e032a3a6",
+    "probe_basis.py": "410b99c1a27bf537ba35c4d45133d53276c894e9886e969c083446bb8a79d88c",
+    "residual_estimator.py": "d92c2fea481680da03f0afb274f40f248924ce40919b70629604096e632ef448",
+    "gap_geometry.py": "edf2661dae1e5c3ee687b495d9a0e9f281fb483eeb6877245620608ed7c32aa9",
+    "experiment_support.py": "1c1268ae798b79509c3fbf485ad1200528f180ce15c2c7b73e22e3bc6dbbcb7b",
+    "phase_b_protocol.py": "9b989c071d1a62c38c22d62cd9627621099a3a6b006d5e9220223319f2865f0c",
+    "phase_b_compute.py": "117734e69c86dee54a4eefbb8eff7931948d5278af6486334d8c62e23bc18f96",
+    "phase_b_memory.py": "02b0f3f6672b80d6541f45876e4f139665fe7156d5d5449d096426b7984d8e89",
+    "phase_b_gate.py": "882923ce3d5d976f03330fdce9299637e0e5cc277077ee0386aeeef3a8480fea",
+    "phase_b_support.py": "7c48af9fe15941ad4bdbade7882979bd86e9d2660800527889e53ccb803e6b55",
+    "phase_b_analytics.py": "2de5a24c2e17159bcbfaef0a1d9cdca43b67e6bb6930068ae3f8a04b360607e4",
+    "phase_b_controller.py": "b2c44426986f1d834b3d8c463cb02d366b9eb1589750c12069400c3cdcbd916c"
+  },
+  "standalone_source_sha256": "36bd22de598eb84b9e50cb44968c88e6e5886f99873e0424a39d703dcba487d9",
+  "experiments": [
+    {
+      "experiment": "adamw_null",
+      "title": "AdamW null",
+      "regime": "null",
+      "optimizer": "adamw",
+      "status": "negative control",
+      "notebook": "notebooks/01_adamw_null.ipynb",
+      "notebook_sha256": "277536899cb4e3b9523232d9cecc5be1798a0d55047f46a36b69d28cd37ec269"
+    },
+    {
+      "experiment": "adamw_small",
+      "title": "AdamW small",
+      "regime": "small",
+      "optimizer": "adamw",
+      "status": "supporting",
+      "notebook": "notebooks/02_adamw_small.ipynb",
+      "notebook_sha256": "6365cb53cf2424c557cb84d5ce75405a0537033cd5163efd580b3e183ccfa4de"
+    },
+    {
+      "experiment": "adamw_medium",
+      "title": "AdamW medium",
+      "regime": "medium",
+      "optimizer": "adamw",
+      "status": "secondary",
+      "notebook": "notebooks/03_adamw_medium.ipynb",
+      "notebook_sha256": "704a40b626664e678a02bcb7d66757a83bdd3fb14cb21fe06c6c83ade0672147"
+    },
+    {
+      "experiment": "adamw_strong",
+      "title": "AdamW strong",
+      "regime": "strong",
+      "optimizer": "adamw",
+      "status": "supporting",
+      "notebook": "notebooks/04_adamw_strong.ipynb",
+      "notebook_sha256": "c52e1d3f6afbf19e408100fb4e3f52a9cf361fd04442b9903c2fcc7523615357"
+    },
+    {
+      "experiment": "adamw_orthogonal",
+      "title": "AdamW orthogonal",
+      "regime": "orthogonal",
+      "optimizer": "adamw",
+      "status": "primary",
+      "notebook": "notebooks/05_adamw_orthogonal.ipynb",
+      "notebook_sha256": "04a8cb6f88df84bd685a1463b34ba5f28238a1d8f2709de9d6995bab99c50c59"
+    },
+    {
+      "experiment": "adamw_conflict",
+      "title": "AdamW genuine conflict",
+      "regime": "conflict",
+      "optimizer": "adamw",
+      "status": "secondary",
+      "notebook": "notebooks/06_adamw_conflict.ipynb",
+      "notebook_sha256": "ead771d2c416cd9dd91b3098ae9d7b39354b9744754ec95cf9c4d1aed81f4f38"
+    },
+    {
+      "experiment": "adamw_noisy",
+      "title": "AdamW noisy evaluator",
+      "regime": "noisy",
+      "optimizer": "adamw",
+      "status": "robustness",
+      "notebook": "notebooks/07_adamw_noisy.ipynb",
+      "notebook_sha256": "ad530a8a3496bd422b55d00ec19d8c09b6b95e75b7915e8cdd22b3882d6688fe"
+    },
+    {
+      "experiment": "adamw_nondifferentiable",
+      "title": "AdamW non-differentiable evaluator",
+      "regime": "nondifferentiable",
+      "optimizer": "adamw",
+      "status": "robustness",
+      "notebook": "notebooks/08_adamw_nondifferentiable.ipynb",
+      "notebook_sha256": "4f216ed830c1b594e239117d48e93c2c67dfe52a91a8727bb8a2ad5de06f13ae"
+    },
+    {
+      "experiment": "muon_medium",
+      "title": "Muon medium",
+      "regime": "medium",
+      "optimizer": "muon",
+      "status": "secondary",
+      "notebook": "notebooks/09_muon_medium.ipynb",
+      "notebook_sha256": "d77f0d0de978f5c41ab95945610217077541733b3315b1878ddc400fb532937c"
+    },
+    {
+      "experiment": "muon_orthogonal",
+      "title": "Muon orthogonal",
+      "regime": "orthogonal",
+      "optimizer": "muon",
+      "status": "replication",
+      "notebook": "notebooks/10_muon_orthogonal.ipynb",
+      "notebook_sha256": "f285504fca452b9a4db89d83e820f600f9c3092536dd997b679408fa70c7b5d3"
+    }
+  ]
+}

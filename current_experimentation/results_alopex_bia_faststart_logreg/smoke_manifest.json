@@ -1,0 +1,164 @@
+{
+  "profile": {
+    "epochs": 3,
+    "train_subset": 12000,
+    "batch_size": 256,
+    "eval_batch_size": 1024
+  },
+  "run": {
+    "seed": 1523,
+    "val_size": 5000,
+    "device": "cuda",
+    "data_dir": "./data",
+    "results_dir": "./results_alopex_bia_faststart_logreg",
+    "num_workers": 2,
+    "run_adamw": true,
+    "run_bia_adam_reference": true,
+    "run_historical_raw_alopex_b": true,
+    "run_faststart": true,
+    "run_faststart_geometric": true,
+    "run_gradient_audit": true
+  },
+  "faststart": {
+    "name": "alopex_bia_faststart",
+    "geometric": false,
+    "label_smoothing": 0.0,
+    "hadamard_size": 16,
+    "k_schedule": [
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    "sigma_start": 0.08,
+    "sigma_final": 0.015,
+    "sigma_min": 0.001,
+    "rho": 0.9,
+    "beta_credit": 0.98,
+    "preview_clip": 4.0,
+    "actual_mix": 0.2,
+    "actual_clip": 3.0,
+    "temp_start": 1.5,
+    "temp_final": 0.35,
+    "probability_gain": 1.0,
+    "exploration_floor": 0.05,
+    "move_rel_start": 0.015,
+    "move_final_frac": 0.2,
+    "min_weight_step": 5e-05,
+    "min_bias_step": 5e-05,
+    "outcome_beta": 0.95,
+    "accept_mode": "metropolis",
+    "uphill_acceptance": 0.1,
+    "loss_temperature": 1.0,
+    "geometry_beta": 0.98,
+    "geometry_damping": 0.001,
+    "geometry_max_condition": 100.0
+  },
+  "faststart_geometric": {
+    "name": "alopex_bia_faststart_geometric",
+    "geometric": true,
+    "label_smoothing": 0.0,
+    "hadamard_size": 16,
+    "k_schedule": [
+      [
+        1,
+        16
+      ],
+      [
+        2,
+        16
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        10,
+        4
+      ]
+    ],
+    "sigma_start": 0.08,
+    "sigma_final": 0.015,
+    "sigma_min": 0.001,
+    "rho": 0.9,
+    "beta_credit": 0.98,
+    "preview_clip": 4.0,
+    "actual_mix": 0.2,
+    "actual_clip": 3.0,
+    "temp_start": 1.5,
+    "temp_final": 0.35,
+    "probability_gain": 1.0,
+    "exploration_floor": 0.05,
+    "move_rel_start": 0.015,
+    "move_final_frac": 0.2,
+    "min_weight_step": 5e-05,
+    "min_bias_step": 5e-05,
+    "outcome_beta": 0.95,
+    "accept_mode": "metropolis",
+    "uphill_acceptance": 0.1,
+    "loss_temperature": 1.0,
+    "geometry_beta": 0.98,
+    "geometry_damping": 0.001,
+    "geometry_max_condition": 100.0
+  }
+}

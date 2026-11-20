@@ -1,0 +1,7 @@
+{
+  "core_matches_notebook_verbatim": true,
+  "cyclic_coverage_128_steps_passed": true,
+  "actuator_matches_bias_excluded_adamw_20_steps": true,
+  "actuator_max_absolute_error": 2.9802322387695312e-08,
+  "autograd_used": false
+}

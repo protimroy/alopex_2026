@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "methods": {
+    "hfd": {
+      "seconds_per_step": 0.04950514899974223,
+      "examples_per_second": 2585.589632316155,
+      "compute_only_50_epoch_hours": 0.2681528904152704,
+      "peak_allocated_mib": 437.36474609375,
+      "peak_reserved_mib": 2204.0,
+      "parameters": 5518346
+    },
+    "adamw": {
+      "seconds_per_step": 0.011149881669552997,
+      "examples_per_second": 11479.94245979577,
+      "compute_only_50_epoch_hours": 0.0603951923767454,
+      "peak_allocated_mib": 122.98046875,
+      "peak_reserved_mib": 140.0,
+      "parameters": 5518346
+    }
+  },
+  "batch_size": 128,
+  "warmup_steps": 2,
+  "timed_steps": 3,
+  "rank_per_layer": 16,
+  "rank_fraction": 0.03125,
+  "injected_channels": 256,
+  "tangent_dense_matmul_flops_per_step": 129184563200,
+  "flop_scope": "Analytic tangent dense products only; multiply-add counts as 2. Excludes primal, elementwise JVP, reconstruction and optimizer.",
+  "note": "Repeated training batch; compute estimate excludes loading and evaluation.",
+  "identity": {
+    "case": "depth16",
+    "shape": [
+      512,
+      16
+    ],
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "scaling_sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801"
+    },
+    "config": {
+      "estimator": "control_variate",
+      "rank": 16,
+      "lr": 0.001,
+      "prior_rate": 1.0,
+      "correction": false
+    }
+  }
+}

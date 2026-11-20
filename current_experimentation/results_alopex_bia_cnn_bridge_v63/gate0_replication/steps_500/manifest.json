@@ -1,0 +1,81 @@
+{
+  "gate": "Gate 0-R locked v62 seed replication",
+  "locked_protocol": {
+    "source_notebook": "alopex_bia_cnn_bridge_v62_gate0_repair.ipynb",
+    "source_results": "results_alopex_bia_cnn_bridge_v62/gate0_repair/steps_500",
+    "data_seed": 1523,
+    "init_seeds": [
+      1523,
+      1701,
+      2027,
+      2401,
+      2801
+    ],
+    "steps": 500,
+    "batch_size": 256,
+    "architecture": "width-32, GroupNorm, tanh residual branches, 4x4 spatial head, no BatchNorm/dropout",
+    "adamw_lr": 0.003,
+    "preview_relative_schedule": [
+      0.01,
+      0.0025
+    ],
+    "bia_adam": {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "credit_clip": 3.0,
+      "cap_schedule": [
+        0.001,
+        0.00025
+      ]
+    },
+    "logical_loss_budget_forward_only": 26000
+  },
+  "steps": 500,
+  "data_seed": 1523,
+  "init_seeds": [
+    1523,
+    1701,
+    2027,
+    2401,
+    2801
+  ],
+  "success_criteria": {
+    "adamw": "mean accuracy >= .95 and minimum >= .90",
+    "preview": "mean accuracy >= .90, minimum >= .80, maximum drawdown <= .10",
+    "bia_adam": "mean accuracy >= .35, minimum >= .25, maximum drawdown <= .10"
+  },
+  "config": {
+    "width": 32,
+    "groups": 4,
+    "spatial_modes": 1,
+    "probes_per_step": 16,
+    "sigma_relative_rms": 0.03,
+    "sigma_rms_min": 0.0001,
+    "label_smoothing": 0.0,
+    "deterministic_lr": 0.002,
+    "head_lr": 0.002,
+    "adam_beta1": 0.8,
+    "adam_beta2": 0.995,
+    "adam_epsilon": 1e-08,
+    "max_relative_step": 0.01,
+    "faststart_immediate_weight": 0.25,
+    "faststart_preview_rho": 0.82,
+    "faststart_actual_rho": 0.94,
+    "faststart_actual_mix": 0.0,
+    "faststart_energy_start": 0.6,
+    "faststart_energy_final": 0.5,
+    "faststart_exploration_fraction": 0.01,
+    "faststart_probability_gain": 3.0,
+    "faststart_temperature_start": 0.75,
+    "faststart_temperature_final": 0.18,
+    "faststart_amplitude_floor": 0.25,
+    "faststart_move_relative_start": 0.01,
+    "faststart_move_final_fraction": 0.25,
+    "faststart_target_acceptance": 0.7,
+    "faststart_radius_rate": 0.12,
+    "faststart_radius_min": 0.25,
+    "faststart_radius_max": 8.0,
+    "uphill_acceptance": 0.0,
+    "loss_temperature": 1.0
+  }
+}

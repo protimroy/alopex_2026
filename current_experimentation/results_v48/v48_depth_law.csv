@@ -1,0 +1,4 @@
+head_mode,depth,log2_depth,n_seeds,best_acc_mean,best_acc_std,final_acc_mean,final_acc_std,replay_units_mean,elapsed_sec_mean
+full_corr,1,0.0,1,0.9008,,0.9003,,220240.0,29.132995128631592
+full_corr,4,2.0,1,0.891,,0.8898,,304840.0,32.20850658416748
+full_corr,8,3.0,1,0.8937,,0.891,,512360.0,40.366119384765625

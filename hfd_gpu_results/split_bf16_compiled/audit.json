@@ -1,0 +1,664 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "mode": "split_bf16",
+    "compiled": true,
+    "width": 512,
+    "depth": 32,
+    "rank": 16,
+    "tf32": false,
+    "bf16_reduced_precision_reduction": false,
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080"
+  },
+  "passed": true,
+  "reference": "strict FP32 forward transport; no oracle credit",
+  "initial_jvps": {
+    "layers": [
+      {
+        "layer": 0,
+        "cosine": 1.0,
+        "relative_error": 5.025505288358545e-06,
+        "norm_ratio": 0.9999997019767761
+      },
+      {
+        "layer": 1,
+        "cosine": 1.0,
+        "relative_error": 4.929750957671786e-06,
+        "norm_ratio": 0.9999995827674866
+      },
+      {
+        "layer": 2,
+        "cosine": 1.0,
+        "relative_error": 4.714017904916545e-06,
+        "norm_ratio": 0.9999991655349731
+      },
+      {
+        "layer": 3,
+        "cosine": 1.0,
+        "relative_error": 4.547341632132884e-06,
+        "norm_ratio": 0.9999997615814209
+      },
+      {
+        "layer": 4,
+        "cosine": 0.9999999403953552,
+        "relative_error": 4.296890892874217e-06,
+        "norm_ratio": 0.9999998211860657
+      },
+      {
+        "layer": 5,
+        "cosine": 1.0,
+        "relative_error": 4.577320396492723e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 6,
+        "cosine": 1.0,
+        "relative_error": 3.719070264196489e-06,
+        "norm_ratio": 0.9999998211860657
+      },
+      {
+        "layer": 7,
+        "cosine": 1.0,
+        "relative_error": 4.214524778944906e-06,
+        "norm_ratio": 0.9999997019767761
+      },
+      {
+        "layer": 8,
+        "cosine": 1.0,
+        "relative_error": 3.819474841293413e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 9,
+        "cosine": 1.0,
+        "relative_error": 4.058286322106142e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 10,
+        "cosine": 1.0,
+        "relative_error": 3.833557457255665e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 11,
+        "cosine": 0.9999999403953552,
+        "relative_error": 3.359978791195317e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 12,
+        "cosine": 1.0,
+        "relative_error": 3.4520351164246676e-06,
+        "norm_ratio": 0.9999995827674866
+      },
+      {
+        "layer": 13,
+        "cosine": 1.0,
+        "relative_error": 3.274943992437329e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 14,
+        "cosine": 0.9999999403953552,
+        "relative_error": 3.2785644634714117e-06,
+        "norm_ratio": 1.000000238418579
+      },
+      {
+        "layer": 15,
+        "cosine": 1.0,
+        "relative_error": 3.15232955472311e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 16,
+        "cosine": 1.0,
+        "relative_error": 2.8959198061784264e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 17,
+        "cosine": 1.0,
+        "relative_error": 2.634456222949666e-06,
+        "norm_ratio": 0.9999997615814209
+      },
+      {
+        "layer": 18,
+        "cosine": 0.9999998807907104,
+        "relative_error": 2.7315127226756886e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 19,
+        "cosine": 1.0,
+        "relative_error": 2.693474698389764e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 20,
+        "cosine": 1.0,
+        "relative_error": 2.4460741769871674e-06,
+        "norm_ratio": 0.9999998211860657
+      },
+      {
+        "layer": 21,
+        "cosine": 1.0000001192092896,
+        "relative_error": 2.244073812107672e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 22,
+        "cosine": 1.0,
+        "relative_error": 2.384249455644749e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 23,
+        "cosine": 1.0,
+        "relative_error": 2.080706053675385e-06,
+        "norm_ratio": 0.9999999403953552
+      },
+      {
+        "layer": 24,
+        "cosine": 1.0,
+        "relative_error": 1.972034624486696e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 25,
+        "cosine": 0.9999999403953552,
+        "relative_error": 1.7824162341639749e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 26,
+        "cosine": 1.0,
+        "relative_error": 1.5740324670332484e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 27,
+        "cosine": 1.0,
+        "relative_error": 1.4474088629867765e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 28,
+        "cosine": 1.0,
+        "relative_error": 1.237220089933544e-06,
+        "norm_ratio": 0.9999999403953552
+      },
+      {
+        "layer": 29,
+        "cosine": 0.9999998807907104,
+        "relative_error": 1.0021291245720931e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 30,
+        "cosine": 1.0,
+        "relative_error": 7.938966746223741e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 31,
+        "cosine": 1.0,
+        "relative_error": 6.829675669450808e-08,
+        "norm_ratio": 1.0
+      }
+    ],
+    "max_relative_error": 5.025505288358545e-06,
+    "min_cosine": 0.9999998807907104
+  },
+  "trained_checkpoint_jvps": {
+    "checkpoint": "/home/protim/Documents/alopex_2026/hfd_jp_fp32_depth_results/depth32_hfd_1523_final.pt",
+    "sha256": "8cf36cc48c7da86e2ded10db142aecdb26001c128985803787ed2e83f89875bd",
+    "layers": [
+      {
+        "layer": 0,
+        "cosine": 1.0,
+        "relative_error": 1.8718783394433558e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 1,
+        "cosine": 1.0,
+        "relative_error": 1.7991789036386763e-06,
+        "norm_ratio": 0.9999998211860657
+      },
+      {
+        "layer": 2,
+        "cosine": 1.0,
+        "relative_error": 1.7863900438896962e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 3,
+        "cosine": 1.0,
+        "relative_error": 1.8905034266936127e-06,
+        "norm_ratio": 0.9999997019767761
+      },
+      {
+        "layer": 4,
+        "cosine": 1.0,
+        "relative_error": 1.7569028614161653e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 5,
+        "cosine": 1.0,
+        "relative_error": 1.8105347407981753e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 6,
+        "cosine": 1.0,
+        "relative_error": 1.6198362118302612e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 7,
+        "cosine": 0.9999998807907104,
+        "relative_error": 1.5958898984536063e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 8,
+        "cosine": 1.0,
+        "relative_error": 1.4722270407219185e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 9,
+        "cosine": 0.9999999403953552,
+        "relative_error": 1.727292442410544e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 10,
+        "cosine": 1.0000001192092896,
+        "relative_error": 1.5425315496031544e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 11,
+        "cosine": 1.0,
+        "relative_error": 1.4708466551383026e-06,
+        "norm_ratio": 0.9999998211860657
+      },
+      {
+        "layer": 12,
+        "cosine": 0.9999999403953552,
+        "relative_error": 1.450896206733887e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 13,
+        "cosine": 1.0,
+        "relative_error": 1.5713029597463901e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 14,
+        "cosine": 1.0,
+        "relative_error": 1.2584905562107451e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 15,
+        "cosine": 1.0,
+        "relative_error": 1.490295630901528e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 16,
+        "cosine": 1.0,
+        "relative_error": 1.3219503216532758e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      {
+        "layer": 17,
+        "cosine": 1.0,
+        "relative_error": 1.2824856412407826e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 18,
+        "cosine": 1.0,
+        "relative_error": 1.2294839280002634e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 19,
+        "cosine": 0.9999998807907104,
+        "relative_error": 1.2174139101261972e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 20,
+        "cosine": 1.0,
+        "relative_error": 1.1832872814920847e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 21,
+        "cosine": 1.0000001192092896,
+        "relative_error": 1.1559702670638217e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 22,
+        "cosine": 1.0,
+        "relative_error": 1.2904768027510727e-06,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 23,
+        "cosine": 0.9999998807907104,
+        "relative_error": 1.1029158031305997e-06,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 24,
+        "cosine": 1.0,
+        "relative_error": 9.900867325995932e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 25,
+        "cosine": 1.0,
+        "relative_error": 9.824724429563503e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 26,
+        "cosine": 1.0,
+        "relative_error": 8.584344755036e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 27,
+        "cosine": 1.0,
+        "relative_error": 8.438146892331133e-07,
+        "norm_ratio": 0.9999998807907104
+      },
+      {
+        "layer": 28,
+        "cosine": 1.0,
+        "relative_error": 7.215624577838753e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 29,
+        "cosine": 1.0,
+        "relative_error": 6.298911330304691e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 30,
+        "cosine": 0.9999998807907104,
+        "relative_error": 4.318987123497209e-07,
+        "norm_ratio": 1.0
+      },
+      {
+        "layer": 31,
+        "cosine": 1.0,
+        "relative_error": 5.486926113462687e-08,
+        "norm_ratio": 1.0
+      }
+    ],
+    "max_relative_error": 1.8905034266936127e-06,
+    "min_cosine": 0.9999998807907104
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "gradient": {
+        "cosine": 0.9999998211860657,
+        "relative_error": 0.0,
+        "norm_ratio": 1.0
+      },
+      "update": {
+        "cosine": 0.9999998807907104,
+        "relative_error": 0.0,
+        "norm_ratio": 1.0
+      },
+      "trajectory_delta": {
+        "cosine": 0.9999998807907104,
+        "relative_error": 0.0,
+        "norm_ratio": 1.0
+      },
+      "parameters": {
+        "cosine": 1.0,
+        "relative_error": 0.0,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 1.9415872429817682e-06,
+        "norm_ratio": 0.9999999403953552
+      }
+    },
+    {
+      "step": 2,
+      "gradient": {
+        "cosine": 1.0000001192092896,
+        "relative_error": 1.492922365287086e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      "update": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 0.00033847009763121605,
+        "norm_ratio": 1.0
+      },
+      "trajectory_delta": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 0.00033815810456871986,
+        "norm_ratio": 1.0
+      },
+      "parameters": {
+        "cosine": 1.0,
+        "relative_error": 8.429026820522267e-06,
+        "norm_ratio": 1.0000001192092896
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 1.9435874492046423e-06,
+        "norm_ratio": 0.9999999403953552
+      }
+    },
+    {
+      "step": 3,
+      "gradient": {
+        "cosine": 1.0,
+        "relative_error": 4.2748841224238276e-05,
+        "norm_ratio": 1.0000026226043701
+      },
+      "update": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 0.00012004077871097252,
+        "norm_ratio": 1.0
+      },
+      "trajectory_delta": {
+        "cosine": 1.0,
+        "relative_error": 0.00021863114670850337,
+        "norm_ratio": 0.9999998807907104
+      },
+      "parameters": {
+        "cosine": 1.0,
+        "relative_error": 8.773856279731262e-06,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 5.785284884041175e-06,
+        "norm_ratio": 0.9999997615814209
+      }
+    },
+    {
+      "step": 4,
+      "gradient": {
+        "cosine": 1.0,
+        "relative_error": 4.553938197204843e-05,
+        "norm_ratio": 1.0000001192092896
+      },
+      "update": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 7.549589645350352e-05,
+        "norm_ratio": 1.000000238418579
+      },
+      "trajectory_delta": {
+        "cosine": 1.0,
+        "relative_error": 0.00017179307178594172,
+        "norm_ratio": 1.0
+      },
+      "parameters": {
+        "cosine": 1.0000001192092896,
+        "relative_error": 8.9436753114569e-06,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 8.79188701219391e-06,
+        "norm_ratio": 0.9999998807907104
+      }
+    },
+    {
+      "step": 5,
+      "gradient": {
+        "cosine": 1.0,
+        "relative_error": 4.1605169826652855e-05,
+        "norm_ratio": 0.9999999403953552
+      },
+      "update": {
+        "cosine": 1.0,
+        "relative_error": 6.758750532753766e-05,
+        "norm_ratio": 0.9999997019767761
+      },
+      "trajectory_delta": {
+        "cosine": 1.0,
+        "relative_error": 0.0001466510584577918,
+        "norm_ratio": 1.0000001192092896
+      },
+      "parameters": {
+        "cosine": 1.0,
+        "relative_error": 9.126385521085467e-06,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 9.139544090430718e-06,
+        "norm_ratio": 1.0000001192092896
+      }
+    },
+    {
+      "step": 6,
+      "gradient": {
+        "cosine": 1.0,
+        "relative_error": 3.9038670365698636e-05,
+        "norm_ratio": 1.0000020265579224
+      },
+      "update": {
+        "cosine": 1.0,
+        "relative_error": 6.198756454978138e-05,
+        "norm_ratio": 0.9999995231628418
+      },
+      "trajectory_delta": {
+        "cosine": 1.0,
+        "relative_error": 0.00012951467942912132,
+        "norm_ratio": 1.0000001192092896
+      },
+      "parameters": {
+        "cosine": 1.0000001192092896,
+        "relative_error": 9.334008609584998e-06,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 8.739583790884353e-06,
+        "norm_ratio": 1.0000001192092896
+      }
+    },
+    {
+      "step": 7,
+      "gradient": {
+        "cosine": 1.0000001192092896,
+        "relative_error": 5.106249955133535e-05,
+        "norm_ratio": 1.000002384185791
+      },
+      "update": {
+        "cosine": 1.0,
+        "relative_error": 5.8073390391655266e-05,
+        "norm_ratio": 1.0000001192092896
+      },
+      "trajectory_delta": {
+        "cosine": 0.9999998807907104,
+        "relative_error": 0.00011754219303838909,
+        "norm_ratio": 1.0000001192092896
+      },
+      "parameters": {
+        "cosine": 1.0,
+        "relative_error": 9.52564187173266e-06,
+        "norm_ratio": 0.9999999403953552
+      },
+      "priors": {
+        "cosine": 0.9999998807907104,
+        "relative_error": 8.729146429686807e-06,
+        "norm_ratio": 1.0
+      }
+    },
+    {
+      "step": 8,
+      "gradient": {
+        "cosine": 1.0,
+        "relative_error": 8.211179374484345e-05,
+        "norm_ratio": 1.0000085830688477
+      },
+      "update": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 6.0946211306145415e-05,
+        "norm_ratio": 1.000000238418579
+      },
+      "trajectory_delta": {
+        "cosine": 0.9999999403953552,
+        "relative_error": 0.00010876329179154709,
+        "norm_ratio": 1.0
+      },
+      "parameters": {
+        "cosine": 1.0000001192092896,
+        "relative_error": 9.727828000904992e-06,
+        "norm_ratio": 1.0
+      },
+      "priors": {
+        "cosine": 1.0,
+        "relative_error": 9.233639502781443e-06,
+        "norm_ratio": 1.0000001192092896
+      }
+    }
+  ],
+  "batch_hashes": [
+    "e28a71c6f23350921d55bdc3ecb56539cb67572d1052b80f8e5f1ddc5f378a14",
+    "001c94dc3a16533c90c8d4f4254df50a65ff6374eaca162800b036a94023c145",
+    "bf4ca88b15dc7b040ebd6b0d185856ef8738828608d0ca5ed3b7164ea2ba3b65",
+    "f72f5e5529f9c81942152232a13a8ad43855126012cfcb9cb0fed7d725672a9f"
+  ],
+  "thresholds": {
+    "jvp_relative_error": 0.001,
+    "jvp_cosine": 0.9999,
+    "gradient_and_prior_relative_error": 0.01,
+    "update_and_trajectory_relative_error": 0.02
+  },
+  "scope": "Numerical fidelity only, not evidence of unchanged 50-epoch accuracy."
+}

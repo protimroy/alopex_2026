@@ -1,0 +1,13 @@
+{
+  "date": "2026-09-08",
+  "packaging_gpu_runs": 0,
+  "hfd_cpu_audit_passed": true,
+  "fs2t_cpu_audit_passed": true,
+  "public_hfd_provenance_passed": true,
+  "primary_default_notebooks_passed": true,
+  "recipe_freshness_tests_passed": true,
+  "demo_equation_fixtures_passed": true,
+  "browser_rendering_tested": false,
+  "fs2t_real_data_quality_validated": false,
+  "latest_gpu_chain_full_training_validated": false
+}

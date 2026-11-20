@@ -1,0 +1,1956 @@
+{
+  "identity": {
+    "sources": {
+      "hfd_jp_scaling.py": "cf4aa91e01fcb3abe13516774a488f75668ab48fcead337e5914f0c7d7d0b539",
+      "hfd_jp_scaling_oracle.py": "51cfcaed48f72b48b7a21375e67fa108fd1df8f62f20ec39da06c9179139d801",
+      "hfd_gpu.py": "b0b2d056fafc2895f8da897e20868c0d1a528de535e4f89fa84cbf06c2f16220",
+      "hfd_gpu_core.py": "4c5118d41b966ab1e32d8732ed3ad7db5c9b6775404d6bebb098bdfe3ca02f72",
+      "hfd_custom.py": "15abcfc740e7f0a4040008e966aecf4574fbc3141dd3c63c597506e82587e342",
+      "hfd_triton_core.py": "aa51f0575d2eaa453ead0061b280b4e9806fb23df36f2b8b2b0801aa22be4f82",
+      "hfd_fused.py": "940174b68c7db94e1a5382e8b9e50cd7a2fdacb2f875c0e6d0355c95dffbeadf",
+      "hfd_fused_core.py": "a8fe1920f0a22dae577e8bd5becea0fcb7faf6f50dbff663464ff33d1765b875",
+      "hfd_graph.py": "08ea32d9e450692ccacc6d4054f6431bb6eca8b6ea6200dae8f3c067c7da1324",
+      "hfd_graph_core.py": "6a0ff8dc4b97d415444aa0636253a6efcfb91c017f6a53723b0cf3970a19951f",
+      "hfd_fair.py": "6eef2e2dd39c37d58199a1ccfe8c52f14b7b7a4949871c545f1f835080bd2c99",
+      "hfd_adamw_systems.py": "c3afbe325447d106aad986b363459a5ec4d65d7a7cf553e1e2dc22a00720ef88",
+      "hfd_half.py": "16452baa573b3cf4dcb881424a30f05e35bba7d1dd72c16eb6449356d7a89e39",
+      "hfd_half_core.py": "adfa70a24682b3a53d3ec3572dec2e197fa654d71a2108167d810adef2d3b65d",
+      "hfd_sample.py": "1eb224df6c55c0a84965e5c7fdcc9bc89c22f5530e3515f6b893fd05927c48df",
+      "hfd_sample_core.py": "65201433ea33c60965303e538951308157392641a1ff83384c13be48fd37626a"
+    },
+    "canonical_sources": {
+      "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+      "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+      "hfd_final_cifar10.py": "6e7f9205464a3942b5a10c6d68a775d32c3819864712c56b9e9f27cea7a1fdaf",
+      "hfd_final_oracle_diagnostics.py": "da65eedaea8ef93e46ba95de3ff897d7e0d4606dd5899fe7ae7da0680fa77c41"
+    },
+    "torch": "2.12.0+cu130",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "width": 512,
+    "depth": 32,
+    "batch": 128,
+    "rank": 16,
+    "tf32": false,
+    "policy": "FP32 primals, normalization, tangent bank, accumulation, priors and Adam state; FP16 residual GEMM operands only; FP32 head; TF32 off",
+    "adamw_fusion": true,
+    "graph_replay_available_to_both": true,
+    "backend": "hfd_jp_sample16_experimental",
+    "experimental": true,
+    "measurement_examples": 16,
+    "training_examples": 128,
+    "sampling": "uniform without replacement, independent RNG, fresh each step",
+    "calibration": {
+      "seeds": [
+        1519,
+        1520
+      ],
+      "epochs": 20,
+      "maximum_degradation_vs_full_hfd_pp": 1.0
+    },
+    "estimator": "biased learned credit predictor; unbiased subsample mean of current minibatch prior measurement only"
+  },
+  "passed": true,
+  "cases": [
+    {
+      "measurement_examples": 128,
+      "rows": [
+        {
+          "step": 1,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 2,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 3,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.0,
+              "relative_error": 0.0,
+              "norm_ratio": 0.0
+            },
+            "priors": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 0.0,
+              "relative_error": 0.0,
+              "norm_ratio": 0.0
+            }
+          }
+        },
+        {
+          "step": 4,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 5,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 6,
+          "indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "full_sample_anchor": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        }
+      ],
+      "measurement_errors": [
+        {
+          "cosine": 1.0,
+          "relative_error": 3.2484607004334975e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.424790122608101e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.2866620358618093e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.439469082877622e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.387094125173462e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.503236598589865e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.324797717141337e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4416848393448163e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.269013575391e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.5529984643289936e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4201445942017017e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3489939710307226e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3252771913794277e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.331672644435457e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.477397854112496e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3455313541708165e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.2850533671080484e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.471919001185597e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.39694310014238e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.555218768269697e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3720993997121695e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.1843921988183865e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.515071966830874e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.361035396665102e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.423596979246213e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.3377517638655263e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.2784762993287586e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.079273085404566e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.316924903629115e-07,
+          "norm_ratio": 0.9999998807907104
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.1489369689552404e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.501210699141666e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.706836366745847e-07,
+          "norm_ratio": 1.0
+        }
+      ],
+      "capture_state_preserved": true,
+      "sampling_sequence_verified": true,
+      "forward_guard_active": true,
+      "checkpoint_sha256": null
+    },
+    {
+      "measurement_examples": 16,
+      "rows": [
+        {
+          "step": 1,
+          "indices": [
+            32,
+            68,
+            48,
+            66,
+            54,
+            117,
+            88,
+            89,
+            114,
+            14,
+            5,
+            10,
+            71,
+            0,
+            79,
+            97
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 2,
+          "indices": [
+            30,
+            24,
+            87,
+            32,
+            107,
+            121,
+            72,
+            77,
+            8,
+            45,
+            53,
+            2,
+            34,
+            119,
+            25,
+            9
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998211860657,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 3,
+          "indices": [
+            74,
+            73,
+            20,
+            62,
+            22,
+            75,
+            10,
+            58,
+            109,
+            50,
+            38,
+            45,
+            118,
+            87,
+            42,
+            81
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.0,
+              "relative_error": 0.0,
+              "norm_ratio": 0.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 0.9999998211860657,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 4,
+          "indices": [
+            116,
+            41,
+            76,
+            18,
+            10,
+            90,
+            107,
+            111,
+            20,
+            125,
+            84,
+            93,
+            108,
+            83,
+            43,
+            11
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 5,
+          "indices": [
+            123,
+            117,
+            83,
+            10,
+            42,
+            46,
+            3,
+            96,
+            48,
+            124,
+            36,
+            21,
+            75,
+            32,
+            107,
+            18
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 6,
+          "indices": [
+            14,
+            111,
+            55,
+            101,
+            112,
+            86,
+            92,
+            78,
+            24,
+            77,
+            45,
+            41,
+            83,
+            53,
+            74,
+            44
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        }
+      ],
+      "measurement_errors": [
+        {
+          "cosine": 1.0,
+          "relative_error": 3.2484607004334975e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.424790122608101e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.2866620358618093e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.439469082877622e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.387094125173462e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.503236598589865e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.324797717141337e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4416848393448163e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.269013575391e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.5529984643289936e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4201445942017017e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3489939710307226e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3252771913794277e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.331672644435457e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.477397854112496e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3455313541708165e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.2850533671080484e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.471919001185597e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.39694310014238e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.555218768269697e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3720993997121695e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.1843921988183865e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.515071966830874e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.361035396665102e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.423596979246213e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.3377517638655263e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.2784762993287586e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.079273085404566e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.316924903629115e-07,
+          "norm_ratio": 0.9999998807907104
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.1489369689552404e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.501210699141666e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.706836366745847e-07,
+          "norm_ratio": 1.0
+        }
+      ],
+      "capture_state_preserved": true,
+      "sampling_sequence_verified": true,
+      "forward_guard_active": true,
+      "checkpoint_sha256": null
+    },
+    {
+      "measurement_examples": 16,
+      "rows": [
+        {
+          "step": 1,
+          "indices": [
+            32,
+            68,
+            48,
+            66,
+            54,
+            117,
+            88,
+            89,
+            114,
+            14,
+            5,
+            10,
+            71,
+            0,
+            79,
+            97
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.000000238418579,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 0.9999998807907104,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 2,
+          "indices": [
+            30,
+            24,
+            87,
+            32,
+            107,
+            121,
+            72,
+            77,
+            8,
+            45,
+            53,
+            2,
+            34,
+            119,
+            25,
+            9
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 3,
+          "indices": [
+            74,
+            73,
+            20,
+            62,
+            22,
+            75,
+            10,
+            58,
+            109,
+            50,
+            38,
+            45,
+            118,
+            87,
+            42,
+            81
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.0,
+              "relative_error": 0.0,
+              "norm_ratio": 0.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 4,
+          "indices": [
+            116,
+            41,
+            76,
+            18,
+            10,
+            90,
+            107,
+            111,
+            20,
+            125,
+            84,
+            93,
+            108,
+            83,
+            43,
+            11
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 0.9999999403953552,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 5,
+          "indices": [
+            123,
+            117,
+            83,
+            10,
+            42,
+            46,
+            3,
+            96,
+            48,
+            124,
+            36,
+            21,
+            75,
+            32,
+            107,
+            18
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        },
+        {
+          "step": 6,
+          "indices": [
+            14,
+            111,
+            55,
+            101,
+            112,
+            86,
+            92,
+            78,
+            24,
+            77,
+            45,
+            41,
+            83,
+            53,
+            74,
+            44
+          ],
+          "metrics": {
+            "update": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "priors": {
+              "cosine": 1.0,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            },
+            "moments": {
+              "cosine": 1.0000001192092896,
+              "relative_error": 0.0,
+              "norm_ratio": 1.0
+            }
+          }
+        }
+      ],
+      "measurement_errors": [
+        {
+          "cosine": 1.0,
+          "relative_error": 3.559621859494655e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.434824975556694e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.576437279662059e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.819712901531602e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.276996949352906e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.683502711737674e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.4477864119253354e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4429038464622863e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3886388450810045e-07,
+          "norm_ratio": 0.9999999403953552
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.5465387782096514e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.356528850417817e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.351603368173528e-07,
+          "norm_ratio": 1.0000001192092896
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.278756253166648e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.60760054718412e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.310593399419304e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.5638242934510345e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.554723662091419e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.7556407050942653e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4044060726046155e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.4126838954762206e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.4995400710613467e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.7913866890448844e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.7346040926422575e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.5096172723569907e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.3773585528251715e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.5296488931635395e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.616381150095549e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.599864157877164e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0,
+          "relative_error": 3.5962011679657735e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999999403953552,
+          "relative_error": 3.4267188198100484e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 1.0000001192092896,
+          "relative_error": 3.4582478747324785e-07,
+          "norm_ratio": 1.0
+        },
+        {
+          "cosine": 0.9999998807907104,
+          "relative_error": 3.195081887952256e-07,
+          "norm_ratio": 1.0
+        }
+      ],
+      "capture_state_preserved": true,
+      "sampling_sequence_verified": true,
+      "forward_guard_active": true,
+      "checkpoint_sha256": "8cf36cc48c7da86e2ded10db142aecdb26001c128985803787ed2e83f89875bd"
+    }
+  ],
+  "parent_audit_sha256": "467f89ed1e3000b4f1d880233039abbbd25efc53bd1147af38dd06287bc1c85a",
+  "scope": "Implementation correctness; subsampling is intentionally not required to match full-batch training trajectories"
+}

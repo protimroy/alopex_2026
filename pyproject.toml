@@ -1,0 +1,21 @@
+[project]
+name = "alopex-2026"
+version = "0.1.0"
+description = "Correlative optimization research workspace: activation-space interventions, learned-credit diagnostics, and gated black-box residual overlays."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "attrs==26.1.0",
+    "duckdb==1.5.5",
+    "fastjsonschema==2.21.2",
+    "ipykernel>=7.2.0",
+    "jsonschema==4.26.0",
+    "matplotlib>=3.10.9",
+    "numpy>=2.2.6",
+    "pandas>=2.2.3",
+    "pyarrow>=25.0.0",
+    "scikit-learn>=1.7.2",
+    "torch>=2.12.0",
+    "torchvision>=0.27.0",
+    "tqdm>=4.68.4",
+]

@@ -1,0 +1,22 @@
+{
+  "version": "backprop-free-review-v1",
+  "date": "2026-09-08",
+  "scope": "Archived output verification and exploratory statistical review; no new GPU experiments",
+  "files": {
+    "FUTURE_WORK.md": "07034ba38eb095711a7bd79a9a30b348c9775212040482bc19117c168697f868",
+    "README.md": "251ee81591e5a8d324203d1dfdc2631612e8bf66719c83f510e702326a4ca7f9",
+    "REVIEW.md": "1b005d10086aa09c839745f678e1ac2e3c02a790812b053f2956090ea9d1d9fe",
+    "frozen/backprop_free_v1.zip": "c701c577a84f35537ce4f1b2d9a744c4af1a505f6dd75a591c047125448aa61c",
+    "frozen/backprop_free_v1.zip.sha256": "f832b9d627f25c5d15897a3f50a3189790779b19d00972f8b45c60a798e7d828",
+    "frozen/v70_summary.csv": "926a2b8a3b71c53397f0da602cca87294c95b9f7352e49dbf31ba551ae7ddbba",
+    "review_statistics.py": "baa825eb3bb23fb8b10815d4093e8d86065c3d7988d7e731ce7427ce316286e0",
+    "statistics/checks.json": "42d2db6ab0c8e67da5987259cbb2f3d0095a119ea53791c241fddd00f161ea0c",
+    "statistics/paired_gaps.png": "66245ac1809265d2adc0a3460e8de4119e1df20b20438918bf077c5315fb2b84",
+    "statistics/paired_gaps.svg": "f8ba08ae186296f20bf03d38ab24bd17bcf71ab011629c611fd2308231a4927f",
+    "statistics/per_seed.csv": "ae8ce4bac4240423be644e6bdbfb800c70d5930b6e28864c37054e3cd2e9d646",
+    "statistics/statistics.json": "2e7fc371705487414c868e425d75c93816e5dc6f333c69636fbb7771d9578ea7",
+    "statistics/table.md": "3a166f3726118a6e1048d5534111d4f5e3ec9f494ecf80b21fe6e988375ed0ec",
+    "verify_review.py": "bf98832e74584882309b5bc9f15f40804cec24c667beaa1b65036e66a569b76f",
+    "workspace_consistency.json": "e392abd9c9b6938e0bf235f89a2fe7b916e38e845270f9784d9007367fa43976"
+  }
+}

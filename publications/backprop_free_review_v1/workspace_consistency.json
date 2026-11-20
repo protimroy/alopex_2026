@@ -1,0 +1,1127 @@
+{
+  "scope": "Selected workspace HFD source/result and FS2T audit files match the frozen release, accounting for documented public path redaction. No new GPU experiment output found in these result directories.",
+  "matched": 224,
+  "mismatches": [],
+  "files": [
+    {
+      "path": "current_experimentation/hfd_actuator.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_actuator_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_adamw_systems.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_bandwidth_sweep.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_batched.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_batched_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_batched_train.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_credit.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_credit_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_custom.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_directions.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_directions_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_fair.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_cifar10.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_evaluation.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_oracle_diagnostics.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_report.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_support.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_final_tests.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_fused.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_fused_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_gemmcache.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_gemmcache_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_gpu.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_gpu_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_graph.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_graph_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_half.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_half_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_indexed.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_indexed_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_jp_fp32_depth.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_jp_scaling.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_jp_scaling_oracle.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_lookahead.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_lookahead_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_normgroup.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_normgroup_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_primal.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_primal_adamw.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_primal_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_prior_diagnostic.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_prior_oracle.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_sample.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_sample_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_smoothing.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_sram.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_sram_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_tiles.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_tiles_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_timing_check.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_triton_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_tuned.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_tuned_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_twoacc.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_twoacc_core.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "current_experimentation/hfd_validation_checks.py",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "fs2t_release_results/audit_cpu.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_actuator_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_batched_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_batched_training_results/benchmark.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/final_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/frozen_systems.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/hfd_fair_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_batched_training_results/training_manifest.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_cifar10_bandwidth_results/audit.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_cifar10_results/audit.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_credit_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_custom_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_directions_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_fair_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_final_results/anchor_diagnostics.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_adamw.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_adamw_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_matched_lr.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_matched_lr_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_moment_corrected.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_moment_corrected_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_original.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_original_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_uniform16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_coordinate_uniform16_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_independent16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_independent16_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_cv16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_cv16_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_cv32.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_cv32_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_prior16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_jacobian_prior16_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_orthogonal16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cal_orthogonal16_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/calibration_completed.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/cpu_checks.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/diagnostic_gate.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/final_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/frozen_algorithm.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/geometry_diagnostics.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/hfd_final_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/research_protocol.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_final_results/scaling_benchmark.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_fused_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_gemmcache_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_gemmcache_results/benchmark.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_gemmcache_results/kernel_profile.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_graph_results/audit.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_half_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_indexed_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/audit_depth32.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/depth32_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/hfd_jp_scaling_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_fp32_depth_results/preflight_depth32.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/audit_depth16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/audit_depth32.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/audit_depth64.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/audit_width1024.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/audit_width2048.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/depth16_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/hfd_jp_scaling_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/preflight_depth16.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/preflight_depth32.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/preflight_depth64.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/preflight_width1024.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/preflight_width2048.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width1024_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_adamw_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1523.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1523_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1524.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1524_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1525.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_jp_scaling_results/width2048_hfd_1525_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_lookahead_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_normgroup_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_normgroup_results/benchmark.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_normgroup_results/kernel_profile.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_primal_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_sample_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_smoothing_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_adamw_1519.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_adamw_1519_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_adamw_1520.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_adamw_1520_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta025_1519.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta025_1519_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta025_1520.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta025_1520_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta1_1519.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta1_1519_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta1_1520.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/calibration_eta1_1520_progress.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/frozen_1519_epoch20.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/frozen_1519_epoch5.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/frozen_1520_epoch20.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/frozen_1520_epoch5.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/frozen_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_smoothing_results/smoothing_results.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_sram_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_tiles_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_tiles_results/tuning.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_tuned_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    },
+    {
+      "path": "hfd_tuned_results/tuning.json",
+      "matches": true,
+      "public_path_redacted": false
+    },
+    {
+      "path": "hfd_twoacc_results/audit.json",
+      "matches": true,
+      "public_path_redacted": true
+    }
+  ]
+}

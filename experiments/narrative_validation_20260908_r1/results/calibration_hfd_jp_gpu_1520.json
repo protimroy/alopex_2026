@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "identity": {
+    "experiment": {
+      "protocol_sha256": "e8c41f52b91a2e35ac039febec68b564f882a668adee28f852bdcd72159f5383",
+      "sources": {
+        "run_experiments.py": "40d88a6da02ed1922d030a83ac27fcc458603acf2e214b5240e2961162f6716f",
+        "forward_cs_control.py": "83de0f12a74d10ba36297eb52968562838eb7d5bd866d337f0e262fa4b8344c6",
+        "math_audit.py": "515490c97152b343a5cd914b64a5f7116d1764adf195da9878303450c12f6aa3"
+      },
+      "shared_sources": {
+        "hfd_final_core.py": "ad991b6c18005b4e2c61a68f62afb6befe548806245d1b640b52c375d181426d",
+        "hfd_final_support.py": "495e22277039e2d893585b2dbdad16383aa38be0120eb836e6e6884e0de1e29d",
+        "backprop_free_pair/fs2t_core.py": "e6753004df2b87733af0d25ee34ac8511670fb7bc84d693701f763f74b9180e9",
+        "backprop_free_pair/fs2t_audit.py": "5d7e09d4a7ce255e147a77a9948f0ddf594d10577daf0b513b8f12ff14ebef15",
+        "backprop_free_pair/paired_workflow.py": "1b2114bf88e8424c220c35cb972cbba047013dfe529050dac45cacba3dba66ce"
+      },
+      "torch": "2.12.0+cu130",
+      "gpu": "NVIDIA GeForce RTX 3080"
+    },
+    "method": "hfd_jp_gpu",
+    "seed": 1520,
+    "width": 512,
+    "hidden_stages": 7,
+    "batch": 128,
+    "horizon": "390 steps",
+    "label_smoothing": 0.05,
+    "res_scale": 0.5,
+    "gain": 0.001,
+    "hfd_measurement_examples": 16,
+    "hfd_rank": 16,
+    "calibration": true
+  },
+  "split": {
+    "split_seed": 1519,
+    "train": 45000,
+    "validation": 5000,
+    "official_test_used": false,
+    "split_sha256": "592e3d43bc622bd657abd881724439a8852e88f0e7bb106135e8db8568a3cc2d"
+  },
+  "initial_sha256": "31834c8dc99f4fa31417f8bdb59406438da347341e8f69f445b6a6874cf2e1a3",
+  "first_batch_sha256": "29d9d5d2ce488ca56f981237d265a3ec678075be1160ce2eb7ea9d5933275053",
+  "all_training_batches_sha256": "451ef96ecce4046ac1a95e11d5e6f274cda27df38337c21165e0941fda0e0e26",
+  "steps": 390,
+  "history": [
+    {
+      "epoch": 1,
+      "steps": 351,
+      "train_accuracy": 0.3478454415954416,
+      "train_ce": 1.9036836532446055,
+      "training_seconds": 6.723565494990908,
+      "evaluation_accuracy": 0.438,
+      "evaluation_ce": 1.59613642578125
+    },
+    {
+      "epoch": 2,
+      "steps": 390,
+      "train_accuracy": 0.4206730769230769,
+      "train_ce": 1.6843109008593438,
+      "training_seconds": 0.9779273229942191,
+      "evaluation_accuracy": 0.4408,
+      "evaluation_ce": 1.593788037109375
+    }
+  ],
+  "counts": {
+    "probe_forwards": 0,
+    "dual_forwards": 0,
+    "hfd_channels": 43680
+  },
+  "final": {
+    "accuracy": 0.4408,
+    "ce": 1.593788037109375,
+    "examples": 5000
+  },
+  "predictions_file": "calibration_hfd_jp_gpu_1520_predictions.pt",
+  "predictions_sha256": "99c97554292754f085c7e2981c20d44e3b419e16c834157b30f1665bd5b3e2f6",
+  "training_seconds": 7.701492817985127,
+  "total_seconds": 10.11245373901329,
+  "peak_process_allocated_mib": 163.80810546875,
+  "memory_scope": "Process peak; not isolated incremental optimizer memory",
+  "uses_reverse_mode_credit": false,
+  "forward_guard": true,
+  "early_hfd_historical_replication": false
+}

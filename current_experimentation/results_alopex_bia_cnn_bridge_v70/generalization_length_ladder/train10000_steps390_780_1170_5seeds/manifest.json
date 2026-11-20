@@ -1,0 +1,38 @@
+{
+  "objective": "test slower convergence versus lower ceiling; no tuning",
+  "source_notebook": "alopex_bia_cnn_bridge_v69_generalization_seed_replication.ipynb",
+  "data_split_seed": 1523,
+  "replicate_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "horizons": [
+    390,
+    780,
+    1170
+  ],
+  "train_examples": 10000,
+  "validation_examples": 5000,
+  "batch_size": 256,
+  "evaluation_every": 39,
+  "arms": [
+    "adamw_lr_3e-3",
+    "p1_f2_nosplit"
+  ],
+  "p1_locked": {
+    "split": false,
+    "actual_mix": 0.0,
+    "adaptive_radius": false,
+    "uphill_acceptance": 0.0,
+    "hard_cap": 0.001
+  },
+  "registered_signal": "P1/F2 mean improves >= 0.02 from 390 to 780 or 1170 steps without increased late drawdown",
+  "required_reporting": [
+    "accuracy_vs_steps",
+    "accuracy_vs_logical_loss_evaluations",
+    "accuracy_vs_elapsed_seconds"
+  ]
+}

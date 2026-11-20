@@ -1,0 +1,5 @@
+acceptance_fraction_mean,arm,category,final_train_accuracy_mean,final_train_accuracy_min,final_train_accuracy_std,hard_cap_applied_fraction_mean,logical_loss_evaluations_per_seed,n_seeds,pass,peak_to_final_drawdown_max,steps
+nan,p1_f2_sparse_locked,p1,0.9973958333333334,0.9921875,0.004510548978043951,0.0,26000,3,True,0.0,500
+1.0,a1_actual_0005,downstream,0.9947916666666666,0.98828125,0.005966895436140416,0.0,25974,3,True,0.00390625,481
+1.0,r1_adaptive_radius,downstream,0.9934895833333334,0.98828125,0.004510548978043951,0.0,25012,3,True,0.0,481
+0.6486486486486487,u1_uphill_001,downstream,0.9973958333333334,0.9921875,0.004510548978043951,0.0,25974,3,True,0.0,481

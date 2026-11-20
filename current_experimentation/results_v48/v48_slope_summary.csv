@@ -1,0 +1,3 @@
+head_mode,metric,mean,std,count
+full_corr,best_acc,-0.2728571428571381,,1
+full_corr,final_acc,-0.340714285714286,,1

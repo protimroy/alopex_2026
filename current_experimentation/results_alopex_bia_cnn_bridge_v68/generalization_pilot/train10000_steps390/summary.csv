@@ -1,0 +1,4 @@
+arm,best_validation_accuracy,elapsed_sec,final_validation_accuracy,final_validation_loss,kind,logical_loss_evaluations,replay_units,steps
+adamw_lr_1e-3,0.4852,25.435087310965173,0.4852,1.4401450805664062,adamw,390,0,390
+adamw_lr_3e-3,0.5176,24.739768080995418,0.5176,1.3550653778076172,adamw,390,0,390
+p1_f2_nosplit,0.4068,41.10879442002624,0.4068,1.6931687072753907,p1,20280,18720,390

@@ -1,0 +1,12 @@
+{
+  "null": {"lambda": 0.0, "noise": "low", "purpose": "safe fallback"},
+  "small": {"lambda": 0.05, "noise": "low", "purpose": "sensitivity"},
+  "medium": {"lambda": 0.25, "noise": "low", "purpose": "primary test"},
+  "strong": {"lambda": 1.0, "noise": "low", "purpose": "conflict and stability"},
+  "aligned": {"lambda": 0.25, "noise": "low", "purpose": "reinforcement"},
+  "orthogonal": {"lambda": 0.25, "noise": "low", "purpose": "direction completion"},
+  "conflicting": {"lambda": 0.5, "noise": "low", "purpose": "direction correction"},
+  "noisy": {"lambda": 0.25, "noise": "high", "purpose": "reliability gating"},
+  "nondifferentiable": {"lambda": 0.25, "noise": "medium", "purpose": "black-box test"}
+}
+

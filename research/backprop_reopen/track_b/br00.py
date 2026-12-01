@@ -106,7 +106,7 @@ class BR00(unittest.TestCase):
                 _, a = raw.observe(0., [x], [-x], [rho*x])
                 _, b = pre.observe(0., [x], [-x], [rho*x])
             self.assertLess(abs(a), .1)
-            self.assertAlmostEqual(b, -rho, places=2)
+            self.assertLess(abs(b + rho*(1-gamma**500)), .001)
 
     def test_predictable_normalization_scaling(self):
         signals = []

@@ -1,5 +1,7 @@
 # ALOPEX-U
 
+**Archived — frozen Phase B null gate failed (2026-12-02 UTC).** Zero of 75 gated proposals accepted, but median compute-matched degradation was 51.421687% against the predeclared 1% limit. See [STOP decision](docs/STOP_DECISION_2026-12-02.md). Remaining experiments cancelled; no v0.1 release. Historical protocol and execution queue below are retained for reproducibility, not authorization.
+
 ALOPEX-U is a pre-v0.1 research package for testing whether scalar evaluations
 can recover a useful correction to an exact but deliberately incomplete base
 gradient. The base optimizer receives only

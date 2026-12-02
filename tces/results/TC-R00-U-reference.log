@@ -1,0 +1,38 @@
+TC-R00-U reference suite; run in local assistant CPU environment (not GitHub Actions).
+Command: OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tces/tests -v
+NumPy: 2.3.5
+All six local source/test Git blob hashes verified against remote branch:
+tces/src/estimators.py bd3d05e26e7aa84ac5a4d706aa48c23073077564
+tces/src/perturbations.py e20a8761d7c5865331fb9891776c9c84b22c9c4a
+tces/src/temporal_memory.py 61d8377b81112ae6e11391c5da3fd8fc4e5a056c
+tces/tests/test_edge_cases.py ceb2965cfa04c6f4a12b007e5ff07c7d386730e7
+tces/tests/test_estimators.py 80aed24328637c9802720bf0140e18b434404ad0
+tces/tests/test_integration.py 16d64a3a2a1b1f1b32e8d24e01d40bd1959c0efd
+
+test_allocation_and_curvature_boundaries (test_edge_cases.TestEdgeCases.test_allocation_and_curvature_boundaries) ... ok
+test_anisotropic_population_risk (test_edge_cases.TestEdgeCases.test_anisotropic_population_risk) ... ok
+test_finite_difference_noise_and_scaling (test_edge_cases.TestEdgeCases.test_finite_difference_noise_and_scaling) ... ok
+test_haar_non_power_two (test_edge_cases.TestEdgeCases.test_haar_non_power_two) ... ok
+test_rotated_three_blocks (test_edge_cases.TestEdgeCases.test_rotated_three_blocks) ... ok
+test_shared_batch_temporal_statistics (test_edge_cases.TestEdgeCases.test_shared_batch_temporal_statistics) ... ok
+test_curvature_identity (test_estimators.TestEstimators.test_curvature_identity) ... ok
+test_frame_and_scv_dcp (test_estimators.TestEstimators.test_frame_and_scv_dcp) ... ok
+test_hcv_minibatch_noise (test_estimators.TestEstimators.test_hcv_minibatch_noise) ... ok
+test_actual_zo_matrix_free_and_paired_rng (test_integration.Integration.test_actual_zo_matrix_free_and_paired_rng) ... ok
+test_allocations_replay_and_accounting (test_integration.Integration.test_allocations_replay_and_accounting) ... ok
+test_cubic_bias_variance (test_integration.Integration.test_cubic_bias_variance) ... ok
+test_ma_sm_noise_and_alternation (test_integration.Integration.test_ma_sm_noise_and_alternation) ... ok
+test_reusable_scv_dcp_hcv (test_integration.Integration.test_reusable_scv_dcp_hcv) ... ok
+test_sm_shared_batch_overlap (test_integration.Integration.test_sm_shared_batch_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.821s
+
+OK
+cubic (radius, exact MSE, sampled MSE): [(np.float64(0.16), np.float64(0.0026216353125), np.float64(0.002622470990410413)), (0.01, 5.0039999999999995e-05, np.float64(4.939995336720603e-05)), (np.float64(0.029240177382128668), 8.772053214638598e-06, np.float64(8.71728461272644e-06))]
+isolated noise-noise mean-square MA/SM: 14.424 (T=16)
+full operator MSE alternating=False: MA=1.5692, SM=0.5790, demod=1.0905
+full operator MSE alternating=True: MA=1.5692, SM=1.0905, demod=0.5790
+shared-batch lag-one MA=1.0319, overlapping SM=1.5212, disjoint SM=1.0265
+
+Disposition: reference mathematical and integration checks PASS. No candidate evaluation or calibration. Full Stage A runner, frozen generators, seed split and calibration specification pending.

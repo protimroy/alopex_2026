@@ -110,6 +110,21 @@ class Integration(unittest.TestCase):
         np.testing.assert_allclose(lag_action(seq,seq,1,q,mode='sm'),0.)
         np.testing.assert_allclose(lag_action(seq,seq,1,q,mode='sm',weights=ww),target)
 
+    def test_sm_shared_batch_overlap(self):
+        # Scalar rank-one Gaussian probes, two independent halves, shared batch.
+        rng=stream(29,3,0); R,T,K=20000,8,16
+        batch=1+rng.normal(0,2,(R,T))
+        def half():
+            a=rng.normal(size=(R,T,K)); b=rng.normal(size=(R,T,K))
+            return batch*np.mean(a*a*b*b,axis=-1)
+        a,b=half(),half()
+        ma=(a[:,1:]*b[:,:-1]+b[:,1:]*a[:,:-1]).mean(1)/2
+        sm=(a[:,1:].mean(1)*b[:,:-1].mean(1)+b[:,1:].mean(1)*a[:,:-1].mean(1))/2
+        disjoint=(a[:,4:].mean(1)*b[:,:4].mean(1)+b[:,4:].mean(1)*a[:,:4].mean(1))/2
+        for x,target in [(ma,1.),(sm,1+4*6/49),(disjoint,1.)]:
+            self.assertLess(abs(x.mean()-target),6*x.std(ddof=1)/np.sqrt(R))
+        print(f'shared-batch lag-one MA={ma.mean():.4f}, overlapping SM={sm.mean():.4f}, disjoint SM={disjoint.mean():.4f}')
+
     def test_reusable_scv_dcp_hcv(self):
         m,n,k,K=4,5,2,12; w=np.zeros((m,n)); g=stream(19,1,0).normal(size=w.shape)
         u,v=np.eye(m)[:,:k],np.eye(n)[:,:k]

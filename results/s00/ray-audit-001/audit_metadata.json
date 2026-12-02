@@ -1,0 +1,11 @@
+{
+  "records": 748800,
+  "unique_trajectories": 11700,
+  "source_sha256": "a1bb8bba92b95cbb431b62aa4b6307f17a5599be37e7cae2627ba1b274a65499",
+  "candidate_count": 7,
+  "candidates_beating_binary_ray": 7,
+  "candidates_beating_raw_gradient_ray": 0,
+  "candidates_beating_both_rays": 0,
+  "plane_escape_count": 0,
+  "exploratory_only": true
+}

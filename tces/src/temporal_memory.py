@@ -23,6 +23,8 @@ def lag_action(a,b,lag,q,side='left',mode='ma',weights=None):
 
     Both halves must be independently probed conditional on a common trajectory.
     Filter weights apply to aligned windows; signed weights allow demodulation.
+    SM overlapping windows retain shared-batch noise contractions, even at lag>0.
+    Disjoint windows or independent batches are required for noise-free population targets.
     """
     if len(a)!=len(b) or not 0<=lag<len(a):
         raise ValueError('invalid history or lag')

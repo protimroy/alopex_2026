@@ -1,0 +1,44 @@
+{
+  "version": "s00_v1",
+  "full": false,
+  "horizon": 8,
+  "tune_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104
+  ],
+  "eval_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "donor_seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "git": "1003a142686ef2fcb5df8339c92cf367bd78b0d5",
+  "source_sha256": "a1bb8bba92b95cbb431b62aa4b6307f17a5599be37e7cae2627ba1b274a65499",
+  "screening_only": true,
+  "threshold": 0.01,
+  "diagnostic_cost": "oracle/counterfactual excluded from optimizer counts",
+  "gradient_baselines": "deferred to S02; no engineering claim"
+}

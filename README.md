@@ -1,7 +1,7 @@
 # ALOPEX 2026 — Research Workspace & Program Status
 
-**Last updated:** November 2026  
-**Program status:** From-scratch neural training closed and published as a bounded feasibility/negative result; remaining active scope restricted to timeboxed gated black-box overlays (`alopex-u`) and frozen-backbone latent/adapter control.
+**Last updated:** December 2026  
+**Program status:** Optimizer research closed; ALOPEX-U failed its frozen null economic gate. Preserve evidence and complete outstanding publication commitments. The historical work queue below is retained for context; it is not authorization for new experiments.
 
 ---
 
@@ -9,7 +9,7 @@
 
 | Subproject / Path | Scope | Status | Next Action |
 |---|---|---|---|
-| [`alopex-u/`](alopex-u/README.md) | Known-gradient + gated black-box residual overlay (`phase_b_1`, 480 PE compute-matched protocol) | **Active · Pre-v0.1 (`0.0.1`)** — implementation, tests, and 1-seed smoke runs complete; 5-seed campaign unrun | Run decisive GPU gate (`EVIDENCE_RUN = True`) on `adamw_null`, `adamw_orthogonal`, and `adamw_nondifferentiable` first |
+| [`alopex-u/`](alopex-u/README.md) | Known-gradient + gated black-box residual overlay (`phase_b_1`, 480 PE compute-matched protocol) | **Archived · Pre-v0.1 (`0.0.1`)** — null safety passed (0/75), economic gate failed (+51.42% median degradation) | Preserve [STOP decision](alopex-u/docs/STOP_DECISION_2026-12-02.md) and raw evidence; remaining runs cancelled |
 | [`current_experimentation/`](current_experimentation/README.md) | MNIST/CIFAR/AirBench (`v2`–`v70`), char-RNN (`v53`–`v60`), `HFD-JP`, `FS-2T`, and GPU kernel suites | **Closed / Archival** — frozen evidence packaged; no new from-scratch MLP/CNN/RNN runs authorized | Preserve hashes and unit tests (`test_v59_math.py`, `test_v60_math.py`, `hfd_prior_diagnostic.py`) |
 | [`black_box_agent_optimization/`](black_box_agent_optimization/README.md) | Sequential POMDP / delayed-cue T-maze (`v1`–`v4`) forward-only policy optimization | **Closed (T-maze line)** — failed cross-seed deterministic gate (`50.0%` floor on bad frozen-GRU seeds) | Keep locked; any future continuous-control or pretrained-adapter test requires a separate preregistered folder |
 | [`hfd_prior_diagnostic_results/`](hfd_prior_diagnostic_results/README.md) | Off-policy oracle layerwise Jacobian diagnosis at `W512/D32` (epoch 20, seeds `1519`, `1520`) | **Complete · Published** — isolates input-conditioned Jacobian variation at early stages (`0.998` cos at stage 31 → `0.675` at stage 0) | Retain immutable `prior_diagnosis.json` (`234bf6f53323...`) |
@@ -28,9 +28,9 @@
 
 ---
 
-## 3. Prioritized Work Queue (Post-Article)
+## 3. Historical Work Queue (Superseded by December STOP Decision)
 
-Only work items that respect **pretrained representations + low-dimensional control ($d \le 256$) + genuinely non-differentiable or incomplete-gradient objectives** remain open:
+The following is the previous work queue, preserved for historical context. No new optimizer runs are authorized:
 
 - [ ] **W1 — Decisive 3-notebook `alopex-u` Phase-B triage (GPU, ~20 min):** Flip `EVIDENCE_RUN = True` in `adamw_null`, `adamw_orthogonal`, and `adamw_nondifferentiable` (`5` seeds, `480 PE`) before running the remaining 7 notebooks. Immediately archive `alopex-u` if any predeclared gate in [`alopex-u/docs/alopex_u_v0_1.md`](alopex-u/docs/alopex_u_v0_1.md) fails.
 - [ ] **W2 — Fix ambient innovation before any `SPSA-Alopex-LPS` prototype:** Never feed an in-span projection $\hat g_{d,b} = P_b \hat g_{r,b}$ directly into Oja's rule ($P_b y_b y_b^\top - P_b(y_b y_b^\top) \equiv 0$). Require at least one orthogonal ambient exploration probe $u_\perp \perp \operatorname{col}(P_b)$ per basis-update step (documented in [`docs/alopex_master_log.md`](docs/alopex_master_log.md)).

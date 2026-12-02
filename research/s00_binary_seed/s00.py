@@ -18,7 +18,6 @@ P_GRID = (.51, .6, .75, .9, .99, .999)
 TUNE = tuple(range(100, 105))
 EVAL = tuple(range(200, 210))
 DONOR = tuple(range(300, 310))
-TUNE_DONOR = tuple(range(400, 405))
 ARMS = ("A", "B", "C", "D", "F1", "F2-stop", "F2-reverse",
         "G-matched", "G-tuned", "G-norm")
 CONTROLS = tuple(a for a in ARMS if a != "B")
@@ -149,6 +148,7 @@ def run(q, arm, eps, p0, seed, cold_scale, donor=None, horizon=64, diagnostics=T
     prev = q.f0
     f = q.loss(x)
     delta = f-prev
+    initial_delta = delta
     if arm == "C":
         D = cold.choice((-1., 1.), q.case.d)
     scale = cold_scale if arm == "A" else q.c
@@ -165,7 +165,6 @@ def run(q, arm, eps, p0, seed, cold_scale, donor=None, horizon=64, diagnostics=T
             if donor is None or len(donor) < h:
                 raise ValueError("missing yoked p")
             p = float(donor[h-1])
-        p_values.append(p)
         if arm in ("A", "B", "C", "D"):
             D *= np.where(r.random(q.case.d) < p, 1., -1.)
             step = eps*D
@@ -184,10 +183,12 @@ def run(q, arm, eps, p0, seed, cold_scale, donor=None, horizon=64, diagnostics=T
                 axis = math.copysign(1., s)*axis
             arg = (-delta/max(abs(s), EPS_FLOOR)/tau
                    if arm == "G-norm" else -delta/T)
+            p = sigmoid(arg)
             s = eps*math.tanh(arg/2.)
             step = s*axis
         else:
             raise ValueError(arm)
+        p_values.append(p)
         if diagnostics:
             gp = q.grad(x)
             gp -= project(q.Q, gp)
@@ -210,7 +211,7 @@ def run(q, arm, eps, p0, seed, cold_scale, donor=None, horizon=64, diagnostics=T
                 cum_J=cum_J, cum_curv=cum_curv, p=p,
                 seed_overlap=overlap, step_norm=float(np.linalg.norm(step)),
                 delta=delta, temperature=T, slope_temperature=tau,
-                actual_seed_keep=sigmoid(-(q.loss(eps*D0)-q.f0)/T),
+                initial_raw_keep=sigmoid(-initial_delta/T),
                 rho=q.rho, chi_ray=q.chi_ray, lpar=q.lpar, f0=q.f0))
     return f/q.f0, p_values, rows
 
@@ -298,7 +299,6 @@ def infer(ds, seed):
 
 def experiment(out, full, horizon):
     out.mkdir(parents=True,exist_ok=False)
-    all_rows=[]
     tuning=[]
     report=[]
     for idx,c in enumerate(cases(full)):
@@ -319,6 +319,7 @@ def experiment(out, full, horizon):
             for value,e,pp in grid_a:
                 tuning.append(dict(case=idx,arm=a,eps=e,p0=pp,mean_final_fraction=value))
         final={a:[] for a in ARMS}
+        case_rows=[]
         for seed,donor_seed in zip(EVAL,DONOR):
             q=Quadratic(c,seed)
             dq=Quadratic(c,donor_seed)
@@ -328,7 +329,7 @@ def experiment(out, full, horizon):
                 _,_,rows=run(q,a,e,pp,seed,scale,donor=donor_p if a=="D" else None,
                              horizon=horizon)
                 for row in rows:
-                    all_rows.append(dict(case=idx,**asdict(c),seed=seed,arm=a,
+                    case_rows.append(dict(case=idx,**asdict(c),seed=seed,arm=a,
                          donor_seed=donor_seed if a=="D" else "",eps=e,p0=pp,**row))
                 final[a].append(rows[-1])
         comparisons={}
@@ -346,7 +347,11 @@ def experiment(out, full, horizon):
                            net_orthogonal=net,yoked_orthogonal=yoked,escape=escape,
                            candidate_screen=passed))
         print("SCREEN",passed,flush=True)
-    for name,rows in (("trajectory.csv",all_rows),("tuning.csv",tuning)):
+        with (out/"trajectory.csv").open("a",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=list(case_rows[0]))
+            if idx==0: writer.writeheader()
+            writer.writerows(case_rows)
+    for name,rows in (("tuning.csv",tuning),):
         with (out/name).open("w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=list(rows[0]))
             w.writeheader()

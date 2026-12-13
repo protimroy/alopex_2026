@@ -1,0 +1,16 @@
+# VRA-01 — Consequence-driven variation: orientation sufficiency audit
+Decision: FAIL global sign-only orientation screen. Separate ALOPEX research thread; no NMA promotion or plasticity merger.
+
+Theory: v_next = rho*b*v + sigma*epsilon, b = +/-1 determined by history, epsilon independent centered symmetric with covariance Q. Conditional second moment rho^2 vv^T + sigma^2 Q and covariance sigma^2 Q are independent of b; all integrable even functions of next variation have identical conditional expectation for either sign. Orientation changes, unsigned one-step geometry does not. This does not cover per-coordinate modulation, adaptive covariance or path statistics. Exact objective change equals integrated directional gradient work; trapezoidal endpoint-gradient approximation is exact on quadratics.
+
+Diagnostic: four-hidden-layer width32 tanh Digits MLP, float64, SGD states at steps0/100/400, fresh seeds47100–47102, 128 diagnostic examples disjoint from training; 32 isotropic and initial-gradient-orthogonal directions per state at radii .001/.01/.05 times parameter norm. Continue to theta+2s vs reverse to theta from theta+s. Same fixed diagnostic objective and movement energy. Compare actual previous loss change, trapezoid work .5(g0+g1)^T s, initial work and current directional gradient. 1728 unique finite records, 576 per radius. Primary .01 gate >=5% disagreement vs trapezoid and lower mean oracle-relative regret vs trapezoid AND current gradient in every seed: FAIL.
+
+| Radius | Actual/trapezoid disagreement | Actual/current disagreement | Actual/trapezoid mean regret | Current regret | Trapezoid relative RMS work error |
+|---|---:|---:|---:|---:|---:|
+| .001 |0/576|0/576|0|0|2.13064e-6|
+| .01 |0/576|2/576|1.73489e-7|0|2.11006e-4|
+| .05 |0/576|17/576|4.17128e-5|2.31155e-9|.00487375|
+
+At .05 actual/trapezoid wrong 19/576, current wrong 2/576 (regret >1e-12). Initial-work control degenerate for orthogonal directions; do not use it to claim benefit. Directions repeat across radii, states within seed correlated. No statistical equivalence claim. Same diagnostic loss determines and scores decisions; not out-of-sample learning or long-horizon reward. No matched compute, no historical Bia reproduction, no feedback-driven training or novel optimizer. Scope: reject only sign-based continuation with available gradients. No automatic new sweep.
+
+Prior art: Bia 2001 DOI 10.1142/S0129065701000928; Haykin et al. 2004 stochastic correlative learning; OUA https://pmc.ncbi.nlm.nih.gov/articles/PMC11675197/ ; CMA-ES https://www.cmap.polytechnique.fr/~nikolaus.hansen/cmaesintro.html . Existing consequence-regulated variation methods constrain novelty. To justify a broader mechanism, identify an observable consequence not adequately captured by accessible gradients/activations and a mechanism changing unsigned variation geometry or multi-step behavior under explicit information/cost budget. Preserve prior MECH34–37 negatives. Local bundle contains code, protocol and raw records; this GitHub commit is decision record only.

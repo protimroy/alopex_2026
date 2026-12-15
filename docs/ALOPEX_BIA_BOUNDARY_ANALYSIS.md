@@ -10,11 +10,11 @@ evidence supports a narrow but coherent conclusion: structured ALOPEX-BIA credit
 drive forward-only learning when the scalar objective is dense and sufficiently smooth,
 but it is not competitive with first-order optimization on conventional differentiable
 CNN training and becomes brittle when rewards are sparse, binary, discontinuous, or
-filtered through weak frozen representations. FastStart's additional split-outcome,
+misaligned with the decisive evaluation metric. FastStart's additional split-outcome,
 actual-memory, uphill-acceptance, and adaptive-radius mechanisms did not establish
 benefit in fixed-batch supervised regimes and never reached a valid component gate in
 the recurrent-agent experiments. The work therefore defines useful boundary conditions
-rather than supporting a general optimizer-superiority claim.
+rather than supporting a general optimizer-superiority claim. See [audit errata](AUDIT_ERRATA_2026-12-15.md) for confounds and withdrawn causal interpretations.
 
 ## 1. Claims and status
 
@@ -29,7 +29,7 @@ rather than supporting a general optimizer-superiority claim.
 | Split outcome improves fixed-batch supervised training | Rejected in that regime |
 | Actual memory, uphill acceptance, or adaptive radius improve fixed-batch training | Not supported |
 | Sparse binary T-maze returns provide usable zeroth-order credit | Rejected in the tested formulations |
-| Dense expected-success credit restores recurrent-agent estimator health | Established |
+| Dense expected-success credit increases nonzero contrast | Observed; historical q-SNR is not a validated SNR |
 | Head-only optimization of a frozen random GRU robustly solves delayed-cue T-maze | Rejected |
 | FastStart improves a validated black-box agent baseline | Not tested; no valid gate was reached |
 
@@ -66,7 +66,7 @@ hard relative safety cap
 no preview/outcome split
 ```
 
-The locked fixed-batch configuration learned reliably. This establishes a valid CNN
+The locked fixed-batch configuration learned reliably. The v70 generalization ladder used spatial_modes=1 (channel-DC-only), an extra AdamW forward, and unpaired arm RNG; the resulting gap is configuration-specific. This establishes a valid CNN
 bridge rather than a toy algebraic result.
 
 ### 3.2 FastStart component ablations
@@ -171,14 +171,12 @@ deterministic binary success across three seeds:
 | SPSA | 0.500 → 0.501 | 50.0% ± 0.0% | 50.0% |
 | Minimal BIA | 0.500 → 0.507 | 70.7% ± 20.4% | 50.2% |
 
-Dense estimator health was strong: ARS/BIA q-SNR was approximately 0.89–0.90, nearly
+Dense contrast was frequent (the reported q-SNR is not calibrated estimator SNR): nearly
 every direction produced nonzero credit, all checkpointed dense curves increased, and
 there was no late dense collapse. Minimal BIA produced the largest dense gain.
 
 Nevertheless, no arm met the registered requirement of at least 80% mean deterministic
-success with no seed below 70%. The frozen random recurrent representation was usable
-for some seeds and inadequate for others. Head-only optimization cannot reliably
-repair that representation. Post-hoc best-checkpoint selection does not rescue the
+success with no seed below 70%. All three frozen seeds were linearly separable to over 99% deterministic peak accuracy across the tested arms (11: 99.80%; 23: 99.61%; 37: 99.32%). The failed final gate is not evidence of representational incapacity. At small margins, balanced expected probability is first-order insensitive to a common logit offset; the observed dense/argmax divergence is consistent with offset drift, but causality requires a controlled intervention. SPSA received 25,600 training episodes versus 204,800 for ARS/BIA. The historical q-SNR statistic is not calibrated estimator SNR. Post-hoc best-checkpoint selection does not rescue the
 registered final-result gate.
 
 Evidence: [dense-gate aggregate](../black_box_agent_optimization/results/v4_dense_head_optimizer_gate/aggregate.csv) and [per-seed summary](../black_box_agent_optimization/results/v4_dense_head_optimizer_gate/summary.csv).
@@ -203,7 +201,7 @@ This is a general zeroth-order constraint, not merely an implementation detail.
 
 Low-dimensional head optimization makes credit observable, but it cannot compensate
 for a frozen body that fails to encode the task consistently. Full-policy perturbation
-raises variance; head-only perturbation inherits representation failures. A credible
+raises variance; head-only perturbation inherits representation limitations when those actually exist. The v4 results do not establish such a limitation. A credible
 scaling path therefore requires trained bases, low-rank adapters, structured layerwise
 targets, or tasks whose small policies are directly optimizable.
 

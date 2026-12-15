@@ -1,0 +1,33 @@
+# Independent audit reconciliation — 2026-12-15
+
+Scope: source-level review of the external audit against master c76e640 and available branch heads. This is an erratum, not a rerun. Historical notebooks, data, published archives and preregistered decisions are immutable. No optimizer development reopened.
+
+## Findings and dispositions
+
+| ID | Finding | Evidence / disposition |
+|---|---|---|
+| A01 | T-maze representation explanation false | [Summary CSV](../black_box_agent_optimization/results/v4_dense_head_optimizer_gate/summary.csv): best per seed 99.80%, 99.61%, 99.32%; final gate unchanged. Dense return monotonic across all 9 runs. Balanced two-prototype logistic expansion explains first-order offset cancellation; actual hidden states vary and unique causality is not established. |
+| A02 | T-maze budget / q-SNR | CSV confirms SPSA 25,600 vs 204,800 episodes. Reported q-SNR cannot be interpreted as statistical SNR; audit alleges mean absolute q / standard deviation, pending direct notebook formula review. Historical neutral-acceptance and survival-cost issues in v1 remain protocol limitations, not optimizer comparisons. |
+| A03 | ALOPEX-U fixed overhead | [Protocol](../alopex-u/src/alopex_u/phase_b_protocol.py): 120*2 + 15*16=480 PE; known 240 steps. [STOP](../alopex-u/docs/STOP_DECISION_2026-12-02.md) reports 0/75, exact equal-step losses, 51.42% median degradation. This is an arithmetic budget split, not a theorem that all datasets/oracles must fail 1%; null identity makes the observed loss penalty predictable on this trajectory. No inference on unrun non-null arms. Raw Parquet absent. |
+| A04 | U normalization | [Memory](../alopex-u/src/alopex_u/phase_b_memory.py) returns -c/(sqrt(v)+delta), dimensionless direction; caller must convert to update scale. Coordinatewise preconditioning need not preserve probe span. At first observation, nonzero well-scaled coordinates approach 0.1/sqrt(0.05)=0.447; norm ~50.4 if all 12,730 coordinates active. Exact saturation depends on epsilon, support and cap (50.4/0.113 is ~446, not 220). Non-null behavior unmeasured. |
+| A05 | FS-2T | [Core](../current_experimentation/backprop_free_pair/fs2t_core.py) smooths C and then C². Ignoring epsilon and using nu=.99, first-step ratio 10; steady constant signal ratio 1. Both exceed .08 clip (125x and 12.5x). Not proof every coordinate saturates. Absolute-value second-moment transport is explicitly heuristic; exact transport requires joint moments or a reset. Boundary 1 confounded. |
+| A06 | BIA sign | [Notebook](../reference/alopex_bia_2001.ipynb) has negative EMA coefficient in code and prose; [equations](../current_experimentation/alopex_bia_summary_of_equations.md) corrected. Historical results invalid as corrected EMA reference. Original Bia full recurrence not verified. |
+| A07 | V8 warm start | [V8 notebook](../reference/Mini-batch%20Alopex%20V8.ipynb) includes TF compute_gradients and epoch-0 direction branch; cannot count as pure forward-only training. |
+| A08 | CNN v70 | [Notebook](../current_experimentation/alopex_bia_cnn_bridge_v70_generalization_length_ladder.ipynb) explicitly uses spatial_modes=1 (DC-only); 1/1024 at 32x32, not proof of gradient-energy fraction. Audit flags double-forward AdamW and unpaired RNG; historical ladder is not general CNN impossibility or matched timing. |
+| A09 | Char-RNN v59 | [Source](../current_experimentation/alopex_v59_char_rnn_forward_credit.py) has normalize/restore branch; effectively identity outside degenerate scale. Audit alleges inclusive suffix interference and tests detached from production; exact indexing/test coverage need further verification. Withdraw unsupported MSE ratios, not historical observations. |
+| A10 | v42 MNIST | [Notebook](../current_experimentation/alopex_v42_final_winner_vs_adamw_mnist.ipynb) uses label smoothing; external audit reports extra head optimization/schedule vs bare AdamW. Treat as unequal-method bundle, not isolated ALOPEX superiority. Exact comparative settings need verification before reuse. |
+| A11 | HFD-JP timing | [Metadata](../hfd_prior_diagnostic_results/prior_diagnosis.json) explicitly reports 16 measurement vs 128 training examples, FP16 tangent GEMMs. 2.473x resident step and reported 18.3x canonical FP32 wall-clock are distinct protocols; no matched quality/timing inference. 8x sample count ratio is not 8x total FLOP reduction. |
+| A12 | Strategy drift | April narrowing memo and historical experiments show scope expansion; exact count and absence of every PEFT run not independently exhaustive. Require a registered question and stop condition before new work. No new black-box pilot authorized by this erratum. |
+
+## Scope of mathematical conclusions
+
+For independent coordinate sign flips with a common conditional persistence m and fixed delta, covariance delta²(1-m²)I and expected squared displacement d delta² are exact. Flat-loss diffusion requires independent zero-mean innovations. For quadratic loss, Jensen gap relative to conditional mean is delta²(1-m²) tr(H)/2, nonnegative only for nonnegative trace (e.g. PSD H), not every smooth nonconvex quadratic. Scalar real feedback is not literally O(1) bits without a precision/noise model. Reverse mode gives an arithmetic-operation advantage for scalar differentiable outputs, not all per-example/per-token Jacobians in one pass, nor a universal wall-clock or optimizer-dominance theorem. O(D/K) random-probe variance is estimator/distribution dependent; effective subspaces, biased estimators and physical substrates are separate questions. No evidence here establishes a unique viable thesis or permanently rules out all correlative learning.
+
+## Archive index (immutable heads, not a source merge)
+
+- [NMA / VRA / GCL / AND](https://github.com/protimroy/alopex_2026/tree/173a98e262485944a932dc203865e42ffa654242) — negative matched-time/transport and mechanistic diagnostics.
+- [Backprop-B](https://github.com/protimroy/alopex_2026/tree/acb66fbf478fd531c3d38a2f26ab2429256b5150) — closed tested temporal mechanism.
+- [S00](https://github.com/protimroy/alopex_2026/tree/c2a873ddd3f4fb2f35cff1cff1fd9a48102cbd8d) — fixed-radius binary conditional results.
+- [TCES](https://github.com/protimroy/alopex_2026/tree/3a7906762503bf80934b909561430014c96b2f47) — draft, audit reports unit tests only, no empirical optimizer evidence.
+
+Do not confuse links with merged source or verified replay. Fixes to future experimental implementations (new version, production-path tests, matched budget) must be separate from these historical runs. The correlative neural dynamics question about incremental historical information remains independent of optimizer viability.

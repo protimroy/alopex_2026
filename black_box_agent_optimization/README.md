@@ -110,9 +110,9 @@ five-seed experiment, and nothing executes until the notebook cells are run.
 
 The `v1`–`v4` T-maze progression established three mandatory prerequisites before starting any new black-box agent or controller directory:
 
-1. **Pretrained backbone (never a random frozen recurrent body):** `v4` failed its cross-seed gate (`50.0%` floor) because an untrained random GRU only preserved the delayed cue on lucky initialization seeds. Future black-box experiments must operate on a pretrained model whose representations already encode the task state.
-2. **Dense / graded verifier credit (never pure `{0, 1}` step-function returns):** `v1`–`v3` showed deterministic binary `argmax` returns yield `< 24%` nonzero contrast and `q-SNR <= 0.42`, whereas graded/expected-success scores on the same rollouts yield `95–100%` nonzero contrast and `q-SNR ~ 0.89`. Use partial-assertion pass rates, continuous control rewards, or calibrated score margins.
-3. **Low-dimensional control (`d <= 256`) & strict compute-matched baselines:** Perturb only small routing heads, soft prompts, latent steering vectors, or low-rank adapters, and require wins over `Best-of-N`, ARS, and stateless SPSA at identical episode/token budgets before enabling any FastStart component.
+1. **Validate representation adequacy independently:** all three v4 frozen-GRU seeds reached >99% peak deterministic accuracy in at least one arm. The final gate still failed; small-margin expected probability can be insensitive to common offset. Use a held-out representation/linear-probe control and objective alignment checks rather than attributing failure to random initialization.
+2. **Dense / graded verifier credit (never pure `{0, 1}` step-function returns):** `v1`–`v3` showed deterministic binary `argmax` returns yield `< 24%` nonzero contrast and historical `q-SNR <= 0.42`, whereas graded/expected-success scores on the same rollouts yield `95–100%` nonzero contrast and `q-SNR ~ 0.89`. The historical q-SNR is not a calibrated SNR; dense scores must also predict the final decision metric. Use partial-assertion pass rates, continuous control rewards, or calibrated score margins.
+3. **Low-dimensional control (`d <= 256`) & strict compute-matched baselines:** Perturb only small routing heads, soft prompts, latent steering vectors, or low-rank adapters, and require wins over `Best-of-N`, ARS, and stateless SPSA at identical episode/token budgets (v4 SPSA received 25,600 vs 204,800 episodes, so arm superiority is not established) before enabling any FastStart component.
 
 ### Post-closure work items
 
@@ -121,3 +121,5 @@ The `v1`–`v4` T-maze progression established three mandatory prerequisites bef
 - [ ] Keep this directory read-only as a companion boundary artifact; if a continuous-control (`Pendulum`) or pretrained LLM latent-steering pilot is launched, create a separate preregistered subproject rather than adding `v5` T-maze notebooks.
 
 The original staged research plan and historical decision gates remain archived in [`PLAN.md`](./PLAN.md).
+
+See the [audit errata](../docs/AUDIT_ERRATA_2026-12-15.md). Historical notebooks and CSVs remain unchanged.

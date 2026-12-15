@@ -1,0 +1,17 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "rows": 896,
+  "summary_rows": 56,
+  "analytic_rows": 4,
+  "comparison": "all original summary/analytic cells passed; same seeds, numerical tolerance, not an independent scientific replication",
+  "files": {
+    "run.py": "c7adb67ab5008f830f7a73d4024c7dfca6427c31eef7f30723c381a29f6d6caf",
+    "results.csv": "6ef973508b2f6957c40f847a8ed06d9932f12cc789c805491bd6a43e766083f4",
+    "summary.csv": "43db8bda23ba941f728af0b72dc631e671bf5e2c209de304e15a6e01d6c8dadb",
+    "analytic.csv": "6a7a230ddc724933fcca115b1f78ac5e85127102c506dac9364dc2df2adc5787",
+    "reference_summary.csv": "43db8bda23ba941f728af0b72dc631e671bf5e2c209de304e15a6e01d6c8dadb",
+    "reference_analytic.csv": "6a7a230ddc724933fcca115b1f78ac5e85127102c506dac9364dc2df2adc5787"
+  }
+}

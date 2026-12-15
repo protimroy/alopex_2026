@@ -1,0 +1,16 @@
+# Repair register — not an experiment
+Historical code/results remain immutable. The corrected notebooks are unexecuted candidates. Preserve original hashes and never overwrite results. Do not reopen the closed campaign without a separate decision.
+
+| Defect | Required correction / future acceptance test |
+|---|---|
+| T-maze v4 objective | If a separate authorized pilot uses a classifier, compare balanced log-loss / calibrated margin against the original probability objective at matched episode budgets. Test common-offset restoration with fixed cue separation; verify held-out accuracy, report both. SPSA/ARS/BIA must consume identical trajectories; replace q-SNR with independent-bank directional agreement or replicate-based estimator uncertainty. Keep old final gate failed. |
+| T-maze v1 neutral acceptance | Strict improvement with explicit noise tolerance; reject ties and account for termination incentive. Validate random/oracle/constant policy baseline and budget before optimizer comparison. |
+| ALOPEX-U | Preserve phase_b_1. A hypothetical new protocol needs sparse/plateau trigger, budget charge including verification, null skip with no data leakage, explicit residual step scale and subspace-level normalization before cap. Test zero residual, scaling linearity, span preservation and separate null/non-null regimes; compare matched PE and wall-clock. No retune or new runs authorized. |
+| FS-2T | Replace smoothed-C squared moment with raw estimate second moment or explicitly define a different statistic. Bias-correct initialization, separate gain from normalized clip, instrument saturation. Exact transport requires full coordinate covariance; conservative alternative is reset on basis change, not absolute-value transport. Compare identical sensor / state / actuation at paired seeds and cost. |
+| V8 | Label historical epoch-zero gradient initialization; a pure forward-only control must initialize directions independently and prohibit gradient APIs; do not relabel old results. |
+| v70 | Candidate notebook removes double forward and pairs model/loader RNG. Register multiple spatial ranks and equal compute; explicitly record coverage and gradient energy, not number of modes alone. Check actual production model call count, shared initialization hashes and batch IDs. |
+| v59 | Redundant normalization does not alter tangent except at degeneracy. Inclusive residual suffix may add noise under independent temporal probes but cannot simply be declared wrong for DCT/other correlated probes. Derive estimator against full temporal covariance and compare production code to FP64 autograd/JVP on tiny RNNs, with off-by-one synthetic impulse and correlated-direction tests. |
+| v42 | Separate head optimizer, schedule, label smoothing and probe count; compare paired, tuned, equal-resource arms. Historical comparison remains confounded. |
+| HFD-JP | Record quality and resident-step measurements separately; matched full-run time, batch, precision and seed before speed claims. |
+| LPS | In-span Oja residual is identically zero; any separately authorized basis-learning method needs ambient innovation or a fixed basis. Test orthogonality and nonzero projector movement on known rotating subspace, charge probes. |
+| TCES | Unit-test status is not empirical optimization evidence; no new run. |

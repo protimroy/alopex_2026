@@ -13,3 +13,7 @@ Finite one-step medians (arm: global change, prior-harmed change, prior-helped c
 Recovery endpoint fraction (loss <= before prior harm; horizons restricted to first CE<=.1) h1/10/50: .176748/.405741/.562394; median mean loss difference +.028207/+.019030/-.022404. Not first recovery, forgetting, or causal repair evidence; sample changes by horizon, regression to mean, ordinary learning progress and feedback confounded.
 
 Interpretation: global consequence feedback can compound local harm while improving aggregate objective; individual associations may later recover without explicit repair mechanism. Temporal interference is mechanistically explained in this recovered rule, not exclusive to ALOPEX nor demonstrated beneficial. One task/cohort/amplitude, selected previous improving steps, repeated states, no independent replication, off-table generalization, capacity/plasticity or historical full-text verification. Consolidate bounded Phase II; no automatic further experiment or credit-assignment redesign. Local reproducibility archive includes code, inputs and data; GitHub report only.
+
+## Previous harm and the next derivative
+
+For the movement δx ending at w, the previous change is δ∇ℓ_i(w)ᵀx − δ² xᵀH_i(w)x/2 + O(δ³) for fixed x and bounded third derivatives. Positive previous change need not imply positive endpoint slope. Positive persistence multiplies that slope in conditional first-order work. The 99.77% agreement is empirical. The decomposition alone cannot apportion exceptions to curvature or higher orders. See [analysis](replay/vra13.py).

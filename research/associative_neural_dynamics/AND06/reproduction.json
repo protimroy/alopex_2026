@@ -1,0 +1,34 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "rows": 528,
+  "summary_rows": 33,
+  "checks_rows": 16,
+  "paired_rows": 30,
+  "local_checkpoint_replay_max_error": 0,
+  "local_checkpoint_archive_sha256": "2b3e23df934ff29de3f71049761b8e77504426e77b99f69aacc96f55bf997784",
+  "ci_reconstructs_checkpoints_from_seeds": true,
+  "ci_does_not_read_original_checkpoint_archive": true,
+  "comparison": "all selected summary fields at all angles and five primary paired accuracy contrasts matched, numerical tolerance; same seed rerun, not independent replication",
+  "original": {
+    "run.py": "30722a4d00b2460027a60c91d4777345b40f4f7fdd14cff64825ac0bae35732f",
+    "results.csv": "84ccef7d5e01d3bbf72ad5ff8b8d11bb9168e6c0f765231d1918f0021d014b61",
+    "summary.csv": "d7f6750b18a848e2f4a150032f8b370d90832bda436e498909080e2ad7a5a796",
+    "checks.csv": "a17214e3669e0a780f400a2de0fe6d9803855ad23fea60dcf5c536263c531c41",
+    "paired.csv": "6594985519e4396d7a0b6986e181d2c1bae2e4f65ba9774073c0b14a4371e7fd"
+  },
+  "generated": {
+    "run.py": "30722a4d00b2460027a60c91d4777345b40f4f7fdd14cff64825ac0bae35732f",
+    "results.csv": "84ccef7d5e01d3bbf72ad5ff8b8d11bb9168e6c0f765231d1918f0021d014b61",
+    "summary.csv": "d7f6750b18a848e2f4a150032f8b370d90832bda436e498909080e2ad7a5a796",
+    "checks.csv": "a17214e3669e0a780f400a2de0fe6d9803855ad23fea60dcf5c536263c531c41",
+    "paired.csv": "6594985519e4396d7a0b6986e181d2c1bae2e4f65ba9774073c0b14a4371e7fd"
+  },
+  "exact_hash_match": {
+    "run.py": true,
+    "results.csv": true,
+    "summary.csv": true,
+    "checks.csv": true,
+    "paired.csv": true
+  }
+}

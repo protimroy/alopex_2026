@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0rc1",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "sklearn": "1.8.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "version": null
+    }
+  ],
+  "arguments": {
+    "datasets": [
+      "digits",
+      "synthetic"
+    ],
+    "depths": [
+      4,
+      8
+    ],
+    "seeds": [
+      380000,
+      380001,
+      380002
+    ],
+    "steps": 400,
+    "width": 64,
+    "output": "results/"
+  },
+  "budgets": {
+    "digits:4": 0.22,
+    "digits:8": 0.47,
+    "synthetic:4": 0.21,
+    "synthetic:8": 0.43
+  },
+  "notes": "Initial process timed out after synthetic:8 seed 380000; missing blocks continued with recorded budget. Fixed historical baseline rates; not tuned. CPU time excludes evaluation and initial data/model setup; includes calibration and update. Pilots disjoint from evaluation seeds."
+}

@@ -1,0 +1,33 @@
+name: AND-06 archived experiment reproduction
+on:
+  push:
+    branches:
+      - research/manifold-credit-synthesis-2026-12-11
+    paths:
+      - 'research/associative_neural_dynamics/AND06/run.py'
+      - '.github/workflows/and06-reproduce.yml'
+permissions:
+  contents: write
+concurrency:
+  group: and06-archival-reproduction
+  cancel-in-progress: false
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.3.5
+      - run: python research/associative_neural_dynamics/AND06/run.py
+      - run: python research/associative_neural_dynamics/AND06/verify.py
+      - name: Commit verified generated results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f research/associative_neural_dynamics/AND06/results.csv research/associative_neural_dynamics/AND06/summary.csv research/associative_neural_dynamics/AND06/checks.csv research/associative_neural_dynamics/AND06/paired.csv research/associative_neural_dynamics/AND06/reproduction.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Archive verified AND-06 seeded reproduction results"
+          git push origin HEAD:refs/heads/research/manifold-credit-synthesis-2026-12-11

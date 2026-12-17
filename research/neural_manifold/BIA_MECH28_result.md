@@ -1,0 +1,17 @@
+# MECH-28 — Equivalent synaptic reconstruction and Bia actuation
+**Decision: REJECT buffer_actuator for speed; retain promoted MECH27 POSV+buffers.** No change to manifold, credit or Bia mathematics. Close this NumPy buffer candidate; no repeated allocation sweep.
+
+## Design
+24 runs, 12 paired comparisons (six fresh seeds 280000–280005, depth4/8, 400 steps, batch64, rank50, seed-specific Digits 80/20 splits). MECH26 reuse64_200, gamma=.50, MECH27 POSV+feedback buffers fixed. Reference retains existing projected batch outer product, magnitude-aware current-credit Bia logistic sampler and lift. Candidate preallocates gradient/head/move/lift and abs/square/probability arrays; uses in-place ufuncs and masked negation instead of float64 where-product; same RNG draws, schedules, arithmetic in tested dtype. Per-stage timers common, evaluation and exact gradient diagnostics outside timing. Randomized arm order, sequential single-thread CPU. The multi-run invocation timed out after 11 pairs, remaining pair executed separately. All 24 complete, 120 curve rows, 3456 layer diagnostics.
+
+| Depth | Arm | CE | Accuracy | Loop s | Actuation subsystem s | Reconstruction s | Sampling s | Lift s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|4|reference|.141072|.958796|.291389|.130375|.014052|.104627|.010828|
+|4|buffer|.141072|.958796|.312587|.140658|.012433|.116844|.010717|
+|8|reference|.186138|.944907|.584733|.265771|.024550|.214752|.024788|
+|8|buffer|.186138|.944907|.624668|.284303|.022577|.235215|.025029|
+
+All 12 paired final parameter SHA256 hashes identical; all checkpoint CE and accuracy equal; capture .847706/.792087 and projected weight credit cosine .931049/.880720 unchanged at depths4/8. Zero solver failures. Actuation subsystem increased 7.89%/6.97%, total loop increased 7.27%/6.83%; runtime wins 4/6 and 2/6. Required >=15% subsystem savings, >=5% whole-loop savings, >=5/6 runtime wins at each depth, exact final parameter and curve parity, zero solver failures. Numerical gates pass, timing gates fail. Candidate extra persistent scratch requirement 205160/438120 bytes (reference also allocates these arrays in this harness outside the timed loop for common setup; not measured peak-memory difference).
+
+## Attribution and remaining work
+Reference sampling/actuation ~80.25%/80.80% of reconstruction+actuation+lift subsystem, ~35.91%/36.73% of total loop. Matrix reconstruction is a small fraction; optimizing it alone cannot address dominant cost. Candidate reuses abs but masked ufuncs do not deliver speed; cannot isolate which individual operation causes regression or extrapolate to accelerator. A single fused compiled implementation of the existing sampler is the next justified systems candidate, with fixed RNG draws/semantics and numerical/quality/time gate, not another algorithm redesign. If no worthwhile speedup, retain MECH27 and stop CPU micro-optimization. Integrated matched-budget benchmarks vs historical activation ALOPEX and conventional baseline still needed; no guarantee of competitive speed. Remaining original priorities: manifold maintenance passed MECH26, feedback fidelity passed MECH25, computational overhead improved MECH27 but actuator path not further improved, Bia refinement pending. Small Digits MLPs, short horizon, exploratory CPU timing, no GPU/large-model validation. Current-credit Bia-inspired actuator is not paper-faithful historical Bia. No new algorithmic mechanism introduced.

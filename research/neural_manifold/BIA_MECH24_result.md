@@ -1,0 +1,22 @@
+# BIA-MECH-24 — hybrid preactivation manifold maintenance
+**Decision: learning/coverage and calibration-example gates pass; full promotion gate not passed.** Retain full512 as default reference. Reuse64 is an optional engineering candidate for later integrated confirmation, not a promoted replacement. Do not start another manifold calibration sweep. Preserve activation-manifold ALOPEX scope; next distinct bottleneck is compact credit fidelity with depth.
+
+## Design
+48 training runs: 4/8 hidden layers, 50% rank, six fresh paired seeds 240000–240005, 400 steps, batch64, per-seed stratified Digits 80/20 splits. MECH20 hybrid basis and compact passive feedback gamma=.04, stochastic amplitude/probabilities and head SGD unchanged. All arms initialize on the same 512 calibration examples per seed. Refresh at 100/200/300 with full512, nested reduced128, current ordinary batch reuse64, or frozen. Exact gradients diagnostic only. Sequential one-thread CPU, arms interleaved, evaluation and diagnostic times excluded. No parameter tuning. Prior protocol: bia_mech24_protocol.md. 48 final rows, 240 learning-curve rows, 6912 layer diagnostic rows.
+
+## Results (means)
+| Depth | Arm | Final CE | Accuracy (%) | Weight-gradient capture (%) | Projected credit cosine (%) | Extra calibration examples | Maintenance ms | Total s |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+|4|full512|.158258|95.4630|87.5100|90.5749|2048|14.451|.322193|
+|4|reduced128|.159175|95.2778|86.9618|90.4748|896|11.132|.327425|
+|4|reuse64|.158959|95.3241|87.1617|89.8321|512|11.029|.336954|
+|4|frozen|.161726|95.1852|79.8974|84.7258|512|4.335|.313343|
+|8|full512|.212998|93.1481|80.3632|83.7875|2048|29.438|.593117|
+|8|reduced128|.209422|92.9630|80.0504|83.3945|896|22.888|.592424|
+|8|reuse64|.218880|92.6852|80.1783|82.9161|512|17.051|.574339|
+|8|frozen|.212882|93.0556|74.3212|75.5695|512|7.009|.575488|
+
+Paired CE delta vs full512 (descriptive percentile bootstrap, six seeds): reuse64 depth4 +.000700 [-.003267,+.004309]; depth8 +.005882 [+.003170,+.008909] (all six worse, all within .02 tolerance). Reduced128 depth4 +.000917 [-.000121,+.001915]; depth8 -.003575 [-.008327,+.000839]. Both pass mean CE <=+.01 and >=5/6 within +.02, capture loss <=3pp (reuse .348/.185pp, reduced .548/.313pp), extra calibration example reduction >=50% (75%, 56.25%). Neither passes >=30% mean maintenance-time reduction at both depths: reuse 23.68%/42.08%, reduced 22.97%/22.25%. Protocol did not specify mean versus median for time; use aggregate/mean time conservatively for cost; reuse median reductions 36.11%/41.72%, sensitive to a four-layer reuse timing outlier. Do not switch statistic after seeing results. Total time reuse -4.58%/+3.17% savings; reduced -1.62%/+0.12%; no robust end-to-end speedup. Baseline maintenance ~4.49%/4.96% of total time, so this component alone cannot close overall runtime gap. Frozen captures 7.61/6.04pp less than refreshed baseline, but comparable final CE; better capture does not prove necessary performance improvement at this horizon. Credit diagnostics are on each arm's own trajectory, not causal same-state comparisons. Final hidden layer reuse capture 90.65% vs 92.38% at depth8. Basis initialization still uses 512 extra examples; no extra forward calibration after initialization for reuse64. Covariance/eigensolves and transport remain. No new perturbation probes. No new historical Bia mechanism; current-credit Bia-inspired dynamics retained. Same Digits dataset, fresh splits not external validation; six seeds, tiny widths, no hardware scaling or formal noninferiority claim. Initial tool streaming invocation failed before execution; all 48 subsequent runs completed. Raw artifacts local; sync report and protocol separately if possible.
+
+## Research interpretation
+The existing hybrid basis can be maintained from much smaller samples without major loss of weight-credit capture or final quality in this bounded setting. More costly calibration is not intrinsically required. Preserve manifold and structured feedback; do not abandon the direction. The next distinct issue is compact feedback fidelity through depth, where MECH20/21 already separated staleness, omitted-variable bias and projection. No new forget gate, noise controller, optimizer or manifold sweep on this result.
